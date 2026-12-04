@@ -1,0 +1,8 @@
+build/
+client/node_modules/
+external/
+
+*.o
+*.a
+*.so
+*.exe

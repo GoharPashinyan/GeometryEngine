@@ -1,0 +1,11 @@
+{
+    "action": "PlaneAction",
+    "operation": "create",
+    "data": {
+        "point": [0, 0, 0],
+        "xPosition": [1, 0, 0],
+        "yPosition": [0, 1, 0],
+        "zPosition": [0, 0, 1],
+        "length": 10
+    }
+}
