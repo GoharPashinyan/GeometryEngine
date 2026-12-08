@@ -17,23 +17,14 @@ int PlaneAction::create(Point point, Point x, Point y, Point z, double length)
     return id;
 }
 
-bool PlaneAction::isValidPlane(Point point, Point x, Point y, Point z, double length) const    // կարա սխալ լինի, բայց հետո կստուգեմ
+bool PlaneAction::isValidPlane(Point position, Point x, Point y, Point z, double length) const
 {
     if (length <= 0)
         return false;
 
-    if (point == x || point == y || point == z || x == y || x == z || y == z)
-        return false;
+// ստեղ բաց եմ թողել, posiition -ը պետք է լինի հարթության վր ա
 
-    Vector3D v1(x.getX() - point.getX(), x.getY() - point.getY(), x.getZ() - point.getZ());
-    Vector3D v2(y.getX() - point.getX(), y.getY() - point.getY(), y.getZ() - point.getZ());
-    Vector3D v3(z.getX() - point.getX(), z.getY() - point.getY(), z.getZ() - point.getZ());
-
-    double dotProduct1 = v1.dot(v2);
-    double dotProduct2 = v1.dot(v3);
-    double dotProduct3 = v2.dot(v3);
-
-    if (std::abs(dotProduct1) < eps && std::abs(dotProduct2) < eps && std::abs(dotProduct3) < eps)
+    if(x.cross(y) != z)
         return false;
 
     return true;
