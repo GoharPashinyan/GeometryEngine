@@ -20,6 +20,8 @@ class Vector3D
     void setZ(double z);
 
 
+
+    Vector3D cross(const Vector3D&) const;
     double dot(const Vector3D&) const;
     //double length();
 

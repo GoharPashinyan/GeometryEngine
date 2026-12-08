@@ -7,11 +7,11 @@ double Vector3D::getX() const
 {
     return m_x;
 }
-double Vector3D::getY() const 
+double Vector3D::getY() const
 {
     return m_y;
 }
-double Vector3D::getZ() const 
+double Vector3D::getZ() const
 {
     return m_z;
 }
@@ -33,6 +33,14 @@ double Vector3D::dot(const Vector3D& other) const
     return m_x * other.m_x + m_y * other.m_y + m_z * other.m_z;
 }
 
+Vector3D Vector3D::cross(const Vector3D& other) const
+{
+    double x = m_y * other.m_z - m_z * other.m_y;
+    double y = m_z * other.m_x - m_x * other.m_z;
+    double z = m_x * other.m_y - m_y * other.m_x;
+
+    return Vector3D(x, y, z);
+}
 Vector3D& Vector3D:: operator=(const Vector3D& other)
 {
     m_x = other.m_x;
@@ -43,9 +51,7 @@ Vector3D& Vector3D:: operator=(const Vector3D& other)
 }
 bool Vector3D::operator==(const Vector3D& other) const
 {
-    return (std::abs(m_x - other.m_x) < eps) &&
-           (std::abs(m_y - other.m_y) < eps) &&
-           (std::abs(m_z - other.m_z) < eps);
+    return (std::abs(m_x - other.m_x) < eps) && (std::abs(m_y - other.m_y) < eps) && (std::abs(m_z - other.m_z) < eps);
 }
 // Vector3D::Vector3D& operator+=(const Vector3D& other)
 // {
