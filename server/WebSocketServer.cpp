@@ -2,11 +2,15 @@
 
 #include <iostream>
 #include <nlohmann/json.hpp>
+#include <Geometry/plane.h>
+#include <Geometry/line.h>
+#include "parser/parser.h"
 
 using Json = nlohmann::json;
 
+WebSocketServer::~WebSocketServer() = default;
 WebSocketServer::WebSocketServer()
-    : m_planeAction(m_action)
+    : m_planeAction(m_safeObject), m_lineAction(m_safeObject)
 {
     m_server.init_asio();
 
@@ -50,43 +54,41 @@ void WebSocketServer::onMessage(
 
         Json response;
 
-        if (request["action"] == "PlaneAction" &&
-            request["operation"] == "create")
+        if (request.at("action") == "PlaneAction" &&
+        request.at("operation") == "create")
         {
-            auto data = request["data"];
+            auto data = Parser::parsePlane(request);
 
-            Point point(
-                data["point"][0],
-                data["point"][1],
-                data["point"][2]
+            int id = m_planeAction.create(
+                data.point,
+                data.x,
+                data.y,
+                data.z,
+                data.length
             );
-
-            Point x(
-                data["xPosition"][0],
-                data["xPosition"][1],
-                data["xPosition"][2]
-            );
-
-            Point y(
-                data["yPosition"][0],
-                data["yPosition"][1],
-                data["yPosition"][2]
-            );
-
-            Point z(
-                data["zPosition"][0],
-                data["zPosition"][1],
-                data["zPosition"][2]
-            );
-
-            double length = data["length"];
-
-            int id = m_planeAction.create(point, x, y, z, length);
 
             response = {
                 {"status", "success"},
                 {"message", "Plane created"},
                 {"id", id}
+            };
+        }
+        else if (request.at("action") == "LineAction" &&
+        request.at("operation") == "create")
+        {
+            auto data = Parser::parseLine(request);
+
+            int id = m_lineAction.create(
+                data.planeId,
+                data.p1,
+                data.p2
+            );
+
+            response = {
+                {"status", "success"},
+                {"message", "Line created"},
+                {"id", id},
+                {"planeId", data.planeId}
             };
         }
         else

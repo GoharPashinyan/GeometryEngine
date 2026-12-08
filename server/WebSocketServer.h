@@ -4,7 +4,9 @@
 #include <websocketpp/config/asio_no_tls.hpp>
 #include <websocketpp/server.hpp>
 
-#include "Geometry/plane_action.h"
+#include "Geometry/safe_object.h"
+#include "Geometry/action/plane_action.h"
+#include "Geometry/action/line_action.h"
 
 class WebSocketServer
 {
@@ -16,13 +18,14 @@ public:
     WebSocketServer();
 
     void run(uint16_t port);
-
+    ~WebSocketServer();
 private:
     Server m_server;
 
-    Action m_action;
+    SafeObject m_safeObject;
     PlaneAction m_planeAction;
-
+    LineAction m_lineAction;
+    
     void onMessage(
         ConnectionHandle hdl,
         MessagePtr message
