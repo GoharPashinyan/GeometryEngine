@@ -12,6 +12,7 @@ public:
 
     int create(int planeId, Point p1, Point p2);
 
+    bool isLineOnPlane(int planeId, Point p1, Point p2) const;
     ~LineAction() override = default;
 };
 
