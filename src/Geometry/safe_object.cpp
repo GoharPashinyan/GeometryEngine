@@ -23,11 +23,13 @@ Plane3D* SafeObject::getPlane(int id)
     return it->second.get();
 }
 
-int SafeObject::addLine(std::unique_ptr<Line> line)
+int SafeObject::addLine(std::unique_ptr<Line> line, int planeId)
 {
     int id = m_nextId++;
 
     m_lines[id] = std::move(line);
+    m_lineObjects[id] = planeId; // ստեղ եմ ավելացնում lineId-ին որ planeId-ին է պատկանում
+    m_planeObjects[planeId].push_back(id); // ստեղ եմ ավելացնում planeId-ին որ lineId-ները պատկանում են
 
     return id;
 }
