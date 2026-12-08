@@ -1,0 +1,22 @@
+[
+    {
+        "action": "PlaneAction",
+        "operation": "create",
+        "data": {
+            "point": [0, 0, 5],
+            "xPosition": [1, 0, 0],
+            "yPosition": [0, 1, 0],
+            "zPosition": [0, 0, 1],
+            "length": 10
+        }
+    },
+    {
+        "action": "LineAction",
+        "operation": "create",
+        "data": {
+            "planeId": 1,
+            "point1": [0, 0, 5],
+            "point2": [5, 5, 5]
+        }
+    }
+]

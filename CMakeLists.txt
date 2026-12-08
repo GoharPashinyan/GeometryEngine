@@ -15,9 +15,10 @@ add_executable(GeometryEngine
     src/Geometry/point.cpp
     src/Geometry/vector.cpp
     src/Geometry/plane.cpp
-    src/Geometry/action.cpp
+    src/Geometry/safe_object.cpp
     src/Geometry/line.cpp
-    src/Geometry/plane_action.cpp
+    src/Geometry/action/plane_action.cpp
+
 
 )
 
@@ -37,8 +38,11 @@ add_executable(GeometryServer
     src/Geometry/point.cpp
     src/Geometry/vector.cpp
     src/Geometry/plane.cpp
-    src/Geometry/action.cpp
-    src/Geometry/plane_action.cpp
+    src/Geometry/line.cpp
+    src/Geometry/safe_object.cpp
+    src/Geometry/action/plane_action.cpp
+    src/Geometry/action/line_action.cpp
+    src/parser/parser.cpp
 )
 
 target_include_directories(GeometryServer PRIVATE

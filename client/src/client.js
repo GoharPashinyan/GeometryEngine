@@ -1,26 +1,50 @@
+
 const WebSocket = require("ws");
 const fs = require("fs");
 const path = require("path");
 
 const client = new WebSocket("ws://localhost:9002");
 
+const requests = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "request.json"), "utf8")
+);
+
+let currentRequest = 0;
+
 client.on("open", () => {
     console.log("Connected to Geometry Server!");
 
-    const request = JSON.parse(
-        fs.readFileSync(path.join(__dirname, "request.json"), "utf8")
-    );
+    sendNextRequest();
+});
+
+function sendNextRequest() {
+    if (currentRequest >= requests.length) {
+        console.log("All requests completed.");
+        client.close();
+        return;
+    }
+
+    const request = requests[currentRequest];
+
+    console.log(`Sending request ${currentRequest + 1}...`);
 
     client.send(JSON.stringify(request));
-});
+}
 
 client.on("message", data => {
     console.log("Server response:");
+
     console.log(JSON.stringify(JSON.parse(data), null, 4));
 
-    client.close();
+    currentRequest++;
+
+    sendNextRequest();
 });
 
 client.on("error", error => {
     console.log("Error:", error.message);
+});
+
+client.on("close", () => {
+    console.log("Connection closed.");
 });
