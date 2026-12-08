@@ -37,12 +37,20 @@ Point Parser::parsePoint(
 Parser::PlaneData Parser::parsePlane(
     const nlohmann::json& request)
 {
-    const auto& data = request.at("data");
+    if (!request.is_object())
+        throw std::invalid_argument(
+            "Request must be an object."
+        );
 
-    if (!data.is_object())
+    if (!request.contains("data") ||
+        !request.at("data").is_object())
+    {
         throw std::invalid_argument(
             "data must be an object."
         );
+    }
+
+    const auto& data = request.at("data");
 
     if (!data.contains("length") ||
         !data.at("length").is_number())
@@ -52,24 +60,39 @@ Parser::PlaneData Parser::parsePlane(
         );
     }
 
+    double length = data.at("length").get<double>();
+
+    if (length <= 0)
+        throw std::invalid_argument(
+            "length must be greater than zero."
+        );
+
     return {
         parsePoint(data, "point"),
         parsePoint(data, "xPosition"),
         parsePoint(data, "yPosition"),
         parsePoint(data, "zPosition"),
-        data.at("length").get<double>()
+        length
     };
 }
 
 Parser::LineData Parser::parseLine(
     const nlohmann::json& request)
 {
-    const auto& data = request.at("data");
+    if (!request.is_object())
+        throw std::invalid_argument(
+            "Request must be an object."
+        );
 
-    if (!data.is_object())
+    if (!request.contains("data") ||
+        !request.at("data").is_object())
+    {
         throw std::invalid_argument(
             "data must be an object."
         );
+    }
+
+    const auto& data = request.at("data");
 
     if (!data.contains("planeId") ||
         !data.at("planeId").is_number_integer())
@@ -79,8 +102,15 @@ Parser::LineData Parser::parseLine(
         );
     }
 
+    int planeId = data.at("planeId").get<int>();
+
+    if (planeId <= 0)
+        throw std::invalid_argument(
+            "planeId must be greater than zero."
+        );
+
     return {
-        data.at("planeId").get<int>(),
+        planeId,
         parsePoint(data, "point1"),
         parsePoint(data, "point2")
     };

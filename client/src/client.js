@@ -13,7 +13,6 @@ let currentRequest = 0;
 
 client.on("open", () => {
     console.log("Connected to Geometry Server!");
-
     sendNextRequest();
 });
 
@@ -27,17 +26,25 @@ function sendNextRequest() {
     const request = requests[currentRequest];
 
     console.log(`Sending request ${currentRequest + 1}...`);
+    console.log("Request object:", request);
 
-    client.send(JSON.stringify(request));
+    // Convert JavaScript object to JSON string
+    const payload = JSON.stringify(request);
+
+    if (typeof payload !== "string" || payload.length === 0) {
+        console.error("Invalid or empty payload!");
+        client.close();
+        return;
+    }
+
+    client.send(payload);
 }
 
 client.on("message", data => {
     console.log("Server response:");
-
     console.log(JSON.stringify(JSON.parse(data), null, 4));
 
     currentRequest++;
-
     sendNextRequest();
 });
 
