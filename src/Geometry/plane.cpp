@@ -1,6 +1,6 @@
 #include "Geometry/plane.h"
 #include "Geometry/point.h"
 
-Plane3D::Plane3D(Point point, Point xPosition, Point yPosition, Point zPosition, double length)
-    : m_point(point), m_xPosition(xPosition), m_yPosition(yPosition), m_zPosition(zPosition), m_length(length) {}
+Plane3D::Plane3D(Point position, Point xDirection, Point yDirection, Point zDirection, double length)
+    : m_point(position), m_xDirection(xDirection), m_yDirection(yDirection), m_zDirection(zDirection), m_length(length) {}
 

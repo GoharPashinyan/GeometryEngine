@@ -4,16 +4,17 @@
 
 class Plane3D
 {
-    Point m_xPosition, m_yPosition, m_zPosition;
+    Point m_xDirection, m_yDirection, m_zDirection;
     Point m_point;
     double m_length;
 
     public:
     Plane3D() = delete;
-    Plane3D(Point point, Point xPosition, Point yPosition, Point zPosition, double length = 1.0);
+    Plane3D(Point position, Point xDirection, Point yDirection, Point zDirection, double length = 1.0);
 
     //Plane3D(Vector3D&, Point&) = delete;
     //Plane3D(Vector3D&&, Point&&) = delete;
+    Vector3D getNormalVector() const;
     
     ~Plane3D() = default;
 

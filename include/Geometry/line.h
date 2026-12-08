@@ -8,10 +8,9 @@ class Line{
     public:
     Line() = delete;
     Line(Point, Point);
-    Line(Line&);
+    Line(const Line&);
     Line(Line &&) = delete;
 
-    ~Line();
-
-
+    double Length() const;
+    ~Line(){};
 };

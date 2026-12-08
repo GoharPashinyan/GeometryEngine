@@ -19,6 +19,7 @@ class Point{
     void setZ(double z);
 
     Point& operator=(const Point&);
+    bool operator==(const Point&) const;
 
-    ~Point() = default;
+    ~Point(){};
 };

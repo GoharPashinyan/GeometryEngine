@@ -1,6 +1,6 @@
 #pragma once
 
-const int eps = 1e-9;
+const double eps = 1e-9;
 class Vector3D
 {
     double m_x;
@@ -20,7 +20,7 @@ class Vector3D
     void setZ(double z);
 
 
-    //double dot(const Vector3D&) const;
+    double dot(const Vector3D&) const;
     //double length();
 
     //Vector3D& operator+=(const Vector3D&);
@@ -28,8 +28,9 @@ class Vector3D
     //Vector3D& operator*=(const Vector3D&);
     //Vector3D& operator/=(const Vector3D&);
     Vector3D& operator=(const Vector3D&);
+    bool operator==(const Vector3D& other) const;
     //Vector3D operator+(const Vector3D&) const;
     //Vector3D operator-(const Vector3D&) const;
     //Vector3D operator*(const Vector3D&) const;
-    ~Vector3D() = default;
+    ~Vector3D(){};
 };
