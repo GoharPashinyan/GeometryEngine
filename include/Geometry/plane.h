@@ -5,7 +5,7 @@
 class Plane3D
 {
     Point m_xDirection, m_yDirection, m_zDirection;
-    Point m_point;
+    Point m_position;
     double m_length;
 
     public:
@@ -14,8 +14,12 @@ class Plane3D
 
     //Plane3D(Vector3D&, Point&) = delete;
     //Plane3D(Vector3D&&, Point&&) = delete;
+    Point getPosition() const;
+    double getLength() const;
+
     Vector3D getNormalVector() const;
-    
+
+
     ~Plane3D() = default;
 
     bool parallel(const Plane3D&) const;
