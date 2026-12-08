@@ -36,3 +36,13 @@ TEST(Vector3DTest, DefaultConstructorDeleted)
     EXPECT_FALSE((std::is_default_constructible<Vector3D>::value));
 }
 
+TEST(Vector3DTest, EqualityOperator)
+{
+    Vector3D v1(1.0, 2.0, 3.0);
+    Vector3D v2(1.0, 2.0, 3.0);
+    Vector3D v3(4.0, 5.0, 6.0);
+
+    EXPECT_TRUE(v1 == v2);
+    EXPECT_FALSE(v1 == v3);
+}
+

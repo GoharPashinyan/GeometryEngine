@@ -35,3 +35,12 @@ TEST(PointTest, DefaultConstructorDeleted)
     EXPECT_FALSE((std::is_default_constructible<Point>::value));
 }
 
+TEST(PointTest, EqualityOperator)
+{
+    Point p1(1.0, 2.0, 3.0);
+    Point p2(1.0, 2.0, 3.0);
+    Point p3(4.0, 5.0, 6.0);
+
+    EXPECT_TRUE(p1 == p2);
+    EXPECT_FALSE(p1 == p3);
+}
