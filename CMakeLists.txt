@@ -13,13 +13,16 @@ find_package(GTest REQUIRED)
 
 # Geometry Engine Library
 add_library(GeometryEngine
-    src/Geometry/point.cpp
-    src/Geometry/vector.cpp
-    src/Geometry/plane.cpp
-    src/Geometry/line.cpp
-    src/Geometry/safe_object.cpp
-    src/Geometry/action/plane_action.cpp
-    src/Geometry/action/line_action.cpp
+    src/geometry/kernel/point.cpp
+    src/geometry/kernel/vector.cpp
+    src/geometry/kernel/plane.cpp
+    src/geometry/kernel/line.cpp
+    src/geometry/safe_object.cpp
+    src/geometry/action/plane_action.cpp
+    src/geometry/action/line_action.cpp
+    src/geometry/engine/plane_engine.cpp
+    src/geometry/engine/line_engine.cpp
+
 )
 
 target_include_directories(GeometryEngine PUBLIC
@@ -33,7 +36,7 @@ target_link_libraries(GeometryEngine PUBLIC
 # WebSocket Server
 add_executable(GeometryServer
     server/main.cpp
-    server/WebSocketServer.cpp
+    server/webSocketServer.cpp
     src/parser/parser.cpp
 )
 
@@ -56,7 +59,7 @@ target_link_libraries(GeometryServer PRIVATE
 enable_testing()
 
 add_executable(GeometryTests
-    unity_test/point_test.cpp
+    unit_test/point_test.cpp
 )
 
 target_link_libraries(GeometryTests PRIVATE

@@ -26,9 +26,7 @@ function sendNextRequest() {
     const request = requests[currentRequest];
 
     console.log(`Sending request ${currentRequest + 1}...`);
-    console.log("Request object:", request);
 
-    // Convert JavaScript object to JSON string
     const payload = JSON.stringify(request);
 
     if (typeof payload !== "string" || payload.length === 0) {

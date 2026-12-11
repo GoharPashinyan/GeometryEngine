@@ -1,9 +1,8 @@
 
 #pragma once
 
-#include "Geometry/point.h"
+#include "geometry/kernel/point.h"
 #include <nlohmann/json.hpp>
-#include <string>
 
 class Parser
 {
@@ -29,6 +28,5 @@ public:
     static LineData parseLine(const nlohmann::json& request);
 
 private:
-    static Point parsePoint(const nlohmann::json& data,
-                            const std::string& field);
+    static Point parsePoint(const nlohmann::json& data);
 };
