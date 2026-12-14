@@ -18,14 +18,12 @@ class Point{
     void setY(double);
     void setZ(double);
     Point cross(const Point&) const;
-    Point operator+(const double) const;
-    Point operator-(const double) const;
+    double dot(const Point&) const;
+    Point operator-(const Point&) const;
     Point& operator=(const Point&);
 
     bool operator!=(const Point&) const;
     bool operator==(const Point&) const;
-    bool operator >(const Point&) const;
-    bool operator <(const Point&) const;
 
     ~Point(){};
 };
