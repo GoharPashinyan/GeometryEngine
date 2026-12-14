@@ -1,30 +1,181 @@
-Document
+Project name - GeometryEngine
 
--------------Plane-------------------
+This is a CAD project where you can create multiple planes. On each plane you can create geometric objects "circles, points, and lines".
+The project written in C++. It uses a Node.js client to communicate with the C++ server.
 
--what will you get
-        - you have a plane where you can create many objects. that can be circle, line and point
+The first step you can create Plane. If there is no active plane you cannot create any geometric object.
+
+
+                        -----------Plane-----------
+
+To create a Plane you need provide parameters:
+        Action      - action type (PlaneAction) send 0 means Plane
+        Operation   - 0 means create plane
+        Point       - center point of the plane
+        X direction - direction of the X-axis
+        Y direction - direction of the Y-axis
+        Z direction - direction of the Z-axis
+        Length      - length of the plane.
+
+To update a Plane you need provide parameters:
+        Action      - action type (PlaneAction) send 0 means Plane
+        Operation   - id(exampe 10) which plane to update
+        Point       - center point of the plane
+        X direction - direction of the X-axis
+        Y direction - direction of the Y-axis
+        Z direction - direction of the Z-axis
+        Length      - length of the plane.
+
+To activate a plane, you  only need 3 parameters:
+        Action      - action type (PlaneAction) send 0 means Plane
+        Operation   - id plane,  of which plane to activate
+        Operation   - 2 means activate plane
+
+To deactivate a plane, you only need 3 parameter:
+        Action      - action type (PlaneAction) send 0 means Plane
+        Operation   - id plane,  of which plane to activate
+        Operation   - 3 means deactivate plane 
 
 -Constraints
-        - Your plane have only 6 direction, (direction coordinats correct where X x Y == Z)
+        - Your plane have only 6 direction, (direction coordinats correct when X x Y == Z)
                 X = (1, 0, 0)   Y = (0, 1, 0)    Z = (0, 0, 1)
                 X = (1, 0, 0)   Y = (0, -1, 0)   Z = (0, 0, -1)
                 X = (1, 0, 0)   Y = (0, 0, -1)   Z = (0, 1, 0)
                 X = (1, 0, 0)   Y = (0, 0, 1)    Z = (0, -1, 0)
                 X = (0, 1, 0)   Y = (0, 0, 1)    Z = (1, 0, 0)
                 X = (0, 1, 0)   Y = (0, 0, -1)   Z = (-1, 0, 0)
-        - Length can be only positive number (int or double value)
-        - Center coordinate been valid in that direction
+        - Length must be a positive number (int or double value) // Maximum sze constraint
+        - Center point must lie on the coordinate plane(XY->Z = 0, XZ->Y = 0, YZ->X = 0)
+        - Only one plane can be active.You cannot create another plane if have active Plane
+        - If the Plane is udpated, all components on it are updated. // Posiible to not implement
 
--a
+-Plane management
+        - Create Plane
+        - Update Plane
+        - Activate Plane
+        - Deactivate Plane
+
+-Example
+        1. Create Plane: Send a JSON array with the following parameters: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10]
+           Answer: Return created coordinates: ID Position, xDirecton, yDirection, zDirection and Length.[id, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10]
+        2. Update Plane: Send a JSON array with the following parameters: [0, id, [0, 0, 0], [1, 0, 0], [0, -1, 0], [0, 0, -1], 20]
+           Answer: Return update coordinates: ID Position, xDirecton, yDirection, zDirection and Length. [id, [0, 0, 0], [1, 0, 0], [0, -1, 0], [0, 0, -1], 20]
+        3. Activate Plane: Send a JSON array with the following parameters: [0, id, 2]
+           Answer: Return id which plane activate: [id]
+        4. Deactivate Plane: Send a JSON array with the following parameters: [0, id, 3]
+           Answer: Return the Id which plane deactivate: [id]
 
 
+                        -----------Line-----------
 
------------------Line---------------
+If you have an active plane you can create a Line.
 
--what will you get
-        - you can have line in the plane
+To create a Line you need to provide parameters:
+        Action      - action type (LineAction), 1 means Line
+        Operation   - 0 means create line
+        Point1      - starting point of the line
+        Point2      - endpoint of the line
+
+To update a Line you need to provide parameters:
+        Action      - action type (LineAction), 1 means Line
+        Operation   - id(exampe 10) which line to update
+        Point1      - starting point of the line
+        Point2      - endpoint of the line
 
 -Constraints
-        - your line alwois have a plan
-        -     
+        - p1 and p2 cannot be one coordinate
+        - if not active plane we cannot create Line
+        - you must make sure that p1 and p2 in the plane, otherwise the program will throw an error message
+
+-Line management
+        -Create line
+        -Update line
+
+-Example 
+        1. Create Line: Send JSON format array provide parameters: [1, 0, [1, 0, 0], [0, 1, 0]]
+           Answer: Return created coordinates: ID Point1 and Point2: [id, [1, 0, 0], [0, 1, 0]]
+        2. Update Line: Send JSON format array provide parameters: [1, id, [1, 2, 0], [4, 1, 0]]
+           Answer: Return update coordinates: ID Point1 and Point2: [id, [1, 2, 0], [4, 1, 0]]
+
+
+                        ----------Circle------------
+
+
+
+                        -----------Point------------
+
+If you have an active plane you can create a Point.
+
+To create a Point you need to provide the following parameters:
+        Action      - action type (PointAction), 3 means Point
+        Operation   - 0 means create Point
+        X           - Point X coordinate, double type
+        Y           - Point Y coordinate, double type
+        Z           - Point Z coordinate, double type
+
+-Constraints
+        - If not active plane we cannot create Point
+        - You must make sure that Point in the plane, otherwise the program will throw an error message
+
+-Point management
+        - Create Point
+        - Update Point
+
+-Example
+        1. Create Point: Send JSON format array provide parameters: [1, 0, [1, 0, 0]]
+           Answer: Return created coordinates: ID and Point: [id, [1, 0, 0]]
+        2. Update Point: Send JSON format array provide parameters: [1, id, [1, 2, 0]]
+           Answer: Return update coordinates: ID and Point: [id, [1, 2, 0]]
+
+
+
+--------------------------------Program Structure---------------------------
+-client 
+-------src()
+-include
+-------exception() 
+-------geometry()
+---------------action()
+---------------engine()
+---------------kernel()
+---------------safe_object.h
+-------parser()
+-server()
+-------main.cpp
+-------webSocketServer.cpp
+-------webSocketServer.h
+-src
+-------exception()
+-------geometry()
+---------------action()
+---------------engine()
+---------------kernel()
+---------------safe_object.cpp
+-------parser()
+-unit_test()
+
+
+-exception()  The GeometryException error code handler. Used when the user enters an invalid parameter. Also uses nlohmann::json::parse_error to catch json errors and std::exception& to catch C++ and hidden errors
+
+-geometry()   Here is my basic Geometry program. I have divided it into 3 parts: kernel, engine, action. When worked in object  Kernel file write vector, point, line, circle and plane class. When we work with an object, the ACTION level determines which operation on the geometric object should be called. And within the ACTION, the action to be performed is determined, which is done at the ENGINE level, and the kernel level is used for each.
+
+-webSocketServer  This is my C++ server and it provides the connection with the client. This is where TRY CATCH are made and in case of incorrect data, the appropriate message is sent back to the user.
+
+-safe_object  This file is my storage. It stores all objects as we create them and allows us to work with those objects later.
+
+-parser()     Parser helps parse a JSON file into objects so that our program can work with that data.
+
+-unit_test()  unit test file
+
+
+
+------------------------------Build and Run----------------------------
+
+The program is built using CMAKE. You need a have 'ws' library.
+Build command: Go to the /home/gohar/GeometryEngine folder
+               Run the following commands in the terminal: cmake -S . -B build
+                                                           cmake --build build
+                We get build/GeometryServer.exe executable
+                Run that exe command: ./build/GeometryServer
+                On the client side we run the corresponding js file: node src/client.js
+
