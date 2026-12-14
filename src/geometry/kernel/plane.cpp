@@ -13,4 +13,15 @@ double Plane3D::getLength() const
 {
     return m_length;
 }
-
+Point Plane3D::getXDirection() const
+{
+    return m_xDirection;
+}
+Point Plane3D::getYDirection() const
+{
+    return m_yDirection;
+}
+Point Plane3D::getZDirection() const
+{
+    return m_zDirection;
+}

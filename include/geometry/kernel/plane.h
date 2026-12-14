@@ -15,6 +15,9 @@ class Plane3D
     //Plane3D(Vector3D&, Point&) = delete;
     //Plane3D(Vector3D&&, Point&&) = delete;
     Point getPosition() const;
+    Point getXDirection() const;
+    Point getYDirection() const;
+    Point getZDirection() const;
     double getLength() const;
 
     Vector3D getNormalVector() const;
