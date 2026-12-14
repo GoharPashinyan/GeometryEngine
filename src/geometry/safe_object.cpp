@@ -1,8 +1,10 @@
+#include <utility>
+
 #include "geometry/kernel/plane.h"
 #include "geometry/kernel/line.h"
 #include "geometry/safe_object.h"
 #include "geometry/kernel/point.h"
-#include <utility>
+#include "exception/geometry_exception.h"
 
 SafeObject::SafeObject() = default;
 
@@ -27,10 +29,35 @@ Plane3D* SafeObject::getPlane(int id)
     return it->second.get();
 }
 
-// Plane3D* PlaneEngine::activePlane(int id)
-// {
-//     getPlane(id);
-// }
+void SafeObject::setActivePlane(int planeId)
+{
+    if (isActivePlane())
+    {
+        throw GeometryException(ErrorType::PlaneAlreadyActive, "Another plane is already active");
+    }
+    if (getPlane(planeId) == nullptr)
+    {
+        throw GeometryException(ErrorType::InvalidPlaneID, "No plane with this ID");
+    }
+    m_activePlaneId = planeId;
+}
+
+bool SafeObject::isActivePlane() const
+{
+    return m_activePlaneId != 0;
+}
+void SafeObject::deactivatePlane()
+{
+    m_activePlaneId = 0;
+}
+int SafeObject::getActivePlaneId() const
+{
+    if (!isActivePlane())
+    {
+        throw GeometryException(ErrorType::NoActivePlane, "No active plane.");
+    }
+    return m_activePlaneId;
+}
 
 //Line function
 int SafeObject::addLine(std::unique_ptr<Line> line, int planeId)

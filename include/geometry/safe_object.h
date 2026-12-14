@@ -20,6 +20,7 @@ private:
     std::unordered_map<int, int> m_pointObjects;
     
     int m_nextId = 1;
+    int m_activePlaneId = 0;
 
 public:
     SafeObject();
@@ -32,5 +33,11 @@ public:
     Line* getLine(int);
     Point* getPoint(int);
     ~SafeObject();
+
+    void setActivePlane(int planeId);
+    void deactivatePlane();
+
+    bool isActivePlane() const;
+    int getActivePlaneId() const;
 };
 

@@ -1,67 +1,39 @@
-
 #include "parser/parser.h"
+#include "exception/geometry_exception.h"
 
-#include <stdexcept>
-
-Point Parser::parsePoint(const nlohmann::json& data)
+Point Parser::parsePoint(const nlohmann::json& request)
 {
-    if (!data.is_array() || data.size() != 3)
+    if (!request.is_array() || request.size() != 3)
     {
-        throw std::invalid_argument(
-            "Point must contain exactly 3 coordinates."
-        );
+        throw GeometryException(ErrorType::InvalidRequestFormat,"Point must contain exactly 3 coordinates.");
     }
 
-    for (const auto& coordinate : data)
+    for (const auto& coordinate : request)
     {
         if (!coordinate.is_number())
         {
-            throw std::invalid_argument(
-                "Point coordinates must be numbers."
-            );
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Point coordinates must be numbers.");
         }
     }
-
     return Point(
-        data[0].get<double>(),
-        data[1].get<double>(),
-        data[2].get<double>()
+        request[0].get<double>(),
+        request[1].get<double>(),
+        request[2].get<double>()
     );
 }
 
-Parser::PlaneData Parser::parsePlane(
-    const nlohmann::json& request)
+Parser::PlaneData Parser::parsePlane(const nlohmann::json& request)
 {
-    if (!request.is_array())
+    if (!request.is_array() || request.size() != 7)
     {
-        throw std::invalid_argument(
-            "Request must be an array."
-        );
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Plane Create requires exactly 7 arguments.");
     }
-
-    if (request.size() != 7)
-    {
-        throw std::invalid_argument(
-            "Plane Create requires exactly 7 arguments."
-        );
-    }
-
     if (!request[6].is_number())
     {
-        throw std::invalid_argument(
-            "Length must be a number."
-        );
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Length must be a number.");
     }
 
     double length = request[6].get<double>();
-
-    if (length <= 0)
-    {
-        throw std::invalid_argument(
-            "Length must be greater than zero."
-        );
-    }
-
     return {
         parsePoint(request[2]),
         parsePoint(request[3]),
@@ -71,42 +43,15 @@ Parser::PlaneData Parser::parsePlane(
     };
 }
 
-Parser::LineData Parser::parseLine(
-    const nlohmann::json& request)
+Parser::LineData Parser::parseLine(const nlohmann::json& request)
 {
-    if (!request.is_array())
+    if (!request.is_array() || request.size() != 4)
     {
-        throw std::invalid_argument(
-            "Request must be an array."
-        );
-    }
-
-    if (request.size() != 5)
-    {
-        throw std::invalid_argument(
-            "Line Create requires exactly 5 arguments."
-        );
-    }
-
-    if (!request[2].is_number_integer())
-    {
-        throw std::invalid_argument(
-            "Plane ID must be an integer."
-        );
-    }
-
-    int planeId = request[2].get<int>();
-
-    if (planeId <= 0)
-    {
-        throw std::invalid_argument(
-            "Plane ID must be greater than zero."
-        );
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Line Create requires exactly 4 arguments.");
     }
 
     return {
-        planeId,
-        parsePoint(request[3]),
-        parsePoint(request[4])
+        parsePoint(request[2]),
+        parsePoint(request[3])
     };
 }
