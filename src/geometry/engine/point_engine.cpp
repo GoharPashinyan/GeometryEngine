@@ -1,15 +1,42 @@
 
-int PointEngine::create(const int PlaneId, const double& x, const double& y, const double& z)
+#include <cmath>
+
+#include "geometry/kernel/plane.h"
+#include "geometry/engine/point_engine.h"
+#include "geometry/safe_object.h"
+#include "exception/geometry_exception.h"
+
+int PointEngine::create(SafeObject& m_safeObject, const double& x, const double& y, const double& z)
 {
-     if(m_safeObject.getPlane(planeId) == nullptr)
+    if(!m_safeObject.isActivePlane())
     {
-        throw std::invalid_argument("Plane with the given ID does not exist.");
+        throw GeometryException(ErrorType::NoActivePlane,"No active plane");
     }
-    else if(!isPointOnPlane(planeId, p1))
+
+    int planeId = m_safeObject.getActivePlaneId();
+    if(!isPointOnPlane(m_safeObject, planeId, x, y, z))
     {
-        throw std::invalid_argument("The line is not on the specified plane.");
+        throw GeometryException(ErrorType::PointNotOnPlane, "The point is not on the plane.");    
     }
-    auto point = std::make_unique<Point>(p1);
+    auto point = std::make_unique<Point>(x, y, z);
 
     return m_safeObject.addPoint(std::move(point), planeId);
+}
+
+bool PointEngine::isPointOnPlane(SafeObject& m_safeObject, int planeId, const double x, const double y, const double z)
+{
+    Plane3D* plane = m_safeObject.getPlane(planeId);
+    if (!plane)
+    {
+        return false; // Id ով plane գոյություն չունի
+    }
+    double half = plane->getLength()/2;
+    Point p(x, y, z);
+    Point direction = p - plane->getPosition();
+
+    double localX = direction.dot(plane->getXDirection());
+    double localY = direction.dot(plane->getYDirection());
+    double localZ = direction.dot(plane->getZDirection());
+
+    return std::abs(localX) <= half+eps && std::abs(localY) <= half+eps && std::abs(localZ) <= eps;
 }
