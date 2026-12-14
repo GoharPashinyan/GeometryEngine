@@ -20,8 +20,11 @@ add_library(GeometryEngine
     src/geometry/safe_object.cpp
     src/geometry/action/plane_action.cpp
     src/geometry/action/line_action.cpp
+    src/geometry/action/point_action.cpp
     src/geometry/engine/plane_engine.cpp
     src/geometry/engine/line_engine.cpp
+    src/geometry/engine/point_engine.cpp
+    src/exception/geometry_exception.cpp
 
 )
 
