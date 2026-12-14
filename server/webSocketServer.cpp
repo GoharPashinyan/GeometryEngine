@@ -1,16 +1,15 @@
-
-#include "webSocketServer.h"
-
-#include <iostream>
 #include <memory>
 #include <stdexcept>
 
 #include <nlohmann/json.hpp>
 
 #include "parser/parser.h"
-
+#include "webSocketServer.h"
 #include "geometry/action/action.h"
 #include "geometry/action/plane_action.h"
+#include "geometry/action/line_action.h"
+#include "geometry/action/point_action.h"
+#include "exception/geometry_exception.h"
 
 using Json = nlohmann::json;
 
@@ -34,37 +33,27 @@ void WebSocketServer::run(uint16_t port)
     m_server.run();
 }
 
-void WebSocketServer::onMessage(
-    ConnectionHandle hdl,
-    MessagePtr message
-)
+void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 {
     Json response;
-
     try
     {
-        // 1. Ստանում ենք JSON տեքստը
-        const std::string payload = message->get_payload();
+        const std::string payload = message->get_payload(); // 1. Ստանում ենք JSON տեքստը
 
-        // 2. JSON տեքստը դարձնում ենք JSON array
-        Json request = Json::parse(payload);
+        Json request = Json::parse(payload);  // 2. JSON տեքստը դարձնում ենք JSON array
 
-        // 3. Ստուգում ենք՝ արդյոք ստացված տվյալը array է
-        if (!request.is_array())
+        if (!request.is_array()) // 3. Ստուգում ենք՝ արդյոք ստացված տվյալը array է
         {
-            throw std::invalid_argument(
-                "Request must be a JSON array."
-            );
+            throw nlohmann::json::type_error::create(302, "Request must be a JSON array.", &request);
         }
-
         // 4. Ստուգում ենք Action-ի և Operation-ի կոդերը
-        if (request.size() < 2 ||
-            !request[0].is_number_integer() ||
-            !request[1].is_number_integer())
+        if (request.size() < 2 || !request[0].is_number_integer() || !request[1].is_number_integer())
         {
-            throw std::invalid_argument(
-                "Missing or invalid action or operation code."
-            );
+            throw nlohmann::json::type_error::create(302, "Missing or invalid action or operation code.", &request);
+        }
+        if (!request[0].is_number_integer() || !request[1].is_number_integer())
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Action and operation codes must be integers.");
         }
 
         const int actionType = request[0].get<int>();
@@ -76,47 +65,54 @@ void WebSocketServer::onMessage(
         // 5. Որոշում ենք՝ որ Action-ն է անհրաժեշտ
         if (actionType == 0 && operation == 0)
         {
-            // Parser-ը ստանում է ամբողջ array-ը
-            auto data = Parser::parsePlane(request);
+            auto data = Parser::parsePlane(request);// Parser-ը ստանում է ամբողջ array-ը
 
-            // Ստեղծում ենք PlaneAction
-            action = std::make_unique<PlaneAction>(
-                m_safeObject,
-                data
-            );
-
+            action = std::make_unique<PlaneAction>(m_safeObject, data);// Ստեղծում եմ PlaneAction
             successMessage = "Plane created";
+        }
+        else if(actionType == 1 && operation == 0)
+        {
+            auto data = Parser::parseLine(request);
+
+            action = std::make_unique<LineAction>(m_safeObject, data);// Ստեղծում եմ LineAction
+            successMessage = "Line created";
         }
         else
         {
-            throw std::invalid_argument(
-                "Unknown action or operation code."
-            );
+            throw std::invalid_argument("Unknown action or operation code.");
         }
-
-        // 6. Կատարում ենք Action-ը
-        int id = action->execute();
+        int id = action->execute(); // 6. Կատարում ենք Action-ը
 
         // 7. Պատրաստում ենք հաջող պատասխանը
         response = {
-            {"status", "success"},
-            {"message", successMessage},
+            {"status", successMessage},
             {"id", id}
+            //պետք ա հետ պատասխանն էլ ստեղ ավելացնեմ
+        };
+    }    
+    catch (const nlohmann::json::parse_error& e)
+    {
+        response = {
+            {"status", "error"},
+            {"type", "InvalidJSON"},
+            {"message", e.what()}
+        };
+    }
+    catch (const GeometryException& e)
+    {
+        response = {
+            {"status", "error"},
+            {"type", static_cast<int>(e.getErrorType())},
+            {"message", e.what()}
         };
     }
     catch (const std::exception& e)
     {
-        // 8. Սխալի դեպքում պատրաստում ենք error պատասխանը
         response = {
             {"status", "error"},
             {"message", e.what()}
         };
     }
-
     // 9. Ուղարկում ենք պատասխանը Client-ին
-    m_server.send(
-        hdl,
-        response.dump(),
-        websocketpp::frame::opcode::text
-    );
+    m_server.send(hdl, response.dump(), websocketpp::frame::opcode::text);
 }
