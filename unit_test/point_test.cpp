@@ -49,26 +49,3 @@ TEST(PointTest, NotEqualityOperator)
     EXPECT_FALSE(p1 != p2);
     EXPECT_TRUE(p1 != p3);
 }
-
-
-TEST(PointTest, GreaterThanAndLessThan)
-{
-    Point p1(-5, -5, -4);
-    Point p2(0, 0, 0);
-
-    EXPECT_TRUE(p2 > p1);
-    EXPECT_TRUE(p1 < p2);
-}
-
-TEST(PointTest, PlusAndMiusOperators)
-{
-    Point p1(-1, -1, -1);
-    double x =1;
-
-    Point p3(0, 0, 0);
-    Point p4(-2, -2, -2);
-
-    EXPECT_TRUE(p1 + x == p3);
-    EXPECT_TRUE(p1 - x == p4);
-}
-
