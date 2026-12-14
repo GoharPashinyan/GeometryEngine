@@ -6,6 +6,6 @@
 
 namespace LineEngine
 {
-    int create(SafeObject&, int, const Point&, const Point&);
+    int create(SafeObject&, const Point&, const Point&);
     bool isLineOnPlane(SafeObject&, int, const Point&, const Point&);
 }
