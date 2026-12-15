@@ -1,7 +1,6 @@
 #pragma once
 #include "geometry/kernel/vector.h"
 
-
 class Point{
 
     Vector3D m_p;

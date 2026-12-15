@@ -3,9 +3,10 @@
 
 #include "geometry/safe_object.h"
 #include "geometry/kernel/point.h"
+#include "parser/parser.h"
 
 namespace LineEngine
 {
-    int create(SafeObject&, const Point&, const Point&);
+    void create(SafeObject&, Parser::LineData&);
     bool isLineOnPlane(SafeObject&, int, const Point&, const Point&);
 }

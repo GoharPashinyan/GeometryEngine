@@ -14,3 +14,8 @@ double Line::Length() const
 
     return std::sqrt(dx * dx + dy * dy + dz * dz);
 }
+
+Parser::LineData Line::getData() const
+{
+    return {0, m_p1, m_p2};
+}

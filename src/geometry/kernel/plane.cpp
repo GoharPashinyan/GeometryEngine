@@ -25,3 +25,8 @@ Point Plane3D::getZDirection() const
 {
     return m_zDirection;
 }
+
+Parser::PlaneData Plane3D::getData() const
+{
+    return {0, m_position, m_xDirection, m_yDirection, m_zDirection, m_length};
+}

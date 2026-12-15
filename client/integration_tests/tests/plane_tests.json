@@ -1,0 +1,16 @@
+[
+    {
+        "name": "Create valid plane",
+        "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        "expected": {
+            "status": "success"
+        }
+    },
+    {
+        "name": "Plane with negative length",
+        "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], -10],
+        "expected": {
+            "status": "error"
+        }
+    }
+]

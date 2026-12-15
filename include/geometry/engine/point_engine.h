@@ -1,9 +1,11 @@
 #pragma once
 
+#include "parser/parser.h"
+
 class SafeObject;
 class Point;
 namespace PointEngine
 {
-    int create(SafeObject&, const double&, const double&, const double&);
+    void create(SafeObject&, Parser::PointData&);
     bool isPointOnPlane(SafeObject&, int, const double, const double, const double);
 }

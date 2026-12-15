@@ -100,6 +100,33 @@ To update a Line you need to provide parameters:
 
                         ----------Circle------------
 
+If you have an active plane you can create a Circle.
+
+To create a Cirle you need to provide parameters:
+        Action      - action type (CircleAction), 2 means Circle
+        Operation   - 0 means create circle
+        Point       - center coordinate
+        double      - radius coordinate
+
+To update a Circle you need to provide parameters:
+        Action      - action type (CircleAction), 2 means Circle
+        Operation   - id(exampe 10) which circle to update
+        Point       - center coordinate
+        double      - radius coordinate
+
+-Constraints
+        - circle has a bounding box, and it must be ensured that the circle lies in the plane , otherwise the program will throw an error message
+        - if not active plane we cannot create Circle
+
+-Circle management
+        -Create Circle
+        -Update circle
+
+-Example 
+        1. Create Circle: Send JSON format array provide parameters: [1, 0, [1, 0, 0], 10]
+           Answer: Return created coordinates: ID center and radius: [id, [1, 0, 0], 10]
+        2. Update Circle: Send JSON format array provide parameters: [1, id, [1, 2, 0] 20]
+           Answer: Return update coordinates: ID, center and radius: [id, [1, 2, 0], 20]
 
 
                         -----------Point------------
@@ -132,6 +159,7 @@ To create a Point you need to provide the following parameters:
 --------------------------------Program Structure---------------------------
 -client 
 -------src()
+-------integration_tests()
 -include
 -------exception() 
 -------geometry()
@@ -154,14 +182,15 @@ To create a Point you need to provide the following parameters:
 -------parser()
 -unit_test()
 
+-integration_tests()  This file contains the tests for the entire program. There are various cases here that check whether the created geometric objects are created correctly or not.
 
 -exception()  The GeometryException error code handler. Used when the user enters an invalid parameter. Also uses nlohmann::json::parse_error to catch json errors and std::exception& to catch C++ and hidden errors
 
--geometry()   Here is my basic Geometry program. I have divided it into 3 parts: kernel, engine, action. When worked in object  Kernel file write vector, point, line, circle and plane class. When we work with an object, the ACTION level determines which operation on the geometric object should be called. And within the ACTION, the action to be performed is determined, which is done at the ENGINE level, and the kernel level is used for each.
+-geometry()   Here is project basic Geometry program. Have divided it into 3 parts: kernel, engine, action. When worked in object  Kernel file write vector, point, line, circle and plane class. When we work with an object, the ACTION level determines which operation on the geometric object should be called. And within the ACTION, the action to be performed is determined, which is done at the ENGINE level, and the kernel level is used for each.
 
--webSocketServer  This is my C++ server and it provides the connection with the client. This is where TRY CATCH are made and in case of incorrect data, the appropriate message is sent back to the user.
+-webSocketServer  This is project C++ server and it provides the connection with the client. This is where TRY CATCH are made and in case of incorrect data, the appropriate message is sent back to the user.
 
--safe_object  This file is my storage. It stores all objects as we create them and allows us to work with those objects later.
+-safe_object  This file is project storage. It stores all objects as we create them and allows us to work with those objects later.
 
 -parser()     Parser helps parse a JSON file into objects so that our program can work with that data.
 
@@ -178,4 +207,3 @@ Build command: Go to the /home/gohar/GeometryEngine folder
                 We get build/GeometryServer.exe executable
                 Run that exe command: ./build/GeometryServer
                 On the client side we run the corresponding js file: node src/client.js
-

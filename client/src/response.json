@@ -1,0 +1,23 @@
+[{
+    "message": "",
+    "status": "error : InvalidPlaneParameters"
+}, {
+    "message": "",
+    "status": "error : InvalidPlaneParameters"
+}, {
+    "message": "Plane Create requires exactly 7 arguments.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "Plane Create requires exactly 7 arguments.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "id": 1,
+    "plane": {
+        "length": 10,
+        "point": [0, 0, 0],
+        "x": [1, 0, 0],
+        "y": [0, 1, 0],
+        "z": [0, 0, 1]
+    },
+    "status": "Plane created"
+}]

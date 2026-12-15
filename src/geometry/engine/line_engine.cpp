@@ -7,25 +7,26 @@
 #include "geometry/engine/point_engine.h"
 #include "exception/geometry_exception.h"
 
-int LineEngine::create(SafeObject& m_safeObject, const Point& p1, const Point& p2)
+void LineEngine::create(SafeObject& m_safeObject, Parser::LineData& m_data)
 {
     if (!m_safeObject.isActivePlane())
     {
         throw GeometryException(ErrorType::NoActivePlane,"No active plane.");
     }
-    else if (p1 == p2)
+    else if (m_data.p1 == m_data.p2)
     {
         throw GeometryException(ErrorType::InvalidLineParameters, "The two points of the line cannot be the same.");
     }
 
     int planeId = m_safeObject.getActivePlaneId();
-    if (!isLineOnPlane(m_safeObject, planeId, p1, p2))
+    if (!isLineOnPlane(m_safeObject, planeId, m_data.p1, m_data.p2))
     {
         throw GeometryException(ErrorType::LineNotOnPlane, "The line is not on the plane.");
     }
 
-    auto line = std::make_unique<Line>(p1, p2);
-    return m_safeObject.addLine(std::move(line), planeId);
+    auto line = std::make_unique<Line>(m_data.p1, m_data.p2);
+    m_data = line->getData();
+    m_data.id = m_safeObject.addLine(std::move(line), planeId);
 }
 
 bool LineEngine::isLineOnPlane(SafeObject& m_safeObject, int planeId, const Point& p1, const Point& p2)

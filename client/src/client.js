@@ -5,7 +5,7 @@ const path = require("path");
 
 const client = new WebSocket("ws://localhost:9002");
 
-const requests = JSON.parse(
+const json = JSON.parse(
     fs.readFileSync(path.join(__dirname, "request.json"), "utf8")
 );
 
@@ -16,16 +16,42 @@ client.on("open", () => {
     sendNextRequest();
 });
 
+function formatJson(value, indent = 0) {
+    const spaces = " ".repeat(indent);
+
+    if (Array.isArray(value)) {
+        return `[${value.map(item => formatJson(item, indent)).join(", ")}]`;
+    }
+
+    if (value !== null && typeof value === "object") {
+        const entries = Object.entries(value);
+
+        if (entries.length === 0) return "{}";
+
+        const formatted = entries.map(([key, val]) =>
+            `${" ".repeat(indent + 4)}${JSON.stringify(key)}: ${formatJson(val, indent + 4)}`
+        );
+
+        return `{\n${formatted.join(",\n")}\n${spaces}}`;
+    }
+
+    return JSON.stringify(value);
+}
+
 function sendNextRequest() {
-    if (currentRequest >= requests.length) {
+    if (currentRequest >= json.length) {
         console.log("All requests completed.");
+
+        fs.writeFileSync(
+            path.join(__dirname, "response.json"),
+            formatJson(json)
+        );
+
         client.close();
         return;
     }
 
-    const request = requests[currentRequest];
-
-    console.log(`Sending request ${currentRequest + 1}...`);
+    const request = json[currentRequest];
 
     const payload = JSON.stringify(request);
 
@@ -37,10 +63,12 @@ function sendNextRequest() {
 
     client.send(payload);
 }
-
 client.on("message", data => {
-    console.log("Server response:");
-    console.log(JSON.stringify(JSON.parse(data), null, 4));
+    const response = JSON.parse(data);
+
+    json[currentRequest] = response;
+
+    console.log(formatJson(response));
 
     currentRequest++;
     sendNextRequest();

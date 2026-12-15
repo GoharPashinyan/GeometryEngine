@@ -1,12 +1,21 @@
 #include "geometry/action/plane_action.h"
 #include "geometry/engine/plane_engine.h"
-#include <stdexcept>
-#include <cmath>
+#include "exception/geometry_exception.h"
 
-PlaneAction::PlaneAction(SafeObject& safeObject, Parser::PlaneData& data) : m_safeObject(safeObject), m_data(data){}
+PlaneAction::PlaneAction(SafeObject& safeObject, Parser::PlaneData& data, int operation)
+            : Action(safeObject, operation), m_data(data){}
 
-int PlaneAction::execute()
+void PlaneAction::execute()
 {
-    return PlaneEngine::create(m_safeObject, m_data.point, m_data.x, m_data.y, m_data.z, m_data.length);
-
+    switch(m_operation)
+    {
+        case 0:
+            PlaneEngine::create(m_safeObject, m_data);
+            break;
+        case 1:
+            // Update
+            break;
+        default:
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Unknown operation.");
+    }
 }

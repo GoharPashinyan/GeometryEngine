@@ -1,7 +1,7 @@
 #pragma once
 #include "geometry/kernel/point.h"
 #include "geometry/kernel/vector.h"
-
+#include "parser/parser.h"
 class Plane3D
 {
     Point m_xDirection, m_yDirection, m_zDirection;
@@ -14,6 +14,8 @@ class Plane3D
 
     //Plane3D(Vector3D&, Point&) = delete;
     //Plane3D(Vector3D&&, Point&&) = delete;
+    Parser::PlaneData getData() const;
+
     Point getPosition() const;
     Point getXDirection() const;
     Point getYDirection() const;

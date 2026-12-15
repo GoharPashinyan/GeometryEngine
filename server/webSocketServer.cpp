@@ -2,7 +2,10 @@
 #include <stdexcept>
 
 #include <nlohmann/json.hpp>
+#include <iostream>
 
+#include "geometry/kernel/point.h"
+#include "geometry/kernel/plane.h"
 #include "parser/parser.h"
 #include "webSocketServer.h"
 #include "geometry/action/action.h"
@@ -12,6 +15,15 @@
 #include "exception/geometry_exception.h"
 
 using Json = nlohmann::json;
+
+Json pointToJson(const Point& point)
+{
+    return {
+        point.getX(),
+        point.getY(),
+        point.getZ()
+    };
+}
 
 WebSocketServer::WebSocketServer()
 {
@@ -35,6 +47,7 @@ void WebSocketServer::run(uint16_t port)
 
 void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 {
+    std::cout << "Received request: " << message->get_payload() << std::endl;
     Json response;
     try
     {
@@ -62,33 +75,43 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         std::unique_ptr<Action> action;
         std::string successMessage;
 
-        // 5. Որոշում ենք՝ որ Action-ն է անհրաժեշտ
         if (actionType == 0 && operation == 0)
         {
-            auto data = Parser::parsePlane(request);// Parser-ը ստանում է ամբողջ array-ը
-
-            action = std::make_unique<PlaneAction>(m_safeObject, data);// Ստեղծում եմ PlaneAction
-            successMessage = "Plane created";
+            auto m_data = Parser::parsePlane(request);// Parser-ը ստանում է ամբողջ array-ը
+            action = std::make_unique<PlaneAction>(m_safeObject, m_data, operation);// Ստեղծում եմ PlaneAction
+            action->execute();
+            
+            if(operation == 0)
+            {
+                successMessage = "Plane created";
+            }
+            else if(operation == 1)
+            {
+                successMessage = "Plane updated";
+            }
+            response = {
+                {"status", successMessage},
+                {"id", m_data.id},
+                {"plane", {
+                {"point", pointToJson(m_data.position)},
+                {"x", pointToJson(m_data.x)},
+                {"y", pointToJson(m_data.y)},
+                {"z", pointToJson(m_data.z)},
+                {"length", m_data.length}
+                }}
+            };
         }
         else if(actionType == 1 && operation == 0)
         {
-            auto data = Parser::parseLine(request);
+            auto m_data = Parser::parseLine(request);
 
-            action = std::make_unique<LineAction>(m_safeObject, data);// Ստեղծում եմ LineAction
+            action = std::make_unique<LineAction>(m_safeObject, m_data, operation);// Ստեղծում եմ LineAction
             successMessage = "Line created";
         }
         else
         {
             throw std::invalid_argument("Unknown action or operation code.");
         }
-        int id = action->execute(); // 6. Կատարում ենք Action-ը
-
-        // 7. Պատրաստում ենք հաջող պատասխանը
-        response = {
-            {"status", successMessage},
-            {"id", id}
-            //պետք ա հետ պատասխանն էլ ստեղ ավելացնեմ
-        };
     }    
     catch (const nlohmann::json::parse_error& e)
     {
@@ -98,12 +121,10 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             {"message", e.what()}
         };
     }
-    catch (const GeometryException& e)
-    {
+    catch (const GeometryException& e) {
         response = {
-            {"status", "error"},
-            {"type", static_cast<int>(e.getErrorType())},
-            {"message", e.what()}
+            {"message", e.what()},
+            {"status", "error : " + errorTypeToString(e.getErrorType())}
         };
     }
     catch (const std::exception& e)
@@ -114,5 +135,6 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         };
     }
     // 9. Ուղարկում ենք պատասխանը Client-ին
+    std::cout << "Sending response: " << response.dump() << std::endl;
     m_server.send(hdl, response.dump(), websocketpp::frame::opcode::text);
 }

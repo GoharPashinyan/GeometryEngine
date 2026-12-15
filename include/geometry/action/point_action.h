@@ -7,13 +7,11 @@
 class PointAction : public Action
 {
 private:
-    SafeObject& m_safeObject;
-    Point m_data;
-
+    Parser::PointData& m_data;
 public:
-    PointAction(SafeObject&, const Point&);
+    PointAction(SafeObject&, Parser::PointData&, int);
 
-    int execute() override;
+    void execute() override;
 
     ~PointAction() override = default;
 };

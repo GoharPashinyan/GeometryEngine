@@ -2,11 +2,12 @@
 #include "geometry/safe_object.h"
 #include "geometry/kernel/point.h"
 #include "geometry/kernel/plane.h"
+#include "parser/parser.h"
 namespace PlaneEngine
 {
-    int create(SafeObject& m_safeObject,const Point& position, const Point& x, const Point& y, const Point& z, double length);
-    bool isValidPlane(Point position, Point x, Point y, Point z, double length);
-    //Plane3D* activePlane(int);
+    void create(SafeObject&, Parser::PlaneData&);
+    void update(SafeObject&, Parser::PlaneData&);
+    bool isValidPlane(Point, Point, Point, Point, double);
 }
 
 

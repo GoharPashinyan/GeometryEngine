@@ -12,4 +12,6 @@ public:
     GeometryException(ErrorType, const std::string&);
 
     ErrorType getErrorType() const;
+
 };
+std::string errorTypeToString(ErrorType type);

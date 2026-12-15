@@ -5,8 +5,9 @@
 #include "geometry/engine/point_engine.h"
 #include "geometry/safe_object.h"
 #include "exception/geometry_exception.h"
+#include "parser/parser.h"
 
-int PointEngine::create(SafeObject& m_safeObject, const double& x, const double& y, const double& z)
+void PointEngine::create(SafeObject& m_safeObject, Parser::PointData& m_data)
 {
     if(!m_safeObject.isActivePlane())
     {
@@ -14,13 +15,15 @@ int PointEngine::create(SafeObject& m_safeObject, const double& x, const double&
     }
 
     int planeId = m_safeObject.getActivePlaneId();
-    if(!isPointOnPlane(m_safeObject, planeId, x, y, z))
+    if(!isPointOnPlane(m_safeObject, planeId, m_data.x, m_data.y, m_data.z))
     {
         throw GeometryException(ErrorType::PointNotOnPlane, "The point is not on the plane.");    
     }
-    auto point = std::make_unique<Point>(x, y, z);
-
-    return m_safeObject.addPoint(std::move(point), planeId);
+    auto point = std::make_unique<Point>(m_data.x, m_data.y, m_data.z);
+    m_data.x = point->getX();
+    m_data.y = point->getY();
+    m_data.z = point->getZ();
+    m_data.id = m_safeObject.addPoint(std::move(point), planeId);
 }
 
 bool PointEngine::isPointOnPlane(SafeObject& m_safeObject, int planeId, const double x, const double y, const double z)

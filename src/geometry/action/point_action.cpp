@@ -1,10 +1,10 @@
 #include "geometry/action/point_action.h"
 #include "geometry/engine/point_engine.h"
 
-PointAction::PointAction(SafeObject& safeObject, const Point& data)
-            :m_safeObject(safeObject), m_data(data){}
-
-int PointAction::execute()
+PointAction::PointAction(SafeObject& safeObject, Parser::PointData& data, int operation)
+            : Action(safeObject, operation), m_data(data){}
+            
+void PointAction::execute()
 {
-    return PointEngine::create(m_safeObject, m_data.getX(), m_data.getY(), m_data.getZ());
+    PointEngine::create(m_safeObject, m_data);
 }
