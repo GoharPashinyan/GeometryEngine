@@ -3,8 +3,11 @@
 
 PointAction::PointAction(SafeObject& safeObject, Parser::PointData& data, int operation)
             : Action(safeObject, operation), m_data(data){}
-            
+
 void PointAction::execute()
 {
-    PointEngine::create(m_safeObject, m_data);
+    if(m_operation == 0)
+        PointEngine::create(m_safeObject, m_data);
+    else
+        PointEngine::update(m_safeObject, m_data);
 }

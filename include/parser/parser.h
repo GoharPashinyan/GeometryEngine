@@ -15,6 +15,14 @@ public:
         double length;
     };
 
+    struct CircleData
+    {
+        int id = 0;
+        Point center;
+        double radius;
+        Point normal;
+    };
+
     struct LineData
     {
         int id = 0;
@@ -34,4 +42,5 @@ public:
     static LineData parseLine(const nlohmann::json& request);
     static Point parsePoint(const nlohmann::json& request);
     static PointData parsePointData(const nlohmann::json& request);
+    static CircleData parseCircle(const nlohmann::json& request);
 };

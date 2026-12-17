@@ -2,6 +2,7 @@
 
 #include "geometry/kernel/plane.h"
 #include "geometry/kernel/line.h"
+#include "geometry/kernel/circle.h"
 #include "geometry/safe_object.h"
 #include "geometry/kernel/point.h"
 #include "exception/geometry_exception.h"
@@ -81,6 +82,14 @@ Line* SafeObject::getLine(int id)
     return it->second.get();
 }
 
+int SafeObject::getPlaneIdLines(int id)
+{
+    auto it = m_lineObjects.find(id);
+    if(it == m_lineObjects.end())
+        return 0;
+    return it->second;
+}
+
 
 //Point functions
 int SafeObject::addPoint(std::unique_ptr<Point> point, int planeId)
@@ -104,7 +113,43 @@ Point* SafeObject::getPoint(int id)
     return it->second.get();
 }
 
-//Circle functions
+int SafeObject::getPlaneIdPoints(int id)
+{
+    auto it = m_pointObjects.find(id);
+    if(it == m_pointObjects.end())
+        return 0;
+    return it->second;
+}
+// Circle functions
+int SafeObject::addCircle(std::unique_ptr<Circle> circle, int planeId)
+{
+    int id = m_nextId++;
 
+    m_circles[id] = std::move(circle);
+    m_circleObjects[id] = planeId;
+    m_planeObjects[planeId].push_back(id);
+
+    return id;
+}
+
+Circle* SafeObject::getCircle(int id)
+{
+    auto it = m_circles.find(id);
+
+    if (it == m_circles.end())
+        return nullptr;
+
+    return it->second.get();
+}
+
+int SafeObject::getPlaneIdCircles(int id)
+{
+    auto it = m_circleObjects.find(id);
+
+    if (it == m_circleObjects.end())
+        return 0;
+
+    return it->second;
+}
 
 SafeObject::~SafeObject() = default;

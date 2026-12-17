@@ -67,12 +67,40 @@ Parser::LineData Parser::parseLine(const nlohmann::json& request)
 }
 Parser::PointData Parser::parsePointData(const nlohmann::json& request)
 {
-    Point point = parsePoint(request);
+    if (!request.is_array() || request.size() != 3)
+    {
+        throw GeometryException(
+            ErrorType::InvalidRequestFormat,
+            "Point Create requires exactly 3 arguments."
+        );
+    }
+
+    Point point = parsePoint(request[2]);
 
     return {
-        0,
+        request[1].get<int>(),
         point.getX(),
         point.getY(),
         point.getZ()
+    };
+}
+
+Parser::CircleData Parser::parseCircle(const nlohmann::json& request)
+{
+    if (!request.is_array() || request.size() != 5)
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Circle Create requires exactly 5 arguments.");
+    }
+
+    if (!request[3].is_number())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Radius must be a number.");
+    }
+
+    return {
+        request[1].get<int>(),
+        parsePoint(request[2]),
+        request[3].get<double>(),
+        parsePoint(request[4])
     };
 }

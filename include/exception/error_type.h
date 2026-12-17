@@ -4,8 +4,14 @@ enum class ErrorType
     InvalidLineParameters,
     NoActivePlane,
     InvalidPlaneID,
+    InvalidLineID,
+    InvalidPointID,
     LineNotOnPlane,
     PointNotOnPlane,
     InvalidRequestFormat,
     PlaneAlreadyActive,
+    OtherActivePlane,
+    InvalidCircleParameters,
+    CircleNotOnPlane,
+    InvalidCircleID
 };

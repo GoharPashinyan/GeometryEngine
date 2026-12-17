@@ -8,5 +8,6 @@
 namespace LineEngine
 {
     void create(SafeObject&, Parser::LineData&);
+    void update(SafeObject&, Parser::LineData&);
     bool isLineOnPlane(SafeObject&, int, const Point&, const Point&);
 }

@@ -44,7 +44,7 @@ To deactivate a plane, you only need 3 parameter:
                 X = (1, 0, 0)   Y = (0, 0, 1)    Z = (0, -1, 0)
                 X = (0, 1, 0)   Y = (0, 0, 1)    Z = (1, 0, 0)
                 X = (0, 1, 0)   Y = (0, 0, -1)   Z = (-1, 0, 0)
-        - Length must be a positive number (int or double value) // Maximum sze constraint
+        - Length must be a positive number (int or double value) // Maximum size constraint
         - Center point must lie on the coordinate plane(XY->Z = 0, XZ->Y = 0, YZ->X = 0)
         - Only one plane can be active.You cannot create another plane if have active Plane
         - If the Plane is udpated, all components on it are updated. // Posiible to not implement
@@ -202,8 +202,8 @@ To create a Point you need to provide the following parameters:
 
 The program is built using CMAKE. You need a have 'ws' library.
 Build command: Go to the /home/gohar/GeometryEngine folder
-               Run the following commands in the terminal: cmake -S . -B build
-                                                           cmake --build build
+               Run the following commands in the terminal: cmake -S . -B build -DCMAKE_BUILD_TYPE=None
+                                                           cmake --build build --clean-first -j$(nproc)
                 We get build/GeometryServer.exe executable
                 Run that exe command: ./build/GeometryServer
                 On the client side we run the corresponding js file: node src/client.js

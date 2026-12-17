@@ -7,10 +7,10 @@
 class LineAction : public Action
 {
 private:
-    Parser::LineData m_data;
+    Parser::LineData& m_data;
 
 public:
-    LineAction(SafeObject&, const Parser::LineData&, int);
+    LineAction(SafeObject&, Parser::LineData&, int);
 
     void execute() override;
 

@@ -16,6 +16,8 @@ class Point{
     void setX(double);
     void setY(double);
     void setZ(double);
+    void setData(const Point& p);
+
     Point cross(const Point&) const;
     double dot(const Point&) const;
     Point operator-(const Point&) const;

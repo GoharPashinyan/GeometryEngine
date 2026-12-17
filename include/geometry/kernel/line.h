@@ -12,6 +12,7 @@ class Line{
     Line(const Line&);
     Line(Line &&) = delete;
     Parser::LineData getData() const;
+    void setData(Point& p1, Point& p2);
 
     double Length() const;
     ~Line(){};

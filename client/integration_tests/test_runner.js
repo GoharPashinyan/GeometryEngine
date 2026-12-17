@@ -72,9 +72,10 @@ client.on("message", data => {
     let isPassed = false;
 
     if (expectedStatus === "success") {
-        isPassed = actualStatus !== "error";
-    } else if (expectedStatus === "error") {
-        isPassed = actualStatus === "error";
+        isPassed = actualStatus && !actualStatus.startsWith("error");
+    } 
+    else if (expectedStatus === "error") {
+        isPassed = actualStatus && actualStatus.startsWith("error");
     }
 
     if (isPassed) {

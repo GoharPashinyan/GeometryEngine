@@ -19,3 +19,9 @@ Parser::LineData Line::getData() const
 {
     return {0, m_p1, m_p2};
 }
+
+void Line::setData(Point& p1, Point& p2)
+{
+    m_p1 = p1;
+    m_p2 = p2;
+}

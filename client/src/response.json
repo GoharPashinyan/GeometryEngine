@@ -1,8 +1,8 @@
 [{
-    "message": "",
+    "message": "Invalid plane parameters",
     "status": "error : InvalidPlaneParameters"
 }, {
-    "message": "",
+    "message": "Invalid plane parameters",
     "status": "error : InvalidPlaneParameters"
 }, {
     "message": "Plane Create requires exactly 7 arguments.",
@@ -13,11 +13,45 @@
 }, {
     "id": 1,
     "plane": {
+        "center": [0, 0, 0],
         "length": 10,
-        "point": [0, 0, 0],
         "x": [1, 0, 0],
         "y": [0, 1, 0],
         "z": [0, 0, 1]
     },
     "status": "Plane created"
+}, {
+    "id": 2,
+    "point": {
+        "point": [3, 4, 0]
+    },
+    "status": "Point created"
+}, {
+    "id": 2,
+    "point": {
+        "point": [4, 5, 0]
+    },
+    "status": "Point updated"
+}, {
+    "id": 3,
+    "line": {
+        "p1": [1, 2, 0],
+        "p2": [5, 2, 0]
+    },
+    "status": "Line created"
+}, {
+    "circle": {
+        "center": [1, 2, 0],
+        "normal": [0, 0, 1],
+        "radius": 5
+    },
+    "id": 4,
+    "status": "Circle created"
+}, {
+    "id": 3,
+    "line": {
+        "p1": [1, 5, 0],
+        "p2": [5, 2, 0]
+    },
+    "status": "Line updated"
 }]

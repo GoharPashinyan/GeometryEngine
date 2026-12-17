@@ -26,6 +26,13 @@ void Point::setZ(double z)
 {
     m_p.setZ(z);
 }
+
+void Point::setData(const Point& p)
+{
+    m_p.setX(p.getX());
+    m_p.setY(p.getY());
+    m_p.setZ(p.getZ());
+}
 double Point::dot(const Point& other) const
 {
     return m_p.dot(other.m_p);

@@ -12,6 +12,7 @@
 #include "geometry/action/plane_action.h"
 #include "geometry/action/line_action.h"
 #include "geometry/action/point_action.h"
+#include "geometry/action/circle_action.h"
 #include "exception/geometry_exception.h"
 
 using Json = nlohmann::json;
@@ -30,11 +31,8 @@ WebSocketServer::WebSocketServer()
     m_server.init_asio();
     m_server.set_reuse_addr(true);
 
-    m_server.set_message_handler(
-        [this](ConnectionHandle hdl, MessagePtr message)
-        {
-            onMessage(hdl, message);
-        }
+    m_server.set_message_handler([this](ConnectionHandle hdl, MessagePtr message)
+        {onMessage(hdl, message);}
     );
 }
 
@@ -60,7 +58,7 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             throw nlohmann::json::type_error::create(302, "Request must be a JSON array.", &request);
         }
         // 4. Ստուգում ենք Action-ի և Operation-ի կոդերը
-        if (request.size() < 2 || !request[0].is_number_integer() || !request[1].is_number_integer())
+        if (request.size() < 2)
         {
             throw nlohmann::json::type_error::create(302, "Missing or invalid action or operation code.", &request);
         }
@@ -70,43 +68,141 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         }
 
         const int actionType = request[0].get<int>();
-        const int operation = request[1].get<int>();
 
         std::unique_ptr<Action> action;
         std::string successMessage;
 
-        if (actionType == 0 && operation == 0)
+        if (actionType == 0)
         {
+            int operation = request[1].get<int>();
             auto m_data = Parser::parsePlane(request);// Parser-ը ստանում է ամբողջ array-ը
-            action = std::make_unique<PlaneAction>(m_safeObject, m_data, operation);// Ստեղծում եմ PlaneAction
-            action->execute();
             
             if(operation == 0)
             {
                 successMessage = "Plane created";
             }
-            else if(operation == 1)
+            else
             {
-                successMessage = "Plane updated";
+                if(request.size() == 7 && !request[2].is_number_integer()) // update
+                {
+                    successMessage = "Plane updated";
+                }
+                if(request.size() == 3 && request[2].is_number_integer()) // activate and deactivate
+                {
+                    operation = request[2].get<int>();
+                    if(operation == 2)
+                    {
+                        successMessage = "Plane Activated";
+                    }
+                    if(operation == 3)
+                    {
+                        successMessage = "Plane Deactivated";
+                    }
+                }
             }
+            action = std::make_unique<PlaneAction>(m_safeObject, m_data, operation); // Ստեղծում եմ PlaneAction
+            action->execute();
+            if(successMessage == "Plane updated" || successMessage == "Plane created")
+            {
+                response = {
+                    {"status", successMessage},
+                    {"id", m_data.id},
+                    {"plane", {
+                    {"center", pointToJson(m_data.position)},
+                    {"x", pointToJson(m_data.x)},
+                    {"y", pointToJson(m_data.y)},
+                    {"z", pointToJson(m_data.z)},
+                    {"length", m_data.length}
+                    }}
+                };
+            }
+            else if(successMessage == "Plane Activated" || successMessage == "Plane Deactivated")
+            {
+                response = {
+                    {"status", successMessage},
+                    {"id", m_data.id}
+                };
+            }
+        }
+        else if (actionType == 1)
+        {
+            const int operation = request[1].get<int>();
+            auto m_data = Parser::parseLine(request);
+            m_data.id = operation;
+            if(operation == 0)
+            {
+                successMessage = "Line created";
+            }
+            else 
+            {
+                successMessage = "Line updated";
+            }
+            action = std::make_unique<LineAction>(m_safeObject, m_data, operation);
+            action->execute();
             response = {
                 {"status", successMessage},
                 {"id", m_data.id},
-                {"plane", {
-                {"point", pointToJson(m_data.position)},
-                {"x", pointToJson(m_data.x)},
-                {"y", pointToJson(m_data.y)},
-                {"z", pointToJson(m_data.z)},
-                {"length", m_data.length}
+                {"line", {
+                    {"p1", pointToJson(m_data.p1)},
+                    {"p2", pointToJson(m_data.p2)}
                 }}
             };
         }
-        else if(actionType == 1 && operation == 0)
+        else if (actionType == 2)
         {
-            auto m_data = Parser::parseLine(request);
+            const int operation = request[1].get<int>();
+            auto m_data = Parser::parsePointData(request);
+            m_data.id = operation;
+            if(operation == 0)
+            {
+                successMessage = "Point created";
+            }
+            else 
+            {
+                successMessage = "Point updated";
+            }
+            action = std::make_unique<PointAction>(m_safeObject, m_data, operation);
+            action->execute();
+            response = {
+                {"status", successMessage},
+                {"id", m_data.id},
+                {"point", {
+                    {"point", {
+                        m_data.x,
+                        m_data.y,
+                        m_data.z
+                    }}
+                }}
+            };
+        }
+        else if (actionType == 3)
+        {
+            const int operation = request[1].get<int>();
+            auto m_data = Parser::parseCircle(request);
 
-            action = std::make_unique<LineAction>(m_safeObject, m_data, operation);// Ստեղծում եմ LineAction
-            successMessage = "Line created";
+            m_data.id = operation;
+
+            if (operation == 0)
+            {
+                successMessage = "Circle created";
+            }
+            else
+            {
+                successMessage = "Circle updated";
+            }
+
+            action = std::make_unique<CircleAction>(m_safeObject, m_data, operation);
+            action->execute();
+
+            response = {
+                {"status", successMessage},
+                {"id", m_data.id},
+                {"circle", {
+                    {"center", pointToJson(m_data.center)},
+                    {"radius", m_data.radius},
+                    {"normal", pointToJson(m_data.normal)}
+                }}
+            };
         }
         else
         {
