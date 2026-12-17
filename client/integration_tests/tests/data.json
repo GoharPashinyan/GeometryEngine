@@ -1,0 +1,182 @@
+[{
+    "name": "Plane without center",
+    "request": [0, 0, [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Invalid plane request format.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane without xDirection",
+    "request": [0, 0, [0, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Invalid plane request format.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane without yDirection",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Invalid plane request format.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane without zDirection",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], 10],
+    "response": {
+        "message": "Invalid plane request format.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane without action type",
+    "request": [null, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Action and operation codes must be integers.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane without operation",
+    "request": [0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Action and operation codes must be integers.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane without length",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]],
+    "response": {
+        "message": "Invalid plane request format.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with invalid xDirection coordinate count",
+    "request": [0, 0, [0, 0, 0], [1, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Point must contain exactly 3 coordinates.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with invalid yDirection coordinate count",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Point must contain exactly 3 coordinates.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with invalid zDirection coordinate count",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [1], 10],
+    "response": {
+        "message": "Point must contain exactly 3 coordinates.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with invalid center coordinate count",
+    "request": [0, 0, [0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Point must contain exactly 3 coordinates.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with string coordinates",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], ["a", "b", 1], 10],
+    "response": {
+        "message": "Point coordinates must be numbers.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with boolean coordinates",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, true, 0], [0, 0, 1], 10],
+    "response": {
+        "message": "Point coordinates must be numbers.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with string length",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], "foo"],
+    "response": {
+        "message": "Length must be a number.",
+        "status": "error : InvalidRequestFormat"
+    }
+}, {
+    "name": "Plane with negative length",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], -10],
+    "response": {
+        "message": "Invalid plane parameters",
+        "status": "error : InvalidPlaneParameters"
+    }
+}, {
+    "name": "Plane with length outside the specified range",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10000],
+    "response": {
+        "message": "Length is outside the specified length range.",
+        "status": "error : LengthisOutside"
+    },
+    "error": "\nField:    status\nExpected: \"error : InvalidPlaneParameters\"\nActual:   \"error : LengthisOutside\"\n\u001b[32mactual\u001b[39m \u001b[31mexpected\u001b[39m\n\n\u001b[39m'\u001b[39m\u001b[39me\u001b[39m\u001b[39mr\u001b[39m\u001b[39mr\u001b[39m\u001b[39mo\u001b[39m\u001b[39mr\u001b[39m\u001b[39m \u001b[39m\u001b[39m:\u001b[39m\u001b[39m \u001b[39m\u001b[32mL\u001b[39m\u001b[32me\u001b[39m\u001b[31mI\u001b[39m\u001b[39mn\u001b[39m\u001b[32mg\u001b[39m\u001b[32mt\u001b[39m\u001b[32mh\u001b[39m\u001b[31mv\u001b[39m\u001b[31ma\u001b[39m\u001b[31ml\u001b[39m\u001b[39mi\u001b[39m\u001b[32ms\u001b[39m\u001b[32mO\u001b[39m\u001b[32mu\u001b[39m\u001b[32mt\u001b[39m\u001b[32ms\u001b[39m\u001b[32mi\u001b[39m\u001b[39md\u001b[39m\u001b[31mP\u001b[39m\u001b[31ml\u001b[39m\u001b[31ma\u001b[39m\u001b[31mn\u001b[39m\u001b[39me\u001b[39m\u001b[31mP\u001b[39m\u001b[31ma\u001b[39m\u001b[31mr\u001b[39m\u001b[31ma\u001b[39m\u001b[31mm\u001b[39m\u001b[31me\u001b[39m\u001b[31mt\u001b[39m\u001b[31me\u001b[39m\u001b[31mr\u001b[39m\u001b[31ms\u001b[39m\u001b[39m'\u001b[39m\n"
+}, {
+    "name": "Create valid plane",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "response": {
+        "id": 1,
+        "plane": {
+            "center": [0, 0, 0],
+            "length": 10,
+            "x": [1, 0, 0],
+            "y": [0, 1, 0],
+            "z": [0, 0, 1]
+        },
+        "status": "Plane created"
+    }
+}, {
+    "name": "Deactivate first plane",
+    "request": [0, 1, -3],
+    "response": {
+        "id": 1,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Create valid plane with different directions",
+    "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+    "response": {
+        "id": 2,
+        "plane": {
+            "center": [0, 3, 2],
+            "length": 20,
+            "x": [0, 1, 0],
+            "y": [0, 0, 1],
+            "z": [1, 0, 0]
+        },
+        "status": "Plane created"
+    }
+}, {
+    "name": "Deactivate second plane",
+    "request": [0, 2, -3],
+    "response": {
+        "id": 2,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Deactivate already deactivated plane",
+    "request": [0, 2, -3],
+    "response": {
+        "message": "There is no active plane.",
+        "status": "error : NoActivePlane"
+    }
+}, {
+    "name": "Activate first plane",
+    "request": [0, 1, -2],
+    "response": {
+        "id": 1,
+        "objects": {
+            "circle": [],
+            "line": [],
+            "point": []
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Activate second plane while first plane is active",
+    "request": [0, 2, -2],
+    "response": {
+        "message": "Have a active plane, cannot new plane activate.",
+        "status": "error : PlaneAlreadyActive"
+    }
+}]

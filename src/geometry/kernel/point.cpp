@@ -57,5 +57,7 @@ bool Point::operator!=(const Point& other) const
 }
 Point Point::operator-(const Point& other) const
 {
-    return Point(m_p.getX() - other.m_p.getX(), m_p.getY() - other.m_p.getY(), m_p.getZ() - other.m_p.getZ());
+    return Point(m_p.getX() - other.m_p.getX(), 
+    m_p.getY() - other.m_p.getY(), 
+    m_p.getZ() - other.m_p.getZ());
 }

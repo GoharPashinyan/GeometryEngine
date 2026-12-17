@@ -26,39 +26,31 @@ Parser::PlaneData Parser::parsePlane(const nlohmann::json& request)
 {
     if (!request.is_array() || request.size() != 7)
     {
-        throw GeometryException(
-            ErrorType::InvalidRequestFormat,
-            "Plane Create requires exactly 7 arguments.");
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Plane Create requires exactly 7 arguments.");
     }
-
     if (!request[6].is_number())
     {
-        throw GeometryException(
-            ErrorType::InvalidRequestFormat,
-            "Length must be a number.");
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Length must be a number.");
     }
 
     double length = request[6].get<double>();
 
-    return {
-        0,
+    return Parser::PlaneData(
+        request[1].get<int>(),
         parsePoint(request[2]),
         parsePoint(request[3]),
         parsePoint(request[4]),
         parsePoint(request[5]),
         length
-    };
+    );
 }
 
 Parser::LineData Parser::parseLine(const nlohmann::json& request)
 {
     if (!request.is_array() || request.size() != 4)
     {
-        throw GeometryException(
-            ErrorType::InvalidRequestFormat,
-            "Line Create requires exactly 4 arguments.");
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Line Create requires exactly 4 arguments.");
     }
-
     return {
         0,
         parsePoint(request[2]),
@@ -69,10 +61,7 @@ Parser::PointData Parser::parsePointData(const nlohmann::json& request)
 {
     if (!request.is_array() || request.size() != 3)
     {
-        throw GeometryException(
-            ErrorType::InvalidRequestFormat,
-            "Point Create requires exactly 3 arguments."
-        );
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Point Create requires exactly 3 arguments.");
     }
 
     Point point = parsePoint(request[2]);

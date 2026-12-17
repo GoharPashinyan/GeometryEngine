@@ -5,10 +5,10 @@
     "message": "Invalid plane parameters",
     "status": "error : InvalidPlaneParameters"
 }, {
-    "message": "Plane Create requires exactly 7 arguments.",
+    "message": "Invalid plane request format.",
     "status": "error : InvalidRequestFormat"
 }, {
-    "message": "Plane Create requires exactly 7 arguments.",
+    "message": "Invalid plane request format.",
     "status": "error : InvalidRequestFormat"
 }, {
     "id": 1,
@@ -20,6 +20,9 @@
         "z": [0, 0, 1]
     },
     "status": "Plane created"
+}, {
+    "message": "Have a active plane, cannot new pleane create.",
+    "status": "error : PlaneAlreadyActive"
 }, {
     "id": 2,
     "point": {
@@ -40,13 +43,8 @@
     },
     "status": "Line created"
 }, {
-    "circle": {
-        "center": [1, 2, 0],
-        "normal": [0, 0, 1],
-        "radius": 5
-    },
-    "id": 4,
-    "status": "Circle created"
+    "message": "Radius must be positive.",
+    "status": "error : UnknownError"
 }, {
     "id": 3,
     "line": {

@@ -75,8 +75,43 @@
         "expected": {"status": "error"}
     },
     {
+        "name": "Length is outside the specified length range",
+        "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10000],
+        "expected": {"status": "error"}
+    },
+    {
         "name": "Create valid plane",
         "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
         "expected": {"status": "success"}
+    },
+    {
+        "name": "Deactivate plane",
+        "request": [0, 1, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create valid plane with different directions",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Deactivate plane",
+        "request": [0, 2, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Deactivate plane",
+        "request": [0, 2, -3],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Activate plane",
+        "request": [0, 1, -2],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Activate plane",
+        "request": [0, 2, -2],
+        "expected": {"status": "error"}
     }
 ]

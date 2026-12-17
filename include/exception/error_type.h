@@ -13,5 +13,6 @@ enum class ErrorType
     OtherActivePlane,
     InvalidCircleParameters,
     CircleNotOnPlane,
-    InvalidCircleID
+    InvalidCircleID, 
+    LengthisOutside
 };

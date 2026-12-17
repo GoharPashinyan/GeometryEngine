@@ -10,7 +10,8 @@ ErrorType GeometryException::getErrorType() const
 
 std::string errorTypeToString(ErrorType type)
 {
-    switch (type) {
+    switch (type)
+    {
         case ErrorType::InvalidPlaneParameters:
             return "InvalidPlaneParameters";
 
@@ -23,6 +24,12 @@ std::string errorTypeToString(ErrorType type)
         case ErrorType::InvalidPlaneID:
             return "InvalidPlaneID";
 
+        case ErrorType::InvalidLineID:
+            return "InvalidLineID";
+
+        case ErrorType::InvalidPointID:
+            return "InvalidPointID";
+
         case ErrorType::LineNotOnPlane:
             return "LineNotOnPlane";
 
@@ -34,6 +41,21 @@ std::string errorTypeToString(ErrorType type)
 
         case ErrorType::PlaneAlreadyActive:
             return "PlaneAlreadyActive";
+
+        case ErrorType::OtherActivePlane:
+            return "OtherActivePlane";
+
+        case ErrorType::InvalidCircleParameters:
+            return "InvalidCircleParameters";
+
+        case ErrorType::CircleNotOnPlane:
+            return "CircleNotOnPlane";
+
+        case ErrorType::InvalidCircleID:
+            return "InvalidCircleID";
+
+        case ErrorType::LengthisOutside:
+            return "LengthisOutside";
 
         default:
             return "UnknownError";

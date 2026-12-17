@@ -2,7 +2,7 @@
 #include <stdexcept>
 
 #include <nlohmann/json.hpp>
-#include <iostream>
+#include <optional>
 
 #include "geometry/kernel/point.h"
 #include "geometry/kernel/plane.h"
@@ -74,56 +74,104 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 
         if (actionType == 0)
         {
-            int operation = request[1].get<int>();
-            auto m_data = Parser::parsePlane(request);// Parser-ը ստանում է ամբողջ array-ը
-            
-            if(operation == 0)
+            int operation;
+            int planeId;
+
+            std::optional<Parser::PlaneData> m_data;
+
+            // Create կամ Update
+            if (request.size() == 7)
             {
-                successMessage = "Plane created";
+                planeId = request[1].get<int>();
+
+                if (planeId == 0)
+                {
+                    operation = 0;
+                    successMessage = "Plane created";
+                }
+                else
+                {
+                    operation = 1;
+                    successMessage = "Plane updated";
+                }
+
+                m_data = Parser::parsePlane(request);
+                m_data->id = planeId;
+            }
+            // Activate կամ Deactivate
+            else if (request.size() == 3)
+            {
+                planeId = request[1].get<int>();
+                operation = request[2].get<int>();
+
+                if (operation != -2 && operation != -3)
+                {
+                    throw GeometryException(
+                        ErrorType::InvalidRequestFormat,
+                        "Invalid plane operation."
+                    );
+                }
+
+                // Ստեղծում ենք PlaneData՝ request-ի տվյալներով
+                m_data = Parser::PlaneData(planeId);
+
+                if (operation == -2)
+                    successMessage = "Plane activated";
+                else
+                    successMessage = "Plane deactivated";
             }
             else
             {
-                if(request.size() == 7 && !request[2].is_number_integer()) // update
-                {
-                    successMessage = "Plane updated";
-                }
-                if(request.size() == 3 && request[2].is_number_integer()) // activate and deactivate
-                {
-                    operation = request[2].get<int>();
-                    if(operation == 2)
-                    {
-                        successMessage = "Plane Activated";
-                    }
-                    if(operation == 3)
-                    {
-                        successMessage = "Plane Deactivated";
-                    }
-                }
+                throw GeometryException(
+                    ErrorType::InvalidRequestFormat,
+                    "Invalid plane request format."
+                );
             }
-            action = std::make_unique<PlaneAction>(m_safeObject, m_data, operation); // Ստեղծում եմ PlaneAction
+
+            action = std::make_unique<PlaneAction>(
+                m_safeObject, *m_data, operation
+            );
+
             action->execute();
-            if(successMessage == "Plane updated" || successMessage == "Plane created")
+
+            // Create կամ Update
+            if (operation == 0 || operation == 1)
             {
                 response = {
-                    {"status", successMessage},
-                    {"id", m_data.id},
+                    {"id", m_data->id},
                     {"plane", {
-                    {"center", pointToJson(m_data.position)},
-                    {"x", pointToJson(m_data.x)},
-                    {"y", pointToJson(m_data.y)},
-                    {"z", pointToJson(m_data.z)},
-                    {"length", m_data.length}
-                    }}
+                        {"center", pointToJson(m_data->position)},
+                        {"x", pointToJson(m_data->x)},
+                        {"y", pointToJson(m_data->y)},
+                        {"z", pointToJson(m_data->z)},
+                        {"length", m_data->length}
+                    }},
+                    {"status", successMessage}
                 };
             }
-            else if(successMessage == "Plane Activated" || successMessage == "Plane Deactivated")
+            // Activate
+            else if (operation == -2)
             {
                 response = {
-                    {"status", successMessage},
-                    {"id", m_data.id}
+                    {"id", planeId},
+                    {"objects", {
+                        {"line", m_safeObject.getPlaneLineIds(planeId)},
+                        {"circle", m_safeObject.getPlaneCircleIds(planeId)},
+                        {"point", m_safeObject.getPlanePointIds(planeId)}
+                    }},
+                    {"status", successMessage}
+                };
+            }
+            // Deactivate
+            else if (operation == -3)
+            {
+                response = {
+                    {"id", planeId},
+                    {"status", successMessage}
                 };
             }
         }
+
         else if (actionType == 1)
         {
             const int operation = request[1].get<int>();

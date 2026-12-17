@@ -7,15 +7,12 @@ PlaneAction::PlaneAction(SafeObject& safeObject, Parser::PlaneData& data, int op
 
 void PlaneAction::execute()
 {
-    switch(m_operation)
-    {
-        case 0:
-            PlaneEngine::create(m_safeObject, m_data);
-            break;
-        case 1:
-            // Update
-            break;
-        default:
-            throw GeometryException(ErrorType::InvalidRequestFormat, "Unknown operation.");
-    }
+    if (m_operation == 0)
+        PlaneEngine::create(m_safeObject, m_data);
+    else if (m_operation == -2)
+        PlaneEngine::activate(m_safeObject, m_data);
+    else if(m_operation == -3)
+        PlaneEngine::deactivate(m_safeObject, m_data);
+    else
+        PlaneEngine::update(m_safeObject, m_data);
 }

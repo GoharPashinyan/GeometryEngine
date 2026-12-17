@@ -22,7 +22,40 @@ void PlaneEngine::create(SafeObject& m_safeObject, Parser::PlaneData& m_data)
     m_safeObject.setActivePlane(m_data.id);
 }
 void PlaneEngine::update(SafeObject& m_safeObject, Parser::PlaneData& m_data)
+{}
+void PlaneEngine::activate(SafeObject& m_safeObject, Parser::PlaneData& m_data)
 {
+    Plane3D* plane = m_safeObject.getPlane(m_data.id);
+
+    if (!plane)
+    {
+        throw GeometryException(ErrorType::InvalidPlaneID, "Invalid plane ID.");
+    }
+    if (m_safeObject.isActivePlane())
+    {
+        throw GeometryException(ErrorType::PlaneAlreadyActive,"Have a active plane, cannot new plane activate.");
+    }
+
+    m_safeObject.setActivePlane(m_data.id);
+}
+void PlaneEngine::deactivate(SafeObject& safeObject, Parser::PlaneData& data)
+{
+    Plane3D* plane = safeObject.getPlane(data.id);
+
+    if (!plane)
+    {
+        throw GeometryException(ErrorType::InvalidPlaneID, "Invalid plane ID.");
+    }
+    if (!safeObject.isActivePlane())
+    {
+        throw GeometryException(ErrorType::NoActivePlane, "There is no active plane.");
+    }
+    if (safeObject.getActivePlaneId() != data.id)
+    {
+        throw GeometryException(ErrorType::InvalidPlaneID, "This plane is not active.");
+    }
+
+    safeObject.deactivatePlane();
 }
 bool PlaneEngine::isValidPlane(Point position, Point x, Point y, Point z, double length)
 {

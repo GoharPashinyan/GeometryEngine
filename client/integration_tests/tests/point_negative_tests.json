@@ -1,0 +1,63 @@
+
+[
+    {
+        "name": "Create point but not have active plane",
+        "request": [2, 0, [2, 3, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create valid plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create point, have active plane but point not on this plane",
+        "request": [2, 0, [2, 3, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create point without coordinates",
+        "request": [2, 0],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create point with invalid number of coordinates",
+        "request": [2, 0, [1, 2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create point with string coordinates",
+        "request": [2, 0, ["a", 2, 3]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create point with boolean coordinates",
+        "request": [2, 0, [1, true, 3]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create point on plane",
+        "request": [2, 0, [0, 3, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update point",
+        "request": [2, 2, [0, 5, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+    "name": "Update point outside plane boundary",
+    "request": [2, 2, [0, 14, 2]],
+    "expected": {"status": "error"}
+    },
+    {
+        "name": "Update point outside plane boundary",
+        "request": [1, 2, [0, 14, 2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create point outside plane boundary",
+        "request": [2, 0, [0, 14, 2]],
+        "expected": {"status": "error"}
+    }
+]

@@ -1,0 +1,50 @@
+[{
+    "message": "No active plane",
+    "status": "error : NoActivePlane"
+}, {
+    "id": 1,
+    "plane": {
+        "center": [0, 3, 2],
+        "length": 20,
+        "x": [0, 1, 0],
+        "y": [0, 0, 1],
+        "z": [1, 0, 0]
+    },
+    "status": "Plane created"
+}, {
+    "message": "The point is not on the plane.",
+    "status": "error : PointNotOnPlane"
+}, {
+    "message": "Point Create requires exactly 3 arguments.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "Point must contain exactly 3 coordinates.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "Point coordinates must be numbers.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "Point coordinates must be numbers.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "id": 2,
+    "point": {
+        "point": [0, 3, 4]
+    },
+    "status": "Point created"
+}, {
+    "id": 2,
+    "point": {
+        "point": [0, 5, 4]
+    },
+    "status": "Point updated"
+}, {
+    "message": "The point is not on the plane.",
+    "status": "error : PointNotOnPlane"
+}, {
+    "message": "Line Create requires exactly 4 arguments.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "The point is not on the plane.",
+    "status": "error : PointNotOnPlane"
+}]

@@ -1,3 +1,4 @@
+
 const WebSocket = require("ws");
 const fs = require("fs");
 const path = require("path");
@@ -24,13 +25,39 @@ if (!Array.isArray(tests) || tests.length === 0) {
     console.error("Test file must contain a non-empty array.");
     process.exit(1);
 }
+
 const client = new WebSocket("ws://localhost:9002");
 
 let currentTest = 0;
 let passed = 0;
 let failed = 0;
 
+const responses = [];
+
+function formatJson(value, indent = 0) {
+    const spaces = " ".repeat(indent);
+
+    if (Array.isArray(value)) {
+        return `[${value.map(item => formatJson(item, indent)).join(", ")}]`;
+    }
+
+    if (value !== null && typeof value === "object") {
+        const entries = Object.entries(value);
+
+        if (entries.length === 0) return "{}";
+
+        const formatted = entries.map(([key, val]) =>
+            `${" ".repeat(indent + 4)}${JSON.stringify(key)}: ${formatJson(val, indent + 4)}`
+        );
+
+        return `{\n${formatted.join(",\n")}\n${spaces}}`;
+    }
+
+    return JSON.stringify(value);
+}
+
 client.on("open", () => {
+    console.log("Connected to Geometry Server!");
     runNextTest();
 });
 
@@ -39,6 +66,13 @@ function runNextTest() {
         console.log("\nTest Summary:");
         console.log(`Passed: ${passed}`);
         console.log(`Failed: ${failed}`);
+
+        fs.writeFileSync(
+            path.join(__dirname, "data.json"),
+            formatJson(responses)
+        );
+
+        console.log("\nResponses saved to data.json");
 
         client.close();
         return;
@@ -73,7 +107,7 @@ client.on("message", data => {
 
     if (expectedStatus === "success") {
         isPassed = actualStatus && !actualStatus.startsWith("error");
-    } 
+    }
     else if (expectedStatus === "error") {
         isPassed = actualStatus && actualStatus.startsWith("error");
     }
@@ -86,10 +120,16 @@ client.on("message", data => {
         failed++;
     }
 
+    responses.push(response);
+
     currentTest++;
     runNextTest();
 });
 
 client.on("error", error => {
     console.error("WebSocket error:", error.message);
+});
+
+client.on("close", () => {
+    console.log("Connection closed.");
 });

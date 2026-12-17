@@ -52,5 +52,9 @@ public:
 
     bool isActivePlane() const;
     int getActivePlaneId() const;
+
+    std::vector<int> getPlaneLineIds(int planeId) const; //returns all Line IDs found in plane ID
+    std::vector<int> getPlaneCircleIds(int planeId) const; //returns all Circle IDs found in plane ID
+    std::vector<int> getPlanePointIds(int planeId) const;  //returns all Point IDs found in plane ID
 };
 

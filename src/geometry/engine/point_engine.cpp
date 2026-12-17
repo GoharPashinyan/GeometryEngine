@@ -40,7 +40,7 @@ void PointEngine::update(SafeObject& m_safeObject, Parser::PointData& m_data)
     }
     if(m_safeObject.getActivePlaneId() != m_safeObject.getPlaneIdPoints(m_data.id))
     {
-        throw GeometryException(ErrorType::OtherActivePlane, "This plane not active, you not can line update");
+        throw GeometryException(ErrorType::OtherActivePlane, "This plane not active, you not can Point update");
     }
 
     int planeId = m_safeObject.getActivePlaneId();

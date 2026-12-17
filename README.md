@@ -44,7 +44,8 @@ To deactivate a plane, you only need 3 parameter:
                 X = (1, 0, 0)   Y = (0, 0, 1)    Z = (0, -1, 0)
                 X = (0, 1, 0)   Y = (0, 0, 1)    Z = (1, 0, 0)
                 X = (0, 1, 0)   Y = (0, 0, -1)   Z = (-1, 0, 0)
-        - Length must be a positive number (int or double value) // Maximum size constraint
+        - Length must be a positive number (int or double value)
+        - Length maximum size is 2000
         - Center point must lie on the coordinate plane(XY->Z = 0, XZ->Y = 0, YZ->X = 0)
         - Only one plane can be active.You cannot create another plane if have active Plane
         - If the Plane is udpated, all components on it are updated. // Posiible to not implement
@@ -57,14 +58,47 @@ To deactivate a plane, you only need 3 parameter:
 
 -Example
         1. Create Plane: Send a JSON array with the following parameters: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10]
-           Answer: Return created coordinates: ID Position, xDirecton, yDirection, zDirection and Length.[id, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10]
+           Answer: Return created coordinates: ID Position, xDirecton, yDirection, zDirection and Length.
+        {
+                "id": 1,
+                "plane": {
+                        "center": [0, 0, 0],
+                        "length": 10,
+                        "x": [1, 0, 0],
+                        "y": [0, 1, 0],
+                        "z": [0, 0, 1]
+                },
+                "status": "Plane created"
+        }
         2. Update Plane: Send a JSON array with the following parameters: [0, id, [0, 0, 0], [1, 0, 0], [0, -1, 0], [0, 0, -1], 20]
-           Answer: Return update coordinates: ID Position, xDirecton, yDirection, zDirection and Length. [id, [0, 0, 0], [1, 0, 0], [0, -1, 0], [0, 0, -1], 20]
-        3. Activate Plane: Send a JSON array with the following parameters: [0, id, 2]
-           Answer: Return id which plane activate: [id]
-        4. Deactivate Plane: Send a JSON array with the following parameters: [0, id, 3]
+           Answer: Return update coordinates: ID Position, xDirecton, yDirection, zDirection and Length.
+        {
+                "id": 1,
+                "plane": {
+                        "center": [0, 0, 0],
+                        "length": 20,
+                        "x": [1, 0, 0],
+                        "y": [0, 1, 0],
+                        "z": [0, 0, 1]
+                },
+                "status": "Plane created"
+        }
+        3. Activate Plane: Send a JSON array with the following parameters: [0, id, -2]
+           Answer: Return id which plane activate: Return the Id and that object what have in Plane.
+        {
+                "id": 2
+                "objects id"
+                        "line": 3, 4
+                        "circle": 5, 6
+                        "point": 7, 8, 9
+                "status": "Plane activate"
+        }
+        4. Deactivate Plane: Send a JSON array with the following parameters: [0, id, -3]
            Answer: Return the Id which plane deactivate: [id]
-
+        {
+                "id": 2
+                "status": "Plane deactivate"
+        }
 
                         -----------Line-----------
 
@@ -94,6 +128,9 @@ To update a Line you need to provide parameters:
 -Example 
         1. Create Line: Send JSON format array provide parameters: [1, 0, [1, 0, 0], [0, 1, 0]]
            Answer: Return created coordinates: ID Point1 and Point2: [id, [1, 0, 0], [0, 1, 0]]
+        {
+
+        }
         2. Update Line: Send JSON format array provide parameters: [1, id, [1, 2, 0], [4, 1, 0]]
            Answer: Return update coordinates: ID Point1 and Point2: [id, [1, 2, 0], [4, 1, 0]]
 

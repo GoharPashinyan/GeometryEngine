@@ -153,3 +153,42 @@ int SafeObject::getPlaneIdCircles(int id)
 }
 
 SafeObject::~SafeObject() = default;
+
+std::vector<int> SafeObject::getPlaneLineIds(int planeId) const
+{
+    std::vector<int> ids;
+
+    for (auto it : m_lineObjects)
+    {
+        if (it.second == planeId)
+            ids.push_back(it.first);
+    }
+
+    return ids;
+}
+
+std::vector<int> SafeObject::getPlaneCircleIds(int planeId) const
+{
+    std::vector<int> ids;
+
+    for (auto it : m_circleObjects)
+    {
+        if (it.second == planeId)
+            ids.push_back(it.first);
+    }
+
+    return ids;
+}
+
+std::vector<int> SafeObject::getPlanePointIds(int planeId) const
+{
+    std::vector<int> ids;
+
+    for (auto it : m_pointObjects)
+    {
+        if (it.second == planeId)
+            ids.push_back(it.first);
+    }
+
+    return ids;
+}

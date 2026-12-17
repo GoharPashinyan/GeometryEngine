@@ -7,12 +7,17 @@ class Parser
 public:
     struct PlaneData
     {
-        int id = 0;
+        int id;
         Point position;
         Point x;
         Point y;
         Point z;
         double length;
+
+        PlaneData(int id, const Point& position, const Point& x, const Point& y, const Point& z, double length)
+                : id(id), position(position), x(x), y(y), z(z), length(length){}
+
+        explicit PlaneData(int id): id(id),position(0, 0, 0), x(1, 0, 0), y(0, 1, 0), z(0, 0, 1), length(0) {}
     };
 
     struct CircleData
