@@ -8,5 +8,4 @@ external/
 *.exe
 # Build directories
 /build/
-/build-asan/
-/build-coverage/
+/build-*/

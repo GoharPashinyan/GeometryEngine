@@ -1,5 +1,0 @@
-if(EXISTS "/home/gohar/GeometryEngine/build-asan-j8/GeometryTests[1]_tests.cmake")
-  include("/home/gohar/GeometryEngine/build-asan-j8/GeometryTests[1]_tests.cmake")
-else()
-  add_test(GeometryTests_NOT_BUILT GeometryTests_NOT_BUILT)
-endif()
