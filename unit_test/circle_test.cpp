@@ -12,7 +12,6 @@ TEST(CircleTest, Constructor)
     EXPECT_EQ(data.center, Point(0, 11, 2));
     EXPECT_EQ(data.radius, 4);
     EXPECT_EQ(data.normal, Point(1, 0, 0));
-   // EXPECT_THROW(Circle(Point(0, 11, 2), 4, Point(1, 0, 0)), GeometryException);
 }
 TEST(CircleTest, SetData)
 {

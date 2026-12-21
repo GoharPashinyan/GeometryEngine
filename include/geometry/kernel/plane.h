@@ -11,7 +11,7 @@ class Plane3D
 
     public:
     Plane3D() = delete;
-    Plane3D(const Point&, const Point&, const Point&, const Point&, const double& length = 1.0);
+    Plane3D(const Point&, const Point&, const Point&, const Point&, const double& length = 10.0);
 
     Parser::PlaneData getData() const;
 

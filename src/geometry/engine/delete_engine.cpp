@@ -49,7 +49,7 @@ void DeleteEngine::remove(SafeObject& m_safeObject, Parser::DeleteData& m_data)
     // Check active plane
     if (!m_safeObject.isActivePlane())
     {
-        throw GeometryException(ErrorType::NoActivePlane, "No active plane.");
+        throw GeometryException(ErrorType::NoActivePlane, "No active plane, cannot delete that object.");
     }
 
     int activePlaneId = m_safeObject.getActivePlaneId();

@@ -89,15 +89,15 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 
         if (!request.is_array())
         {
-            throw nlohmann::json::type_error::create(302, "Request must be a JSON array.", &request);
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Request must be a JSON array.");
         }
         if (request.size() < 2)
         {
-            throw nlohmann::json::type_error::create(302, "Missing or invalid action or operation code.", &request);
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Missing action or operation code.");
         }
         if (!request[0].is_number_integer() || (request[0] != 4 && !request[1].is_number_integer()))
         {
-            throw GeometryException(ErrorType::InvalidRequestFormat, "Action and operation codes must be integers.");
+            throw GeometryException(ErrorType::InvalidRequestFormat, "The operation and action codes must be written and be integers.");
         }
         const int actionType = request[0].get<int>();
 
@@ -302,6 +302,13 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         response = {
             {"status", "error"},
             {"type", "InvalidJSON"},
+            {"message", e.what()}
+        };
+    }
+    catch (const Json::exception& e)
+    {
+        response = {
+            {"status", "error : JSONException"},
             {"message", e.what()}
         };
     }

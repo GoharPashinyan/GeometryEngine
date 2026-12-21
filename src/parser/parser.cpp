@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <limits>
 
 #include "parser/parser.h"
 #include "exception/geometry_exception.h"
@@ -105,20 +106,29 @@ Parser::DeleteData Parser::parseDelete(const nlohmann::json& request)
 {
     if (!request.is_array() )
     {
-        throw GeometryException(ErrorType::InvalidRequestFormat, "Request must be an array");
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Request must be an JSON array");
     }
     if(request.size() != 2)
     {
         throw GeometryException(ErrorType::InvalidRequestFormat, "Delete requires exactly 2 arguments.");
     }
-    if(!request[1].is_array() || request[1].empty())
+    if(!request[1].is_array())
     {
         throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be an array.");
     }
+    if(request[1].empty())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "At least one object ID is required");
+    }
+ 
     DeleteData data;
 
     for (const auto& value : request[1])
-    {
+    {   
+        if (value < std::numeric_limits<int>::min() || value > std::numeric_limits<int>::max())
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Object ID is out of range.");
+        }
         if (!value.is_number_integer() || value <= 0)
         {
             throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be positive integers.");

@@ -17,15 +17,6 @@ To create a Plane you need provide parameters:
         Z direction - direction of the Z-axis
         Length      - length of the plane.
 
-To update a Plane you need provide parameters:
-        Action      - action type (PlaneAction) send 0 means Plane
-        Operation   - id(exampe 10) which plane to update
-        Point       - center point of the plane
-        X direction - direction of the X-axis
-        Y direction - direction of the Y-axis
-        Z direction - direction of the Z-axis
-        Length      - length of the plane.
-
 To activate a plane, you  only need 3 parameters:
         Action      - action type (PlaneAction) send 0 means Plane
         Operation   - id plane,  of which plane to activate
@@ -49,11 +40,9 @@ To deactivate a plane, you only need 3 parameter:
         - Length maximum size is 2000
         - Center point must lie on the coordinate plane(XY->Z = 0, XZ->Y = 0, YZ->X = 0)
         - Only one plane can be active.You cannot create another plane if have active Plane
-        - If the Plane is udpated, all components on it are updated. // Posiible to not implement
 
 -Plane management
         - Create Plane
-        - Update Plane //not implement
         - Activate Plane
         - Deactivate Plane
 
@@ -71,20 +60,7 @@ To deactivate a plane, you only need 3 parameter:
                 },
                 "status": "Plane created"
         }
-        2. Update Plane: Send a JSON array with the following parameters: [0, id, [0, 0, 0], [1, 0, 0], [0, -1, 0], [0, 0, -1], 20]
-           Answer: Return update coordinates: ID Position, xDirecton, yDirection, zDirection and Length.
-        {
-                "id": 1,
-                "plane": {
-                        "center": [0, 0, 0],
-                        "length": 20,
-                        "x": [1, 0, 0],
-                        "y": [0, 1, 0],
-                        "z": [0, 0, 1]
-                },
-                "status": "Plane created"
-        }
-        3. Activate Plane: Send a JSON array with the following parameters: [0, id, -2]
+        2. Activate Plane: Send a JSON array with the following parameters: [0, id, -2]
            Answer: Return id which plane activate: Return the Id and that object what have in Plane.
         {
                 "id": 2
@@ -94,12 +70,13 @@ To deactivate a plane, you only need 3 parameter:
                         "point": 7, 8, 9
                 "status": "Plane activate"
         }
-        4. Deactivate Plane: Send a JSON array with the following parameters: [0, id, -3]
+        3. Deactivate Plane: Send a JSON array with the following parameters: [0, id, -3]
            Answer: Return the Id which plane deactivate:
         {
                 "id": 2
                 "status": "Plane deactivate"
         }
+
 
                         -----------Line-----------
 
@@ -158,6 +135,7 @@ To create a Cirle you need to provide parameters:
         Operation   - 0 means create circle
         Point       - center coordinate
         double      - radius coordinate
+        Point       - normal vector coordinate
 
 To update a Circle you need to provide parameters:
         Action      - action type (CircleAction), 3 means Circle
@@ -167,7 +145,7 @@ To update a Circle you need to provide parameters:
         Point       - normal vector coordinate
 
 -Constraints
-        - circle has a bounding box, and it must be ensured that the circle lies in the plane , otherwise the program will throw an error message
+        - Find the 4 endpoints of the circle in the vertical and horizontal directions, and if these points are on the plane, the circle is in the plane, otherwise the program will throw an error message
         - if not active plane we cannot create Circle
         - circle have a normal vector, this shows whether the circle is on a plane or not.
 
@@ -250,12 +228,13 @@ To update a Point you need to provide the following parameters:
                         ----------Delete--------------
 To delete an object, you must specify the following parameters: [4, [1, 2]]
         Operation - 4 means Delete objects
-        Array     - give an array that represents the addresses of the objects that need to be deleted
+        Array     - give an array that represents the IDs of the objects that need to be deleted
 
 -Constraints
         - Cannot delete the active Plane
         - Cannot delete both a plane and other non-plane objects at the same time.
         - Cannot delete objects from an inactive plane
+        - If both the plane and other objects are sent to delete, or objects on different planes are given to delete, no objects are deleted during the error message.
 
 -Example
         1. Delete point line and circle from active plane: [4, [6, 7, 8]]
