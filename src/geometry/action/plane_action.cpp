@@ -14,5 +14,5 @@ void PlaneAction::execute()
     else if(m_operation == -3)
         PlaneEngine::deactivate(m_safeObject, m_data);
     else
-        PlaneEngine::update(m_safeObject, m_data);
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane operation.");
 }

@@ -109,7 +109,7 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             int planeId;
 
             std::optional<Parser::PlaneData> m_data;
-            // Create or Update
+            // Create
             if (request.size() == 7)
             {
                 planeId = request[1].get<int>();
@@ -119,11 +119,6 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
                     operation = 0;
                     successMessage = "Plane created";
                 }
-                else
-                {
-                    operation = 1;
-                    successMessage = "Plane updated";
-                }
 
                 m_data = Parser::parsePlane(request);
                 m_data->id = planeId;
@@ -131,16 +126,12 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             // Activate or Deactivate
             else if (request.size() == 3)
             {
+                if (!request[2].is_number_integer() ||(request[2].get<double>() != -2 && request[2].get<double>() != -3))
+                {
+                    throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane operation.");
+                }
                 planeId = request[1].get<int>();
                 operation = request[2].get<int>();
-
-                if (operation != -2 && operation != -3)
-                {
-                    throw GeometryException(
-                        ErrorType::InvalidRequestFormat,
-                        "Invalid plane operation."
-                    );
-                }
 
                 m_data = Parser::PlaneData(planeId);
 
@@ -156,8 +147,8 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 
             action = std::make_unique<PlaneAction>(m_safeObject, *m_data, operation);
             action->execute();
-            // Create or Update
-            if (operation == 0 || operation == 1)
+            // Create
+            if (operation == 0)
             {
                 response = {
                     {"id", m_data->id},

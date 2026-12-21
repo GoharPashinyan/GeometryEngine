@@ -42,7 +42,10 @@ void CircleEngine::update(SafeObject& m_safeObject, Parser::CircleData& m_data)
     {
         throw GeometryException(ErrorType::InvalidCircleID, "No circle with this ID");
     }
-
+    else if (m_data.radius <= 0)
+    {
+        throw GeometryException(ErrorType::InvalidCircleParameters, "Radius must be positive.");
+    }
     int planeId = m_safeObject.getActivePlaneId();
 
     if (m_safeObject.getPlaneIdCircles(m_data.id) != planeId)

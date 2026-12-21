@@ -21,8 +21,6 @@ void PlaneEngine::create(SafeObject& m_safeObject, Parser::PlaneData& m_data)
     m_data.id = m_safeObject.addPlane(std::move(plane));
     m_safeObject.setActivePlane(m_data.id);
 }
-void PlaneEngine::update(SafeObject& m_safeObject, Parser::PlaneData& m_data)
-{}
 void PlaneEngine::activate(SafeObject& m_safeObject, Parser::PlaneData& m_data)
 {
     Plane3D* plane = m_safeObject.getPlane(m_data.id);
