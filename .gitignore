@@ -6,3 +6,7 @@ external/
 *.a
 *.so
 *.exe
+# Build directories
+/build/
+/build-asan/
+/build-coverage/

@@ -1,7 +1,0 @@
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/GeometryEngine.dir
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/GeometryServer.dir
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/GeometryTests.dir
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/coverage.dir
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/test.dir
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/edit_cache.dir
-/home/gohar/GeometryEngine/build-coverage/CMakeFiles/rebuild_cache.dir

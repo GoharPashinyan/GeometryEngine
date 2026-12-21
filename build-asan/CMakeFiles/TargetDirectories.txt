@@ -1,6 +1,0 @@
-/home/gohar/GeometryEngine/build-asan/CMakeFiles/GeometryEngine.dir
-/home/gohar/GeometryEngine/build-asan/CMakeFiles/GeometryServer.dir
-/home/gohar/GeometryEngine/build-asan/CMakeFiles/GeometryTests.dir
-/home/gohar/GeometryEngine/build-asan/CMakeFiles/test.dir
-/home/gohar/GeometryEngine/build-asan/CMakeFiles/edit_cache.dir
-/home/gohar/GeometryEngine/build-asan/CMakeFiles/rebuild_cache.dir
