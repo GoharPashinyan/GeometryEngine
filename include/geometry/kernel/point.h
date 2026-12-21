@@ -22,7 +22,8 @@ class Point{
     double dot(const Point&) const;
     Point operator-(const Point&) const;
     Point& operator=(const Point&);
-
+    Point operator*(double) const;
+    Point operator+(const Point&) const;
     bool operator!=(const Point&) const;
     bool operator==(const Point&) const;
 

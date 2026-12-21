@@ -57,6 +57,24 @@ std::string errorTypeToString(ErrorType type)
         case ErrorType::LengthisOutside:
             return "LengthisOutside";
 
+        case ErrorType::CircleNotOnActivePlane:
+            return "CircleNotOnActivePlane";
+
+        case ErrorType::InvalidObjectID:
+            return "InvalidObjectID";
+
+        case ErrorType::InvalidDeleteSelection:
+            return "InvalidDeleteSelection";
+
+        case ErrorType::ObjectNotOnActivePlane:
+            return "ObjectNotOnActivePlane";
+
+        case ErrorType::CannotDeleteActivePlane:
+            return "CannotDeleteActivePlane";
+
+        case ErrorType::CircleNormalInvalid:
+            return "CircleNormalInvalid";
+            
         default:
             return "UnknownError";
     }

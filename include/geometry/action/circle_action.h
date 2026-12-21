@@ -6,9 +6,7 @@
 
 class CircleAction : public Action
 {
-private:
     Parser::CircleData& m_data;
-
 public:
     CircleAction(SafeObject&, Parser::CircleData&, int);
 

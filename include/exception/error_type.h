@@ -14,5 +14,11 @@ enum class ErrorType
     InvalidCircleParameters,
     CircleNotOnPlane,
     InvalidCircleID, 
-    LengthisOutside
+    LengthisOutside,
+    CircleNotOnActivePlane,
+    InvalidObjectID,
+    InvalidDeleteSelection,
+    ObjectNotOnActivePlane,
+    CannotDeleteActivePlane,
+    CircleNormalInvalid
 };

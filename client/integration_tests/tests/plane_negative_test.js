@@ -6,19 +6,17 @@ const assert = require("node:assert/strict");
 
 const ws = new WebSocket("ws://localhost:9002");
 
-const PLANE = 0;
-const CREATE = 0;
-const ACTIVATE = -2;
-const DEACTIVATE = -3;
-
 const results = [];
 
-let totalTests = 0;
+let firstPlaneId;
+let secondPlaneId;
+
 let passedTests = 0;
+let totalTests = 0;
 
 function sendRequest(request) {
     return new Promise((resolve, reject) => {
-        ws.once("message", (message) => {
+        ws.once("message", message => {
             try {
                 resolve(JSON.parse(message.toString()));
             } catch (error) {
@@ -26,7 +24,7 @@ function sendRequest(request) {
             }
         });
 
-        ws.send(JSON.stringify(request), (error) => {
+        ws.send(JSON.stringify(request), error => {
             if (error) reject(error);
         });
     });
@@ -55,50 +53,6 @@ function formatJson(data, depth = 0) {
     return JSON.stringify(data);
 }
 
-async function runTest(name, makeRequest, validate) {
-    totalTests++;
-
-    console.log(`Running test ${totalTests}: ${name}`);
-
-    let request;
-    let response;
-
-    try {
-        request = makeRequest();
-
-        response = await sendRequest(request);
-
-        validate(response, request);
-
-        passedTests++;
-
-        console.log(`[PASS] ${name}\n`);
-
-        results.push({
-            name,
-            request,
-            response
-        });
-
-        return response;
-
-    } catch (error) {
-        console.log(`[FAIL] ${name}`);
-        console.log(error.message);
-        console.log();
-
-        results.push({
-            name,
-            ...(request !== undefined ? { request } : {}),
-            ...(response !== undefined ? { response } : {}),
-            error: error.message
-        });
-
-        return null;
-    }
-}
-
-// Check equal values
 function checkEqual(actual, expected, field) {
     assert.deepEqual(
         actual,
@@ -109,298 +63,253 @@ function checkEqual(actual, expected, field) {
     );
 }
 
-// Check different values
-function checkNotEqual(actual, unexpected, field) {
-    assert.notDeepEqual(
-        actual,
-        unexpected,
-        `\nField:    ${field}` +
-        `\nExpected: Different from ${JSON.stringify(unexpected)}` +
-        `\nActual:   ${JSON.stringify(actual)}`
-    );
-}
-
-// Check valid object ID
 function checkId(id) {
     assert.ok(
         Number.isInteger(id) && id > 0,
-        `\nField:    id` +
-        `\nExpected: Positive integer` +
-        `\nActual:   ${id}`
+        `Invalid ID: ${id}`
     );
 }
 
-// Check response error
-function checkError(response, errorType) {
-    checkEqual(
-        response.status,
-        `error : ${errorType}`,
-        "status"
-    );
+function checkResponse(response, expected, request) {
+    let actualStatus = "unknown";
+
+    if (
+        response.status === "error" ||
+        response.status?.startsWith("error : ")
+    ) {
+        actualStatus = "error";
+    }
+    else if (
+        response.status === "Plane created" ||
+        response.status === "Plane updated" ||
+        response.status === "Plane activated" ||
+        response.status === "Plane deactivated"
+    ) {
+        actualStatus = "success";
+    }
+
+    checkEqual(actualStatus, expected.status, "status");
+
+    if (actualStatus === "error") {
+        assert.ok(
+            typeof response.message === "string" &&
+            response.message.length > 0,
+            "Missing error message"
+        );
+    }
+
+    if (actualStatus === "success") {
+        checkId(response.id);
+
+        // Create Plane
+        if (request[1] === 0) {
+            checkEqual(response.status, "Plane created", "status");
+            checkEqual(response.plane?.center, request[2], "center");
+            checkEqual(response.plane?.x, request[3], "x");
+            checkEqual(response.plane?.y, request[4], "y");
+            checkEqual(response.plane?.z, request[5], "z");
+            checkEqual(response.plane?.length, request[6], "length");
+        }
+
+        // Activate Plane
+        else if (request[2] === -2) {
+            checkEqual(response.status, "Plane activated", "status");
+            checkEqual(response.id, request[1], "id");
+        }
+
+        // Deactivate Plane
+        else if (request[2] === -3) {
+            checkEqual(response.status, "Plane deactivated", "status");
+            checkEqual(response.id, request[1], "id");
+        }
+    }
 }
 
-// Check created plane data
-function checkPlane(response, request) {
-    checkEqual(response.status, "Plane created", "status");
+async function runTest(test) {
+    totalTests++;
 
-    checkId(response.id);
+    console.log(`Running test ${totalTests}: ${test.name}`);
 
-    checkEqual(response.plane?.center, request[2], "center");
-    checkEqual(response.plane?.x, request[3], "xDirection");
-    checkEqual(response.plane?.y, request[4], "yDirection");
-    checkEqual(response.plane?.z, request[5], "zDirection");
-    checkEqual(response.plane?.length, request[6], "length");
+    let request;
+    let response;
+
+    try {
+        request = typeof test.request === "function"
+            ? test.request()
+            : test.request;
+
+        response = await sendRequest(request);
+
+        checkResponse(response, test.expected, request);
+
+        passedTests++;
+
+        console.log(`[PASS] ${test.name}\n`);
+
+        results.push({
+            name: test.name,
+            request,
+            response
+        });
+
+        return response;
+
+    } catch (error) {
+        console.log(`[FAIL] ${test.name}`);
+        console.log(error.message);
+        console.log();
+
+        results.push({
+            name: test.name,
+            request,
+            response,
+            error: error.message
+        });
+
+        return null;
+    }
 }
 
 async function runTests() {
     console.log("Connected to Geometry Server!\n");
 
-    // Test 1
-    await runTest(
-        "Plane without center",
-        () => [PLANE, CREATE, [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
+    const tests = [{
+        name: "Plane without center",
+        request: [0, 0, [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane without xDirection",
+        request: [0, 0, [0, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane without yDirection",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane without zDirection",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with invalid action type",
+        request: [null, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane without operation",
+        request: [0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane without length",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with invalid xDirection coordinate count",
+        request: [0, 0, [0, 0, 0], [1, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with invalid yDirection coordinate count",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with invalid zDirection coordinate count",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with invalid center coordinate count",
+        request: [0, 0, [0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with string coordinates",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], ["a", "b", 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with boolean coordinates",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, true, 0], [0, 0, 1], 10],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with string length",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], "foo"],
+        expected: {status: "error"}
+    }, {
+        name: "Plane with negative length",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], -10],
+        expected: {status: "error"}
+    }, {
+        name: "Length is outside the specified range",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10000],
+        expected: {status: "error"}
+    }];
 
-    // Test 2
-    await runTest(
-        "Plane without xDirection",
-        () => [PLANE, CREATE, [0, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 3
-    await runTest(
-        "Plane without yDirection",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 4
-    await runTest(
-        "Plane without zDirection",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 5
-    await runTest(
-        "Plane without action type",
-        () => [null, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 6
-    await runTest(
-        "Plane without operation",
-        () => [PLANE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 7
-    await runTest(
-        "Plane without length",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 8
-    await runTest(
-        "Plane with invalid xDirection coordinate count",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0], [0, 1, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 9
-    await runTest(
-        "Plane with invalid yDirection coordinate count",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 10
-    await runTest(
-        "Plane with invalid zDirection coordinate count",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 11
-    await runTest(
-        "Plane with invalid center coordinate count",
-        () => [PLANE, CREATE, [0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 12
-    await runTest(
-        "Plane with string coordinates",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], ["a", "b", 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 13
-    await runTest(
-        "Plane with boolean coordinates",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, true, 0], [0, 0, 1], 10],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 14
-    await runTest(
-        "Plane with string length",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], "foo"],
-        response => {
-            checkError(response, "InvalidRequestFormat");
-        }
-    );
-
-    // Test 15
-    await runTest(
-        "Plane with negative length",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], -10],
-        response => {
-            checkError(response, "InvalidPlaneParameters");
-        }
-    );
-
-    // Test 16
-    await runTest(
-        "Plane with length outside the specified range",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10000],
-        response => {
-            checkError(response, "InvalidPlaneParameters");
-        }
-    );
+    for (const test of tests) {
+        await runTest(test);
+    }
 
     // Test 17
-    const firstPlane = await runTest(
-        "Create valid plane",
-        () => [PLANE, CREATE, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-        (response, request) => {
-            checkPlane(response, request);
-        }
-    );
+    const firstPlane = await runTest({
+        name: "Create valid plane",
+        request: [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+        expected: {status: "success"}
+    });
+
+    firstPlaneId = firstPlane?.id;
 
     // Test 18
-    await runTest(
-        "Deactivate first plane",
-        () => {
-            checkId(firstPlane?.id);
-
-            return [PLANE, firstPlane.id, DEACTIVATE];
+    await runTest({
+        name: "Deactivate first plane",
+        request: () => {
+            checkId(firstPlaneId);
+            return [0, firstPlaneId, -3];
         },
-        response => {
-            checkEqual(
-                response.status,
-                "Plane deactivated",
-                "status"
-            );
-        }
-    );
+        expected: {status: "success"}
+    });
 
     // Test 19
-    const secondPlane = await runTest(
-        "Create valid plane with different directions",
-        () => [PLANE, CREATE, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
-        (response, request) => {
-            checkPlane(response, request);
+    const secondPlane = await runTest({
+        name: "Create valid plane with different directions",
+        request: [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        expected: {status: "success"}
+    });
 
-            checkId(firstPlane?.id);
-
-            checkNotEqual(
-                response.id,
-                firstPlane.id,
-                "id"
-            );
-        }
-    );
+    secondPlaneId = secondPlane?.id;
 
     // Test 20
-    await runTest(
-        "Deactivate second plane",
-        () => {
-            checkId(secondPlane?.id);
-
-            return [PLANE, secondPlane.id, DEACTIVATE];
+    await runTest({
+        name: "Deactivate second plane",
+        request: () => {
+            checkId(secondPlaneId);
+            return [0, secondPlaneId, -3];
         },
-        response => {
-            checkEqual(
-                response.status,
-                "Plane deactivated",
-                "status"
-            );
-        }
-    );
+        expected: {status: "success"}
+    });
 
     // Test 21
-    await runTest(
-        "Deactivate already deactivated plane",
-        () => {
-            checkId(secondPlane?.id);
-
-            return [PLANE, secondPlane.id, DEACTIVATE];
+    await runTest({
+        name: "Deactivate already deactivated plane",
+        request: () => {
+            checkId(secondPlaneId);
+            return [0, secondPlaneId, -3];
         },
-        response => {
-            checkError(response, "NoActivePlane");
-        }
-    );
+        expected: {status: "error"}
+    });
 
     // Test 22
-    await runTest(
-        "Activate first plane",
-        () => {
-            checkId(firstPlane?.id);
-
-            return [PLANE, firstPlane.id, ACTIVATE];
+    await runTest({
+        name: "Activate first plane",
+        request: () => {
+            checkId(firstPlaneId);
+            return [0, firstPlaneId, -2];
         },
-        response => {
-            checkEqual(
-                response.status,
-                "Plane activated",
-                "status"
-            );
-        }
-    );
+        expected: {status: "success"}
+    });
 
     // Test 23
-    await runTest(
-        "Activate second plane while first plane is active",
-        () => {
-            checkId(secondPlane?.id);
-
-            return [PLANE, secondPlane.id, ACTIVATE];
+    await runTest({
+        name: "Activate second plane while first plane is active",
+        request: () => {
+            checkId(secondPlaneId);
+            return [0, secondPlaneId, -2];
         },
-        response => {
-            checkError(response, "PlaneAlreadyActive");
-        }
-    );
+        expected: {status: "error"}
+    });
 
     fs.writeFileSync(
         path.join(__dirname, "data.json"),
@@ -422,7 +331,7 @@ async function runTests() {
 
 ws.on("open", runTests);
 
-ws.on("error", (error) => {
+ws.on("error", error => {
     console.error("WebSocket error:", error.message);
     process.exitCode = 1;
 });

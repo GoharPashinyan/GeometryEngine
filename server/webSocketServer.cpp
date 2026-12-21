@@ -1,5 +1,6 @@
 #include <memory>
 #include <stdexcept>
+#include <csignal> 
 
 #include <nlohmann/json.hpp>
 #include <optional>
@@ -14,6 +15,7 @@
 #include "geometry/action/point_action.h"
 #include "geometry/action/circle_action.h"
 #include "exception/geometry_exception.h"
+#include "geometry/action/delete_action.h"
 
 using Json = nlohmann::json;
 
@@ -31,16 +33,47 @@ WebSocketServer::WebSocketServer()
     m_server.init_asio();
     m_server.set_reuse_addr(true);
 
+    m_server.set_open_handler([this](ConnectionHandle hdl)
+        {onOpen(hdl);}
+    );
+
+    m_server.set_close_handler([this](ConnectionHandle hdl)
+        {onClose(hdl);}
+    );
+
     m_server.set_message_handler([this](ConnectionHandle hdl, MessagePtr message)
         {onMessage(hdl, message);}
     );
+}
+
+void WebSocketServer::onOpen(ConnectionHandle hdl)
+{
+    m_safeObjects.emplace(hdl, std::make_unique<SafeObject>());
+}
+
+void WebSocketServer::onClose(ConnectionHandle hdl)
+{
+    m_safeObjects.erase(hdl);
 }
 
 void WebSocketServer::run(uint16_t port)
 {
     m_server.listen(port);
     m_server.start_accept();
+    // Handle Ctrl+C and termination signals
+    websocketpp::lib::asio::signal_set signals(m_server.get_io_service(), SIGINT, SIGTERM);
+
+    signals.async_wait(
+        [this](const websocketpp::lib::error_code& ec, int)
+        {
+            if (!ec)
+            {
+                m_server.stop();
+            }
+        }
+    );
     m_server.run();
+    std::cout << "Server stopped successfully." << std::endl;
 }
 
 void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
@@ -49,37 +82,34 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
     Json response;
     try
     {
-        const std::string payload = message->get_payload(); // 1. Ստանում ենք JSON տեքստը
+        SafeObject& m_safeObject = *m_safeObjects.at(hdl);
 
-        Json request = Json::parse(payload);  // 2. JSON տեքստը դարձնում ենք JSON array
+        const std::string payload = message->get_payload();
+        Json request = Json::parse(payload);
 
-        if (!request.is_array()) // 3. Ստուգում ենք՝ արդյոք ստացված տվյալը array է
+        if (!request.is_array())
         {
             throw nlohmann::json::type_error::create(302, "Request must be a JSON array.", &request);
         }
-        // 4. Ստուգում ենք Action-ի և Operation-ի կոդերը
         if (request.size() < 2)
         {
             throw nlohmann::json::type_error::create(302, "Missing or invalid action or operation code.", &request);
         }
-        if (!request[0].is_number_integer() || !request[1].is_number_integer())
+        if (!request[0].is_number_integer() || (request[0] != 4 && !request[1].is_number_integer()))
         {
             throw GeometryException(ErrorType::InvalidRequestFormat, "Action and operation codes must be integers.");
         }
-
         const int actionType = request[0].get<int>();
 
         std::unique_ptr<Action> action;
         std::string successMessage;
-
         if (actionType == 0)
         {
             int operation;
             int planeId;
 
             std::optional<Parser::PlaneData> m_data;
-
-            // Create կամ Update
+            // Create or Update
             if (request.size() == 7)
             {
                 planeId = request[1].get<int>();
@@ -98,7 +128,7 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
                 m_data = Parser::parsePlane(request);
                 m_data->id = planeId;
             }
-            // Activate կամ Deactivate
+            // Activate or Deactivate
             else if (request.size() == 3)
             {
                 planeId = request[1].get<int>();
@@ -112,7 +142,6 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
                     );
                 }
 
-                // Ստեղծում ենք PlaneData՝ request-ի տվյալներով
                 m_data = Parser::PlaneData(planeId);
 
                 if (operation == -2)
@@ -122,19 +151,12 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             }
             else
             {
-                throw GeometryException(
-                    ErrorType::InvalidRequestFormat,
-                    "Invalid plane request format."
-                );
+                throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane request format.");
             }
 
-            action = std::make_unique<PlaneAction>(
-                m_safeObject, *m_data, operation
-            );
-
+            action = std::make_unique<PlaneAction>(m_safeObject, *m_data, operation);
             action->execute();
-
-            // Create կամ Update
+            // Create or Update
             if (operation == 0 || operation == 1)
             {
                 response = {
@@ -176,17 +198,20 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         {
             const int operation = request[1].get<int>();
             auto m_data = Parser::parseLine(request);
+
             m_data.id = operation;
-            if(operation == 0)
+
+            if (operation == 0)
             {
                 successMessage = "Line created";
             }
-            else 
+            else
             {
                 successMessage = "Line updated";
             }
             action = std::make_unique<LineAction>(m_safeObject, m_data, operation);
             action->execute();
+
             response = {
                 {"status", successMessage},
                 {"id", m_data.id},
@@ -200,17 +225,20 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         {
             const int operation = request[1].get<int>();
             auto m_data = Parser::parsePointData(request);
+
             m_data.id = operation;
-            if(operation == 0)
+
+            if (operation == 0)
             {
                 successMessage = "Point created";
             }
-            else 
+            else
             {
                 successMessage = "Point updated";
             }
             action = std::make_unique<PointAction>(m_safeObject, m_data, operation);
             action->execute();
+
             response = {
                 {"status", successMessage},
                 {"id", m_data.id},
@@ -223,6 +251,7 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
                 }}
             };
         }
+
         else if (actionType == 3)
         {
             const int operation = request[1].get<int>();
@@ -252,11 +281,22 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
                 }}
             };
         }
+
+        else if (actionType == 4)
+        {
+            auto m_data = Parser::parseDelete(request);
+            action = std::make_unique<DeleteAction>(m_safeObject, m_data);
+            action->execute();
+            response = {
+                {"status", "Objects deleted"},
+                {"ids", m_data.ids}
+            };
+        }
         else
         {
             throw std::invalid_argument("Unknown action or operation code.");
         }
-    }    
+    }
     catch (const nlohmann::json::parse_error& e)
     {
         response = {
@@ -265,7 +305,8 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             {"message", e.what()}
         };
     }
-    catch (const GeometryException& e) {
+    catch (const GeometryException& e)
+    {
         response = {
             {"message", e.what()},
             {"status", "error : " + errorTypeToString(e.getErrorType())}
@@ -278,7 +319,6 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             {"message", e.what()}
         };
     }
-    // 9. Ուղարկում ենք պատասխանը Client-ին
     std::cout << "Sending response: " << response.dump() << std::endl;
     m_server.send(hdl, response.dump(), websocketpp::frame::opcode::text);
 }

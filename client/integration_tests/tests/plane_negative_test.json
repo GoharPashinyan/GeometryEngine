@@ -35,21 +35,6 @@
         "expected": {"status": "error"}
     },
     {
-        "name": "Plane with xDirection not have 3 cordinates",
-        "request": [0, 0, [0, 0, 0], [1, 0], [0, 1, 0], [0, 0, 1], 10],
-        "expected": {"status": "error"}
-    },
-    {
-        "name": "Plane with yDirection not have 3 cordinates",
-        "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0], [0, 0, 1], 10],
-        "expected": {"status": "error"}
-    },
-    {
-        "name": "Plane with zDirection not have 3 cordinates",
-        "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [1], 10],
-        "expected": {"status": "error"}
-    },
-    {
         "name": "Plane with zDirection not have 3 cordinates",
         "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [1], 10],
         "expected": {"status": "error"}

@@ -1,0 +1,67 @@
+[
+    {
+        "name": "Create line without active plane",
+        "request": [1, 0, [0, 3, 2], [0, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create valid plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create line with first point not on plane",
+        "request": [1, 0, [2, 3, 2], [0, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line with second point not on plane",
+        "request": [1, 0, [0, 3, 2], [2, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line without first point",
+        "request": [1, 0, [0, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line with invalid number of first point coordinates",
+        "request": [1, 0, [0, 3], [0, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line with invalid number of second point coordinates",
+        "request": [1, 0, [0, 3, 2], [0, 5]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line with string coordinates",
+        "request": [1, 0, ["a", 3, 2], [0, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line with equal endpoints",
+        "request": [1, 0, [0, 3, 2], [0, 3, 2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line on plane",
+        "request": [1, 0, [0, 3, 2], [0, 5, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update line",
+        "request": [1, 2, [0, 4, 3], [0, 6, 5]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update line with first point outside plane boundary",
+        "request": [1, 2, [0, 14, 2], [0, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create line with second point outside plane boundary",
+        "request": [1, 0, [0, 3, 2], [0, 14, 4]],
+        "expected": {"status": "error"}
+    }
+]

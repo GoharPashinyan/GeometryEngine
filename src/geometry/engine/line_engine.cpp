@@ -61,7 +61,7 @@ bool LineEngine::isLineOnPlane(SafeObject& m_safeObject, int planeId, const Poin
     Plane3D* plane = m_safeObject.getPlane(planeId);
     if (plane == nullptr)
     {
-        return false; // Id ով plane գոյություն չունի
+        return false; // Id who plane does not exist
     }
     return PointEngine::isPointOnPlane(m_safeObject, planeId, p1.getX(), p1.getY(), p1.getZ())
         && PointEngine::isPointOnPlane(m_safeObject, planeId, p2.getX(), p2.getY(), p2.getZ());

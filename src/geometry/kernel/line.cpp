@@ -1,11 +1,15 @@
-
-#include "geometry/kernel/line.h"
-#include "geometry/kernel/point.h"
 #include <cmath>
 
-Line::Line(const Point& a, const Point& b): m_p1(a), m_p2(b) {}
-Line::Line(const Line &other): m_p1(other.m_p1), m_p2(other.m_p2) {}
+#include "geometry/kernel/line.h"
+#include "exception/geometry_exception.h"
 
+Line::Line(const Point& a, const Point& b): m_p1(a), m_p2(b) 
+{
+    if(a == b)
+    {
+        throw GeometryException(ErrorType::InvalidLineParameters, "The two points of the line cannot be the same.");
+    }
+}
 double Line::Length() const
 {
     double dx = m_p2.getX() - m_p1.getX();

@@ -1,5 +1,4 @@
 #include "geometry/kernel/point.h"
-#include "geometry/kernel/vector.h"
 
 Point::Point(double x, double y, double z):m_p(x, y, z) {}
 double Point::getX() const
@@ -58,6 +57,14 @@ bool Point::operator!=(const Point& other) const
 Point Point::operator-(const Point& other) const
 {
     return Point(m_p.getX() - other.m_p.getX(), 
-    m_p.getY() - other.m_p.getY(), 
-    m_p.getZ() - other.m_p.getZ());
+                 m_p.getY() - other.m_p.getY(), 
+                 m_p.getZ() - other.m_p.getZ());
+}
+Point Point::operator*(double number) const
+{
+    return Point(getX() * number, getY() * number, getZ() * number);
+}
+Point Point::operator+(const Point& other) const
+{
+    return Point(getX() + other.getX(), getY() + other.getY(), getZ() + other.getZ());
 }

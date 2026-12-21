@@ -29,12 +29,12 @@ To update a Plane you need provide parameters:
 To activate a plane, you  only need 3 parameters:
         Action      - action type (PlaneAction) send 0 means Plane
         Operation   - id plane,  of which plane to activate
-        Operation   - 2 means activate plane
+        Operation   - -2 means activate plane
 
 To deactivate a plane, you only need 3 parameter:
         Action      - action type (PlaneAction) send 0 means Plane
         Operation   - id plane,  of which plane to activate
-        Operation   - 3 means deactivate plane 
+        Operation   - -3 means deactivate plane 
 
 -Constraints
         - Your plane have only 6 direction, (direction coordinats correct when X x Y == Z)
@@ -45,6 +45,7 @@ To deactivate a plane, you only need 3 parameter:
                 X = (0, 1, 0)   Y = (0, 0, 1)    Z = (1, 0, 0)
                 X = (0, 1, 0)   Y = (0, 0, -1)   Z = (-1, 0, 0)
         - Length must be a positive number (int or double value)
+        - Length miimum size is 10
         - Length maximum size is 2000
         - Center point must lie on the coordinate plane(XY->Z = 0, XZ->Y = 0, YZ->X = 0)
         - Only one plane can be active.You cannot create another plane if have active Plane
@@ -52,7 +53,7 @@ To deactivate a plane, you only need 3 parameter:
 
 -Plane management
         - Create Plane
-        - Update Plane
+        - Update Plane //not implement
         - Activate Plane
         - Deactivate Plane
 
@@ -88,13 +89,13 @@ To deactivate a plane, you only need 3 parameter:
         {
                 "id": 2
                 "objects id"
-                        "line": 3, 4
                         "circle": 5, 6
+                        "line": 3, 4
                         "point": 7, 8, 9
                 "status": "Plane activate"
         }
         4. Deactivate Plane: Send a JSON array with the following parameters: [0, id, -3]
-           Answer: Return the Id which plane deactivate: [id]
+           Answer: Return the Id which plane deactivate:
         {
                 "id": 2
                 "status": "Plane deactivate"
@@ -127,12 +128,25 @@ To update a Line you need to provide parameters:
 
 -Example 
         1. Create Line: Send JSON format array provide parameters: [1, 0, [1, 0, 0], [0, 1, 0]]
-           Answer: Return created coordinates: ID Point1 and Point2: [id, [1, 0, 0], [0, 1, 0]]
+           Answer: Return created coordinates: ID Point1 and Point2:
         {
-
+        "id": 2,
+        "line": {
+                "p1": [1, 0, 0],
+                "p2": [0, 1, 0]
+                },
+        "status": "Line created"
         }
         2. Update Line: Send JSON format array provide parameters: [1, id, [1, 2, 0], [4, 1, 0]]
-           Answer: Return update coordinates: ID Point1 and Point2: [id, [1, 2, 0], [4, 1, 0]]
+           Answer: Return update coordinates: ID Point1 and Point2:
+        {
+        "id": 2,
+        "line": {
+                "p1": [1, 2, 0],
+                "p2": [4, 1, 0]
+                },
+        "status": "Line updated"
+        }
 
 
                         ----------Circle------------
@@ -140,30 +154,50 @@ To update a Line you need to provide parameters:
 If you have an active plane you can create a Circle.
 
 To create a Cirle you need to provide parameters:
-        Action      - action type (CircleAction), 2 means Circle
+        Action      - action type (CircleAction), 3 means Circle
         Operation   - 0 means create circle
         Point       - center coordinate
         double      - radius coordinate
 
 To update a Circle you need to provide parameters:
-        Action      - action type (CircleAction), 2 means Circle
+        Action      - action type (CircleAction), 3 means Circle
         Operation   - id(exampe 10) which circle to update
         Point       - center coordinate
         double      - radius coordinate
+        Point       - normal vector coordinate
 
 -Constraints
         - circle has a bounding box, and it must be ensured that the circle lies in the plane , otherwise the program will throw an error message
         - if not active plane we cannot create Circle
+        - circle have a normal vector, this shows whether the circle is on a plane or not.
 
 -Circle management
         -Create Circle
         -Update circle
 
 -Example 
-        1. Create Circle: Send JSON format array provide parameters: [1, 0, [1, 0, 0], 10]
-           Answer: Return created coordinates: ID center and radius: [id, [1, 0, 0], 10]
-        2. Update Circle: Send JSON format array provide parameters: [1, id, [1, 2, 0] 20]
-           Answer: Return update coordinates: ID, center and radius: [id, [1, 2, 0], 20]
+        1. Create Circle: Send JSON format array provide parameters: [3, 0, [0, 3, 2], 3, [1, 0, 0]]
+           Answer: Return created coordinates: ID center normal and radius:
+        {
+        "circle": {
+                "center": [0, 3, 2],
+                "normal": [1, 0, 0],
+                "radius": 3
+                },
+        "id": 2,
+        "status": "Circle created"
+        }
+        2. Update Circle: Send JSON format array provide parameters:[3, 2, [0, 5, 4], 4, [1, 0, 0]]
+           Answer: Return update coordinates: ID, center and radius: 
+           {
+           "circle": {
+                "center": [0, 5, 4],
+                "normal": [1, 0, 0],
+                "radius": 4
+                },
+           "id": 2,
+           "status": "Circle updated"
+           }
 
 
                         -----------Point------------
@@ -171,8 +205,15 @@ To update a Circle you need to provide parameters:
 If you have an active plane you can create a Point.
 
 To create a Point you need to provide the following parameters:
-        Action      - action type (PointAction), 3 means Point
+        Action      - action type (PointAction), 2 means Point
         Operation   - 0 means create Point
+        X           - Point X coordinate, double type
+        Y           - Point Y coordinate, double type
+        Z           - Point Z coordinate, double type
+
+To update a Point you need to provide the following parameters:
+        Action      - action type (PointAction), 2 means Point
+        Operation   - id means Point update
         X           - Point X coordinate, double type
         Y           - Point Y coordinate, double type
         Z           - Point Z coordinate, double type
@@ -186,10 +227,49 @@ To create a Point you need to provide the following parameters:
         - Update Point
 
 -Example
-        1. Create Point: Send JSON format array provide parameters: [1, 0, [1, 0, 0]]
-           Answer: Return created coordinates: ID and Point: [id, [1, 0, 0]]
-        2. Update Point: Send JSON format array provide parameters: [1, id, [1, 2, 0]]
-           Answer: Return update coordinates: ID and Point: [id, [1, 2, 0]]
+        1. Create Point: Send JSON format array provide parameters: [2, 0, [0, 3, 4]]
+           Answer: Return created coordinates: ID and Point: 
+        {
+        "id": 2,
+        "point": {
+                "point": [0, 3, 4]
+                },
+        "status": "Point created"
+        }
+        2. Update Point: Send JSON format array provide parameters: [2, 2, [0, 5, 4]]
+           Answer: Return update coordinates: ID and Point: 
+        {
+        "id": 2,
+        "point": {
+                "point": [0, 5, 4]
+                },
+        "status": "Point updated"
+        }
+
+
+                        ----------Delete--------------
+To delete an object, you must specify the following parameters: [4, [1, 2]]
+        Operation - 4 means Delete objects
+        Array     - give an array that represents the addresses of the objects that need to be deleted
+
+-Constraints
+        - Cannot delete the active Plane
+        - Cannot delete both a plane and other non-plane objects at the same time.
+        - Cannot delete objects from an inactive plane
+
+-Example
+        1. Delete point line and circle from active plane: [4, [6, 7, 8]]
+           Answer:
+           {
+                "ids": [6, 7, 8],
+                "status": "Objects deleted"
+           }
+        2. Delete multiple inactive planes: [4, [1, 5]]
+           Answer:
+           {
+                "ids": [1, 5],
+                "status": "Objects deleted"
+           }
 
 
 
@@ -244,3 +324,20 @@ Build command: Go to the /home/gohar/GeometryEngine folder
                 We get build/GeometryServer.exe executable
                 Run that exe command: ./build/GeometryServer
                 On the client side we run the corresponding js file: node src/client.js
+
+If want 
+ASAN-build command: cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DENABLE_ASAN=ON
+                    cmake --build build-asan -j$(nproc)
+                Run Unit Tests: ./build-asan/GeometryTests
+                Run Integration Tests: ./build-asan/GeometryServer
+                Open another terminal and run: cd client
+                                               ./run_integration_tests.sh
+
+Coverage-build command: Install gcovr:
+                        cmake -S . -B build-coverage -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
+                        cmake --build build-coverage -j$(nproc)
+                        find build-coverage -name "*.gcda" -delete
+                Run unit tests: ./build-coverage/GeometryTests
+                Run integration test: ./build-coverage/GeometryServer
+                        Open another terminal and run : ./run_integration_tests.sh
+                Generate the coverage report from the project root directory: gcovr --root . --filter 'src/' --filter 'include/' --filter 'server/' build-coverage

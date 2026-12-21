@@ -6,7 +6,6 @@
 #include "geometry/engine/point_engine.h"
 #include "geometry/safe_object.h"
 #include "exception/geometry_exception.h"
-#include "parser/parser.h"
 
 void PointEngine::create(SafeObject& m_safeObject, Parser::PointData& m_data)
 {
@@ -57,7 +56,7 @@ bool PointEngine::isPointOnPlane(SafeObject& m_safeObject, int planeId, const do
     Plane3D* plane = m_safeObject.getPlane(planeId);
     if (!plane)
     {
-        return false; // Id ով plane գոյություն չունի
+        return false; //Id who plane does not exist
     }
     double half = plane->getLength()/2;
     Point p(x, y, z);

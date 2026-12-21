@@ -1,0 +1,1 @@
+/usr/bin/c++ -g --coverage CMakeFiles/GeometryServer.dir/server/main.cpp.o CMakeFiles/GeometryServer.dir/server/webSocketServer.cpp.o CMakeFiles/GeometryServer.dir/src/parser/parser.cpp.o -o GeometryServer  libGeometryEngine.a 

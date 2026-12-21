@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/GeometryEngine.dir/src/exception/geometry_exception.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/exception/geometry_exception.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/circle_action.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/circle_action.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/delete_action.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/delete_action.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/line_action.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/line_action.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/plane_action.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/plane_action.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/point_action.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/action/point_action.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/circle_engine.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/circle_engine.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/delete_engine.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/delete_engine.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/line_engine.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/line_engine.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/plane_engine.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/plane_engine.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/point_engine.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/engine/point_engine.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/circle.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/circle.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/line.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/line.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/plane.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/plane.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/point.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/point.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/vector.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/kernel/vector.cpp.o.d"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/safe_object.cpp.o"
+  "CMakeFiles/GeometryEngine.dir/src/geometry/safe_object.cpp.o.d"
+  "libGeometryEngine.a"
+  "libGeometryEngine.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/GeometryEngine.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

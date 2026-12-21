@@ -1,0 +1,67 @@
+[
+    {
+        "name": "Create TOP plane",
+        "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create circle with radius 5",
+        "request": [3, 0, [0, 0, 0], 5, [0, 0, 1]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update circle radius from 5 to 7",
+        "request": [3, 2, [0, 0, 0], 7, [0, 0, 1]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete circle",
+        "request": [4, [2]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update deleted circle",
+        "request": [3, 2, [0, 0, 0], 4, [0, 0, 1]],
+        "expected": {
+            "status": "error",
+            "errorType": "InvalidCircleID"
+        }
+    },
+    {
+        "name": "Create rectangle line AB",
+        "request": [1, 0, [-6, -4, 0], [6, -4, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create rectangle line BC",
+        "request": [1, 0, [6, -4, 0], [6, 4, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create rectangle line CD",
+        "request": [1, 0, [6, 4, 0], [-6, 4, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create rectangle line DA",
+        "request": [1, 0, [-6, 4, 0], [-6, -4, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Deactivate TOP plane",
+        "request": [0, 1, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Activate TOP plane and verify rectangle",
+        "request": [0, 1, -2],
+        "expected": {
+            "status": "success",
+            "objects": {
+                "circle": [],
+                "line": [3, 4, 5, 6],
+                "point": []
+            }
+        }
+    }
+]

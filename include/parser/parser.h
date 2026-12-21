@@ -1,5 +1,7 @@
 #pragma once
 #include <nlohmann/json.hpp>
+#include <vector>
+
 #include "geometry/kernel/point.h"
 
 class Parser
@@ -43,6 +45,11 @@ public:
         double z;
     };
 
+    struct DeleteData
+    {
+        std::vector<int> ids;
+    };
+    static DeleteData parseDelete(const nlohmann::json& request);
     static PlaneData parsePlane(const nlohmann::json& request);
     static LineData parseLine(const nlohmann::json& request);
     static Point parsePoint(const nlohmann::json& request);

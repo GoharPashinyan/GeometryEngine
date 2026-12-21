@@ -6,9 +6,7 @@
 
 class LineAction : public Action
 {
-private:
     Parser::LineData& m_data;
-
 public:
     LineAction(SafeObject&, Parser::LineData&, int);
 

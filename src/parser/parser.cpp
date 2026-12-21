@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "parser/parser.h"
 #include "exception/geometry_exception.h"
 
@@ -7,7 +9,6 @@ Point Parser::parsePoint(const nlohmann::json& request)
     {
         throw GeometryException(ErrorType::InvalidRequestFormat,"Point must contain exactly 3 coordinates.");
     }
-
     for (const auto& coordinate : request)
     {
         if (!coordinate.is_number())
@@ -80,16 +81,56 @@ Parser::CircleData Parser::parseCircle(const nlohmann::json& request)
     {
         throw GeometryException(ErrorType::InvalidRequestFormat, "Circle Create requires exactly 5 arguments.");
     }
-
     if (!request[3].is_number())
     {
         throw GeometryException(ErrorType::InvalidRequestFormat, "Radius must be a number.");
     }
 
+    double radius = request[3].get<double>();
+
+    if (!std::isfinite(radius) || radius <= 0)
+    {
+        throw GeometryException(ErrorType::InvalidCircleParameters, "Radius must be positive.");
+    }
+
     return {
         request[1].get<int>(),
         parsePoint(request[2]),
-        request[3].get<double>(),
+        radius,
         parsePoint(request[4])
     };
+}
+
+Parser::DeleteData Parser::parseDelete(const nlohmann::json& request)
+{
+    if (!request.is_array() )
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Request must be an array");
+    }
+    if(request.size() != 2)
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Delete requires exactly 2 arguments.");
+    }
+    if(!request[1].is_array() || request[1].empty())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be an array.");
+    }
+    DeleteData data;
+
+    for (const auto& value : request[1])
+    {
+        if (!value.is_number_integer() || value <= 0)
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be positive integers.");
+        }
+
+        int id = value.get<int>();
+
+        if (std::find(data.ids.begin(), data.ids.end(), id) != data.ids.end())
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Duplicate IDs are not allowed.");
+        }
+        data.ids.push_back(id);
+    }
+    return data;
 }

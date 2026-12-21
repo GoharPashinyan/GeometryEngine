@@ -1,124 +1,11 @@
 [{
-    "name": "Plane without center",
-    "request": [0, 0, [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Invalid plane request format.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane without xDirection",
-    "request": [0, 0, [0, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Invalid plane request format.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane without yDirection",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Invalid plane request format.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane without zDirection",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], 10],
-    "response": {
-        "message": "Invalid plane request format.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane without action type",
-    "request": [null, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Action and operation codes must be integers.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane without operation",
-    "request": [0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Action and operation codes must be integers.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane without length",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]],
-    "response": {
-        "message": "Invalid plane request format.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with invalid xDirection coordinate count",
-    "request": [0, 0, [0, 0, 0], [1, 0], [0, 1, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Point must contain exactly 3 coordinates.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with invalid yDirection coordinate count",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Point must contain exactly 3 coordinates.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with invalid zDirection coordinate count",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [1], 10],
-    "response": {
-        "message": "Point must contain exactly 3 coordinates.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with invalid center coordinate count",
-    "request": [0, 0, [0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Point must contain exactly 3 coordinates.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with string coordinates",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], ["a", "b", 1], 10],
-    "response": {
-        "message": "Point coordinates must be numbers.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with boolean coordinates",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, true, 0], [0, 0, 1], 10],
-    "response": {
-        "message": "Point coordinates must be numbers.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with string length",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], "foo"],
-    "response": {
-        "message": "Length must be a number.",
-        "status": "error : InvalidRequestFormat"
-    }
-}, {
-    "name": "Plane with negative length",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], -10],
-    "response": {
-        "message": "Invalid plane parameters",
-        "status": "error : InvalidPlaneParameters"
-    }
-}, {
-    "name": "Plane with length outside the specified range",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10000],
-    "response": {
-        "message": "Length is outside the specified length range.",
-        "status": "error : LengthisOutside"
-    },
-    "error": "\nField:    status\nExpected: \"error : InvalidPlaneParameters\"\nActual:   \"error : LengthisOutside\"\n\u001b[32mactual\u001b[39m \u001b[31mexpected\u001b[39m\n\n\u001b[39m'\u001b[39m\u001b[39me\u001b[39m\u001b[39mr\u001b[39m\u001b[39mr\u001b[39m\u001b[39mo\u001b[39m\u001b[39mr\u001b[39m\u001b[39m \u001b[39m\u001b[39m:\u001b[39m\u001b[39m \u001b[39m\u001b[32mL\u001b[39m\u001b[32me\u001b[39m\u001b[31mI\u001b[39m\u001b[39mn\u001b[39m\u001b[32mg\u001b[39m\u001b[32mt\u001b[39m\u001b[32mh\u001b[39m\u001b[31mv\u001b[39m\u001b[31ma\u001b[39m\u001b[31ml\u001b[39m\u001b[39mi\u001b[39m\u001b[32ms\u001b[39m\u001b[32mO\u001b[39m\u001b[32mu\u001b[39m\u001b[32mt\u001b[39m\u001b[32ms\u001b[39m\u001b[32mi\u001b[39m\u001b[39md\u001b[39m\u001b[31mP\u001b[39m\u001b[31ml\u001b[39m\u001b[31ma\u001b[39m\u001b[31mn\u001b[39m\u001b[39me\u001b[39m\u001b[31mP\u001b[39m\u001b[31ma\u001b[39m\u001b[31mr\u001b[39m\u001b[31ma\u001b[39m\u001b[31mm\u001b[39m\u001b[31me\u001b[39m\u001b[31mt\u001b[39m\u001b[31me\u001b[39m\u001b[31mr\u001b[39m\u001b[31ms\u001b[39m\u001b[39m'\u001b[39m\n"
-}, {
-    "name": "Create valid plane",
-    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 10],
+    "name": "Create TOP plane",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 20],
     "response": {
         "id": 1,
         "plane": {
             "center": [0, 0, 0],
-            "length": 10,
+            "length": 20,
             "x": [1, 0, 0],
             "y": [0, 1, 0],
             "z": [0, 0, 1]
@@ -126,19 +13,82 @@
         "status": "Plane created"
     }
 }, {
-    "name": "Deactivate first plane",
+    "name": "Deactivate TOP plane",
     "request": [0, 1, -3],
     "response": {
         "id": 1,
         "status": "Plane deactivated"
     }
 }, {
-    "name": "Create valid plane with different directions",
-    "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+    "name": "Create BOTTOM plane",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, -1, 0], [0, 0, -1], 20],
     "response": {
         "id": 2,
         "plane": {
-            "center": [0, 3, 2],
+            "center": [0, 0, 0],
+            "length": 20,
+            "x": [1, 0, 0],
+            "y": [0, -1, 0],
+            "z": [0, 0, -1]
+        },
+        "status": "Plane created"
+    }
+}, {
+    "name": "Deactivate BOTTOM plane",
+    "request": [0, 2, -3],
+    "response": {
+        "id": 2,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Create FRONT plane",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0, -1], [0, 1, 0], 20],
+    "response": {
+        "id": 3,
+        "plane": {
+            "center": [0, 0, 0],
+            "length": 20,
+            "x": [1, 0, 0],
+            "y": [0, 0, -1],
+            "z": [0, 1, 0]
+        },
+        "status": "Plane created"
+    }
+}, {
+    "name": "Deactivate FRONT plane",
+    "request": [0, 3, -3],
+    "response": {
+        "id": 3,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Create BACK plane",
+    "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 0, 1], [0, -1, 0], 20],
+    "response": {
+        "id": 4,
+        "plane": {
+            "center": [0, 0, 0],
+            "length": 20,
+            "x": [1, 0, 0],
+            "y": [0, 0, 1],
+            "z": [0, -1, 0]
+        },
+        "status": "Plane created"
+    }
+}, {
+    "name": "Deactivate BACK plane",
+    "request": [0, 4, -3],
+    "response": {
+        "id": 4,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Create RIGHT plane",
+    "request": [0, 0, [0, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+    "response": {
+        "id": 5,
+        "plane": {
+            "center": [0, 0, 0],
             "length": 20,
             "x": [0, 1, 0],
             "y": [0, 0, 1],
@@ -147,21 +97,35 @@
         "status": "Plane created"
     }
 }, {
-    "name": "Deactivate second plane",
-    "request": [0, 2, -3],
+    "name": "Deactivate RIGHT plane",
+    "request": [0, 5, -3],
     "response": {
-        "id": 2,
+        "id": 5,
         "status": "Plane deactivated"
     }
 }, {
-    "name": "Deactivate already deactivated plane",
-    "request": [0, 2, -3],
+    "name": "Create LEFT plane",
+    "request": [0, 0, [0, 0, 0], [0, 1, 0], [0, 0, -1], [-1, 0, 0], 20],
     "response": {
-        "message": "There is no active plane.",
-        "status": "error : NoActivePlane"
+        "id": 6,
+        "plane": {
+            "center": [0, 0, 0],
+            "length": 20,
+            "x": [0, 1, 0],
+            "y": [0, 0, -1],
+            "z": [-1, 0, 0]
+        },
+        "status": "Plane created"
     }
 }, {
-    "name": "Activate first plane",
+    "name": "Deactivate LEFT plane",
+    "request": [0, 6, -3],
+    "response": {
+        "id": 6,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate TOP plane",
     "request": [0, 1, -2],
     "response": {
         "id": 1,
@@ -173,10 +137,1005 @@
         "status": "Plane activated"
     }
 }, {
-    "name": "Activate second plane while first plane is active",
+    "name": "TOP: Create line outside plane boundary",
+    "request": [1, 0, [0, 0, 0], [11, 0, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "TOP: Create line outside plane surface",
+    "request": [1, 0, [0, 0, 1], [5, 0, 1]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "TOP: Create line with identical endpoints",
+    "request": [1, 0, [2, 3, 0], [2, 3, 0]],
+    "response": {
+        "message": "The two points of the line cannot be the same.",
+        "status": "error : InvalidLineParameters"
+    }
+}, {
+    "name": "TOP: Create valid line",
+    "request": [1, 0, [-5, 2, 0], [5, 2, 0]],
+    "response": {
+        "id": 7,
+        "line": {
+            "p1": [-5, 2, 0],
+            "p2": [5, 2, 0]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "TOP: Create line on plane boundary",
+    "request": [1, 0, [-10, 10, 0], [10, 10, 0]],
+    "response": {
+        "id": 8,
+        "line": {
+            "p1": [-10, 10, 0],
+            "p2": [10, 10, 0]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "TOP: Create circle with very small radius",
+    "request": [3, 0, [0, 0, 0], 0.001, [0, 0, 1]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 0, 1],
+            "radius": 0.001
+        },
+        "id": 9,
+        "status": "Circle created"
+    }
+}, {
+    "name": "TOP: Create circle with zero radius",
+    "request": [3, 0, [0, 0, 0], 0, [0, 0, 1]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "TOP: Create circle with negative radius",
+    "request": [3, 0, [0, 0, 0], -3, [0, 0, 1]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "TOP: Create circle with maximum fitting radius",
+    "request": [3, 0, [0, 0, 0], 10, [0, 0, 1]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 0, 1],
+            "radius": 10
+        },
+        "id": 10,
+        "status": "Circle created"
+    }
+}, {
+    "name": "TOP: Create circle outside plane boundary",
+    "request": [3, 0, [0, 0, 0], 11, [0, 0, 1]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "TOP: Create circle with invalid normal",
+    "request": [3, 0, [0, 0, 0], 3, [1, 0, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "TOP: Create circle with opposite normal",
+    "request": [3, 0, [0, 0, 0], 3, [0, 0, -1]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 0, -1],
+            "radius": 3
+        },
+        "id": 11,
+        "status": "Circle created"
+    }
+}, {
+    "name": "TOP: Create point outside plane boundary",
+    "request": [2, 0, [11, 0, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "TOP: Create point outside plane surface",
+    "request": [2, 0, [0, 0, 1]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "TOP: Create point on plane corner",
+    "request": [2, 0, [10, 10, 0]],
+    "response": {
+        "id": 12,
+        "point": {
+            "point": [10, 10, 0]
+        },
+        "status": "Point created"
+    }
+}, {
+    "name": "Deactivate TOP plane",
+    "request": [0, 1, -3],
+    "response": {
+        "id": 1,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate TOP plane and verify objects",
+    "request": [0, 1, -2],
+    "response": {
+        "id": 1,
+        "objects": {
+            "circle": [11, 10, 9],
+            "line": [8, 7],
+            "point": [12]
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Deactivate TOP plane",
+    "request": [0, 1, -3],
+    "response": {
+        "id": 1,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate BOTTOM plane",
     "request": [0, 2, -2],
     "response": {
-        "message": "Have a active plane, cannot new plane activate.",
-        "status": "error : PlaneAlreadyActive"
+        "id": 2,
+        "objects": {
+            "circle": [],
+            "line": [],
+            "point": []
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "BOTTOM: Create line outside plane boundary",
+    "request": [1, 0, [0, 0, 0], [11, 0, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "BOTTOM: Create line outside plane surface",
+    "request": [1, 0, [0, 0, -1], [5, 0, -1]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "BOTTOM: Create line with identical endpoints",
+    "request": [1, 0, [2, -3, 0], [2, -3, 0]],
+    "response": {
+        "message": "The two points of the line cannot be the same.",
+        "status": "error : InvalidLineParameters"
+    }
+}, {
+    "name": "BOTTOM: Create valid line",
+    "request": [1, 0, [-5, -2, 0], [5, -2, 0]],
+    "response": {
+        "id": 13,
+        "line": {
+            "p1": [-5, -2, 0],
+            "p2": [5, -2, 0]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "BOTTOM: Create line on plane boundary",
+    "request": [1, 0, [-10, -10, 0], [10, -10, 0]],
+    "response": {
+        "id": 14,
+        "line": {
+            "p1": [-10, -10, 0],
+            "p2": [10, -10, 0]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "BOTTOM: Create circle with very small radius",
+    "request": [3, 0, [0, 0, 0], 0.001, [0, 0, -1]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 0, -1],
+            "radius": 0.001
+        },
+        "id": 15,
+        "status": "Circle created"
+    }
+}, {
+    "name": "BOTTOM: Create circle with zero radius",
+    "request": [3, 0, [0, 0, 0], 0, [0, 0, -1]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "BOTTOM: Create circle with negative radius",
+    "request": [3, 0, [0, 0, 0], -3, [0, 0, -1]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "BOTTOM: Create circle with maximum fitting radius",
+    "request": [3, 0, [0, 0, 0], 10, [0, 0, -1]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 0, -1],
+            "radius": 10
+        },
+        "id": 16,
+        "status": "Circle created"
+    }
+}, {
+    "name": "BOTTOM: Create circle outside plane boundary",
+    "request": [3, 0, [0, 0, 0], 11, [0, 0, -1]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "BOTTOM: Create circle with invalid normal",
+    "request": [3, 0, [0, 0, 0], 3, [1, 0, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "BOTTOM: Create circle with opposite normal",
+    "request": [3, 0, [0, 0, 0], 3, [0, 0, 1]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 0, 1],
+            "radius": 3
+        },
+        "id": 17,
+        "status": "Circle created"
+    }
+}, {
+    "name": "BOTTOM: Create point outside plane boundary",
+    "request": [2, 0, [11, 0, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "BOTTOM: Create point outside plane surface",
+    "request": [2, 0, [0, 0, -1]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "BOTTOM: Create point on plane corner",
+    "request": [2, 0, [10, -10, 0]],
+    "response": {
+        "id": 18,
+        "point": {
+            "point": [10, -10, 0]
+        },
+        "status": "Point created"
+    }
+}, {
+    "name": "Deactivate BOTTOM plane",
+    "request": [0, 2, -3],
+    "response": {
+        "id": 2,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate BOTTOM plane and verify objects",
+    "request": [0, 2, -2],
+    "response": {
+        "id": 2,
+        "objects": {
+            "circle": [17, 16, 15],
+            "line": [14, 13],
+            "point": [18]
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Deactivate BOTTOM plane",
+    "request": [0, 2, -3],
+    "response": {
+        "id": 2,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate FRONT plane",
+    "request": [0, 3, -2],
+    "response": {
+        "id": 3,
+        "objects": {
+            "circle": [],
+            "line": [],
+            "point": []
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "FRONT: Create line outside plane boundary",
+    "request": [1, 0, [0, 0, 0], [11, 0, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "FRONT: Create line outside plane surface",
+    "request": [1, 0, [0, 1, 0], [5, 1, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "FRONT: Create line with identical endpoints",
+    "request": [1, 0, [2, 0, -3], [2, 0, -3]],
+    "response": {
+        "message": "The two points of the line cannot be the same.",
+        "status": "error : InvalidLineParameters"
+    }
+}, {
+    "name": "FRONT: Create valid line",
+    "request": [1, 0, [-5, 0, -2], [5, 0, -2]],
+    "response": {
+        "id": 19,
+        "line": {
+            "p1": [-5, 0, -2],
+            "p2": [5, 0, -2]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "FRONT: Create line on plane boundary",
+    "request": [1, 0, [-10, 0, -10], [10, 0, -10]],
+    "response": {
+        "id": 20,
+        "line": {
+            "p1": [-10, 0, -10],
+            "p2": [10, 0, -10]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "FRONT: Create circle with very small radius",
+    "request": [3, 0, [0, 0, 0], 0.001, [0, 1, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 1, 0],
+            "radius": 0.001
+        },
+        "id": 21,
+        "status": "Circle created"
+    }
+}, {
+    "name": "FRONT: Create circle with zero radius",
+    "request": [3, 0, [0, 0, 0], 0, [0, 1, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "FRONT: Create circle with negative radius",
+    "request": [3, 0, [0, 0, 0], -3, [0, 1, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "FRONT: Create circle with maximum fitting radius",
+    "request": [3, 0, [0, 0, 0], 10, [0, 1, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 1, 0],
+            "radius": 10
+        },
+        "id": 22,
+        "status": "Circle created"
+    }
+}, {
+    "name": "FRONT: Create circle outside plane boundary",
+    "request": [3, 0, [0, 0, 0], 11, [0, 1, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "FRONT: Create circle with invalid normal",
+    "request": [3, 0, [0, 0, 0], 3, [1, 0, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "FRONT: Create circle with opposite normal",
+    "request": [3, 0, [0, 0, 0], 3, [0, -1, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, -1, 0],
+            "radius": 3
+        },
+        "id": 23,
+        "status": "Circle created"
+    }
+}, {
+    "name": "FRONT: Create point outside plane boundary",
+    "request": [2, 0, [11, 0, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "FRONT: Create point outside plane surface",
+    "request": [2, 0, [0, 1, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "FRONT: Create point on plane corner",
+    "request": [2, 0, [10, 0, -10]],
+    "response": {
+        "id": 24,
+        "point": {
+            "point": [10, 0, -10]
+        },
+        "status": "Point created"
+    }
+}, {
+    "name": "Deactivate FRONT plane",
+    "request": [0, 3, -3],
+    "response": {
+        "id": 3,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate FRONT plane and verify objects",
+    "request": [0, 3, -2],
+    "response": {
+        "id": 3,
+        "objects": {
+            "circle": [21, 23, 22],
+            "line": [19, 20],
+            "point": [24]
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Deactivate FRONT plane",
+    "request": [0, 3, -3],
+    "response": {
+        "id": 3,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate BACK plane",
+    "request": [0, 4, -2],
+    "response": {
+        "id": 4,
+        "objects": {
+            "circle": [],
+            "line": [],
+            "point": []
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "BACK: Create line outside plane boundary",
+    "request": [1, 0, [0, 0, 0], [11, 0, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "BACK: Create line outside plane surface",
+    "request": [1, 0, [0, -1, 0], [5, -1, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "BACK: Create line with identical endpoints",
+    "request": [1, 0, [2, 0, 3], [2, 0, 3]],
+    "response": {
+        "message": "The two points of the line cannot be the same.",
+        "status": "error : InvalidLineParameters"
+    }
+}, {
+    "name": "BACK: Create valid line",
+    "request": [1, 0, [-5, 0, 2], [5, 0, 2]],
+    "response": {
+        "id": 25,
+        "line": {
+            "p1": [-5, 0, 2],
+            "p2": [5, 0, 2]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "BACK: Create line on plane boundary",
+    "request": [1, 0, [-10, 0, 10], [10, 0, 10]],
+    "response": {
+        "id": 26,
+        "line": {
+            "p1": [-10, 0, 10],
+            "p2": [10, 0, 10]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "BACK: Create circle with very small radius",
+    "request": [3, 0, [0, 0, 0], 0.001, [0, -1, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, -1, 0],
+            "radius": 0.001
+        },
+        "id": 27,
+        "status": "Circle created"
+    }
+}, {
+    "name": "BACK: Create circle with zero radius",
+    "request": [3, 0, [0, 0, 0], 0, [0, -1, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "BACK: Create circle with negative radius",
+    "request": [3, 0, [0, 0, 0], -3, [0, -1, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "BACK: Create circle with maximum fitting radius",
+    "request": [3, 0, [0, 0, 0], 10, [0, -1, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, -1, 0],
+            "radius": 10
+        },
+        "id": 28,
+        "status": "Circle created"
+    }
+}, {
+    "name": "BACK: Create circle outside plane boundary",
+    "request": [3, 0, [0, 0, 0], 11, [0, -1, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "BACK: Create circle with invalid normal",
+    "request": [3, 0, [0, 0, 0], 3, [1, 0, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "BACK: Create circle with opposite normal",
+    "request": [3, 0, [0, 0, 0], 3, [0, 1, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [0, 1, 0],
+            "radius": 3
+        },
+        "id": 29,
+        "status": "Circle created"
+    }
+}, {
+    "name": "BACK: Create point outside plane boundary",
+    "request": [2, 0, [11, 0, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "BACK: Create point outside plane surface",
+    "request": [2, 0, [0, -1, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "BACK: Create point on plane corner",
+    "request": [2, 0, [10, 0, 10]],
+    "response": {
+        "id": 30,
+        "point": {
+            "point": [10, 0, 10]
+        },
+        "status": "Point created"
+    }
+}, {
+    "name": "Deactivate BACK plane",
+    "request": [0, 4, -3],
+    "response": {
+        "id": 4,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate BACK plane and verify objects",
+    "request": [0, 4, -2],
+    "response": {
+        "id": 4,
+        "objects": {
+            "circle": [27, 29, 28],
+            "line": [25, 26],
+            "point": [30]
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Deactivate BACK plane",
+    "request": [0, 4, -3],
+    "response": {
+        "id": 4,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate RIGHT plane",
+    "request": [0, 5, -2],
+    "response": {
+        "id": 5,
+        "objects": {
+            "circle": [],
+            "line": [],
+            "point": []
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "RIGHT: Create line outside plane boundary",
+    "request": [1, 0, [0, 0, 0], [0, 11, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "RIGHT: Create line outside plane surface",
+    "request": [1, 0, [1, 0, 0], [1, 5, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "RIGHT: Create line with identical endpoints",
+    "request": [1, 0, [0, 2, 3], [0, 2, 3]],
+    "response": {
+        "message": "The two points of the line cannot be the same.",
+        "status": "error : InvalidLineParameters"
+    }
+}, {
+    "name": "RIGHT: Create valid line",
+    "request": [1, 0, [0, -5, 2], [0, 5, 2]],
+    "response": {
+        "id": 31,
+        "line": {
+            "p1": [0, -5, 2],
+            "p2": [0, 5, 2]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "RIGHT: Create line on plane boundary",
+    "request": [1, 0, [0, -10, 10], [0, 10, 10]],
+    "response": {
+        "id": 32,
+        "line": {
+            "p1": [0, -10, 10],
+            "p2": [0, 10, 10]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "RIGHT: Create circle with very small radius",
+    "request": [3, 0, [0, 0, 0], 0.001, [1, 0, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [1, 0, 0],
+            "radius": 0.001
+        },
+        "id": 33,
+        "status": "Circle created"
+    }
+}, {
+    "name": "RIGHT: Create circle with zero radius",
+    "request": [3, 0, [0, 0, 0], 0, [1, 0, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "RIGHT: Create circle with negative radius",
+    "request": [3, 0, [0, 0, 0], -3, [1, 0, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "RIGHT: Create circle with maximum fitting radius",
+    "request": [3, 0, [0, 0, 0], 10, [1, 0, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [1, 0, 0],
+            "radius": 10
+        },
+        "id": 34,
+        "status": "Circle created"
+    }
+}, {
+    "name": "RIGHT: Create circle outside plane boundary",
+    "request": [3, 0, [0, 0, 0], 11, [1, 0, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "RIGHT: Create circle with invalid normal",
+    "request": [3, 0, [0, 0, 0], 3, [0, 1, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "RIGHT: Create circle with opposite normal",
+    "request": [3, 0, [0, 0, 0], 3, [-1, 0, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [-1, 0, 0],
+            "radius": 3
+        },
+        "id": 35,
+        "status": "Circle created"
+    }
+}, {
+    "name": "RIGHT: Create point outside plane boundary",
+    "request": [2, 0, [0, 11, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "RIGHT: Create point outside plane surface",
+    "request": [2, 0, [1, 0, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "RIGHT: Create point on plane corner",
+    "request": [2, 0, [0, 10, 10]],
+    "response": {
+        "id": 36,
+        "point": {
+            "point": [0, 10, 10]
+        },
+        "status": "Point created"
+    }
+}, {
+    "name": "Deactivate RIGHT plane",
+    "request": [0, 5, -3],
+    "response": {
+        "id": 5,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate RIGHT plane and verify objects",
+    "request": [0, 5, -2],
+    "response": {
+        "id": 5,
+        "objects": {
+            "circle": [35, 34, 33],
+            "line": [31, 32],
+            "point": [36]
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Deactivate RIGHT plane",
+    "request": [0, 5, -3],
+    "response": {
+        "id": 5,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate LEFT plane",
+    "request": [0, 6, -2],
+    "response": {
+        "id": 6,
+        "objects": {
+            "circle": [],
+            "line": [],
+            "point": []
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "LEFT: Create line outside plane boundary",
+    "request": [1, 0, [0, 0, 0], [0, 11, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "LEFT: Create line outside plane surface",
+    "request": [1, 0, [-1, 0, 0], [-1, 5, 0]],
+    "response": {
+        "message": "The line is not on the plane.",
+        "status": "error : LineNotOnPlane"
+    }
+}, {
+    "name": "LEFT: Create line with identical endpoints",
+    "request": [1, 0, [0, 2, -3], [0, 2, -3]],
+    "response": {
+        "message": "The two points of the line cannot be the same.",
+        "status": "error : InvalidLineParameters"
+    }
+}, {
+    "name": "LEFT: Create valid line",
+    "request": [1, 0, [0, -5, -2], [0, 5, -2]],
+    "response": {
+        "id": 37,
+        "line": {
+            "p1": [0, -5, -2],
+            "p2": [0, 5, -2]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "LEFT: Create line on plane boundary",
+    "request": [1, 0, [0, -10, -10], [0, 10, -10]],
+    "response": {
+        "id": 38,
+        "line": {
+            "p1": [0, -10, -10],
+            "p2": [0, 10, -10]
+        },
+        "status": "Line created"
+    }
+}, {
+    "name": "LEFT: Create circle with very small radius",
+    "request": [3, 0, [0, 0, 0], 0.001, [-1, 0, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [-1, 0, 0],
+            "radius": 0.001
+        },
+        "id": 39,
+        "status": "Circle created"
+    }
+}, {
+    "name": "LEFT: Create circle with zero radius",
+    "request": [3, 0, [0, 0, 0], 0, [-1, 0, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "LEFT: Create circle with negative radius",
+    "request": [3, 0, [0, 0, 0], -3, [-1, 0, 0]],
+    "response": {
+        "message": "Radius must be positive.",
+        "status": "error : InvalidCircleParameters"
+    }
+}, {
+    "name": "LEFT: Create circle with maximum fitting radius",
+    "request": [3, 0, [0, 0, 0], 10, [-1, 0, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [-1, 0, 0],
+            "radius": 10
+        },
+        "id": 40,
+        "status": "Circle created"
+    }
+}, {
+    "name": "LEFT: Create circle outside plane boundary",
+    "request": [3, 0, [0, 0, 0], 11, [-1, 0, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "LEFT: Create circle with invalid normal",
+    "request": [3, 0, [0, 0, 0], 3, [0, 1, 0]],
+    "response": {
+        "message": "The circle is not on the plane.",
+        "status": "error : CircleNotOnPlane"
+    }
+}, {
+    "name": "LEFT: Create circle with opposite normal",
+    "request": [3, 0, [0, 0, 0], 3, [1, 0, 0]],
+    "response": {
+        "circle": {
+            "center": [0, 0, 0],
+            "normal": [1, 0, 0],
+            "radius": 3
+        },
+        "id": 41,
+        "status": "Circle created"
+    }
+}, {
+    "name": "LEFT: Create point outside plane boundary",
+    "request": [2, 0, [0, 11, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "LEFT: Create point outside plane surface",
+    "request": [2, 0, [-1, 0, 0]],
+    "response": {
+        "message": "The point is not on the plane.",
+        "status": "error : PointNotOnPlane"
+    }
+}, {
+    "name": "LEFT: Create point on plane corner",
+    "request": [2, 0, [0, 10, -10]],
+    "response": {
+        "id": 42,
+        "point": {
+            "point": [0, 10, -10]
+        },
+        "status": "Point created"
+    }
+}, {
+    "name": "Deactivate LEFT plane",
+    "request": [0, 6, -3],
+    "response": {
+        "id": 6,
+        "status": "Plane deactivated"
+    }
+}, {
+    "name": "Activate LEFT plane and verify objects",
+    "request": [0, 6, -2],
+    "response": {
+        "id": 6,
+        "objects": {
+            "circle": [41, 39, 40],
+            "line": [37, 38],
+            "point": [42]
+        },
+        "status": "Plane activated"
+    }
+}, {
+    "name": "Deactivate LEFT plane",
+    "request": [0, 6, -3],
+    "response": {
+        "id": 6,
+        "status": "Plane deactivated"
     }
 }]

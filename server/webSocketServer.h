@@ -1,5 +1,8 @@
 #pragma once
 
+#include <map>
+#include <memory>
+
 #include <websocketpp/config/asio_no_tls.hpp>
 #include <websocketpp/server.hpp>
 
@@ -14,8 +17,12 @@ private:
 
     Server m_server;
 
-    SafeObject m_safeObject;
+    std::map<ConnectionHandle,
+             std::unique_ptr<SafeObject>,
+             std::owner_less<ConnectionHandle>> m_safeObjects;
 
+    void onOpen(ConnectionHandle hdl);
+    void onClose(ConnectionHandle hdl);
     void onMessage(ConnectionHandle hdl, MessagePtr message);
 
 public:

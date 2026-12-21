@@ -9,8 +9,9 @@ class Line{
     public:
     Line() = delete;
     Line(const Point&, const Point&);
-    Line(const Line&);
+    Line(const Line&) = delete;
     Line(Line &&) = delete;
+
     Parser::LineData getData() const;
     void setData(Point& p1, Point& p2);
 

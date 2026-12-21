@@ -1,6 +1,15 @@
 [{
-    "message": "No active plane",
-    "status": "error : NoActivePlane"
+    "message": "Object IDs must be an array.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "No object with this ID.",
+    "status": "error : InvalidObjectID"
+}, {
+    "message": "Object IDs must be positive integers.",
+    "status": "error : InvalidRequestFormat"
+}, {
+    "message": "Object IDs must be positive integers.",
+    "status": "error : InvalidRequestFormat"
 }, {
     "id": 1,
     "plane": {
@@ -12,39 +21,142 @@
     },
     "status": "Plane created"
 }, {
-    "message": "The point is not on the plane.",
-    "status": "error : PointNotOnPlane"
-}, {
-    "message": "Point Create requires exactly 3 arguments.",
-    "status": "error : InvalidRequestFormat"
-}, {
-    "message": "Point must contain exactly 3 coordinates.",
-    "status": "error : InvalidRequestFormat"
-}, {
-    "message": "Point coordinates must be numbers.",
-    "status": "error : InvalidRequestFormat"
-}, {
-    "message": "Point coordinates must be numbers.",
-    "status": "error : InvalidRequestFormat"
-}, {
     "id": 2,
     "point": {
         "point": [0, 3, 4]
     },
     "status": "Point created"
 }, {
-    "id": 2,
-    "point": {
-        "point": [0, 5, 4]
+    "id": 3,
+    "line": {
+        "p1": [0, 3, 2],
+        "p2": [0, 5, 4]
     },
-    "status": "Point updated"
+    "status": "Line created"
 }, {
-    "message": "The point is not on the plane.",
-    "status": "error : PointNotOnPlane"
+    "circle": {
+        "center": [0, 3, 2],
+        "normal": [1, 0, 0],
+        "radius": 3
+    },
+    "id": 4,
+    "status": "Circle created"
 }, {
-    "message": "Line Create requires exactly 4 arguments.",
+    "message": "Cannot delete an active plane.",
+    "status": "error : CannotDeleteActivePlane"
+}, {
+    "message": "Cannot delete planes and objects together.",
+    "status": "error : InvalidDeleteSelection"
+}, {
+    "message": "Duplicate IDs are not allowed.",
     "status": "error : InvalidRequestFormat"
 }, {
-    "message": "The point is not on the plane.",
-    "status": "error : PointNotOnPlane"
+    "message": "No object with this ID.",
+    "status": "error : InvalidObjectID"
+}, {
+    "id": 1,
+    "status": "Plane deactivated"
+}, {
+    "message": "No active plane.",
+    "status": "error : NoActivePlane"
+}, {
+    "id": 5,
+    "plane": {
+        "center": [0, 3, 2],
+        "length": 20,
+        "x": [0, 1, 0],
+        "y": [0, 0, 1],
+        "z": [1, 0, 0]
+    },
+    "status": "Plane created"
+}, {
+    "id": 6,
+    "point": {
+        "point": [0, 3, 4]
+    },
+    "status": "Point created"
+}, {
+    "id": 7,
+    "line": {
+        "p1": [0, 3, 2],
+        "p2": [0, 5, 4]
+    },
+    "status": "Line created"
+}, {
+    "circle": {
+        "center": [0, 3, 2],
+        "normal": [1, 0, 0],
+        "radius": 3
+    },
+    "id": 8,
+    "status": "Circle created"
+}, {
+    "message": "The object does not belong to the active plane.",
+    "status": "error : ObjectNotOnActivePlane"
+}, {
+    "message": "The object does not belong to the active plane.",
+    "status": "error : ObjectNotOnActivePlane"
+}, {
+    "message": "Cannot delete an active plane.",
+    "status": "error : CannotDeleteActivePlane"
+}, {
+    "message": "Cannot delete planes and objects together.",
+    "status": "error : InvalidDeleteSelection"
+}, {
+    "ids": [6, 7, 8],
+    "status": "Objects deleted"
+}, {
+    "message": "No object with this ID.",
+    "status": "error : InvalidObjectID"
+}, {
+    "message": "Point does not exist.",
+    "status": "error : InvalidPointID"
+}, {
+    "message": "Line does not exist.",
+    "status": "error : InvalidLineID"
+}, {
+    "message": "No circle with this ID",
+    "status": "error : InvalidCircleID"
+}, {
+    "id": 5,
+    "status": "Plane deactivated"
+}, {
+    "id": 1,
+    "objects": {
+        "circle": [4],
+        "line": [3],
+        "point": [2]
+    },
+    "status": "Plane activated"
+}, {
+    "id": 1,
+    "status": "Plane deactivated"
+}, {
+    "ids": [1, 5],
+    "status": "Objects deleted"
+}, {
+    "message": "Invalid plane ID.",
+    "status": "error : InvalidPlaneID"
+}, {
+    "message": "Invalid plane ID.",
+    "status": "error : InvalidPlaneID"
+}, {
+    "id": 9,
+    "plane": {
+        "center": [0, 3, 2],
+        "length": 20,
+        "x": [0, 1, 0],
+        "y": [0, 0, 1],
+        "z": [1, 0, 0]
+    },
+    "status": "Plane created"
+}, {
+    "message": "No object with this ID.",
+    "status": "error : InvalidObjectID"
+}, {
+    "message": "No object with this ID.",
+    "status": "error : InvalidObjectID"
+}, {
+    "message": "No object with this ID.",
+    "status": "error : InvalidObjectID"
 }]

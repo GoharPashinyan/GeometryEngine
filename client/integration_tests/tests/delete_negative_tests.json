@@ -1,0 +1,188 @@
+
+[
+    {
+        "name": "Delete with empty IDs",
+        "request": [4, []],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete with invalid ID",
+        "request": [4, [999]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete with string ID",
+        "request": [4, ["a"]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete with negative ID",
+        "request": [4, [-1]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create first plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create point on first plane",
+        "request": [2, 0, [0, 3, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create line on first plane",
+        "request": [1, 0, [0, 3, 2], [0, 5, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create circle on first plane",
+        "request": [3, 0, [0, 3, 2], 3, [1, 0, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete active plane",
+        "request": [4, [1]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete plane and point together",
+        "request": [4, [1, 2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete with duplicate IDs",
+        "request": [4, [2, 2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete valid and invalid objects together",
+        "request": [4, [2, 999]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Deactivate first plane",
+        "request": [0, 1, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete object without active plane",
+        "request": [4, [2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create second plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create point on second plane",
+        "request": [2, 0, [0, 3, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create line on second plane",
+        "request": [1, 0, [0, 3, 2], [0, 5, 4]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create circle on second plane",
+        "request": [3, 0, [0, 3, 2], 3, [1, 0, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete objects from different planes",
+        "request": [4, [6, 2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete objects from inactive plane",
+        "request": [4, [2, 3, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete inactive plane and active plane together",
+        "request": [4, [1, 5]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete inactive plane and object together",
+        "request": [4, [1, 6]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete point line and circle from active plane",
+        "request": [4, [6, 7, 8]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete already deleted point",
+        "request": [4, [6]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Update deleted point",
+        "request": [2, 6, [5, 5, 4]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Update deleted line",
+        "request": [1, 7, [5, 4, 3], [5, 6, 5]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Update deleted circle",
+        "request": [3, 8, [5, 5, 4], 4, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Deactivate second plane",
+        "request": [0, 5, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Activate first plane after failed delete",
+        "request": [0, 1, -2],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Deactivate first plane",
+        "request": [0, 1, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete multiple inactive planes",
+        "request": [4, [1, 5]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Activate deleted first plane",
+        "request": [0, 1, -2],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Activate deleted second plane",
+        "request": [0, 5, -2],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create third plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Delete point belonging to deleted plane",
+        "request": [4, [2]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete line belonging to deleted plane",
+        "request": [4, [3]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Delete circle belonging to deleted plane",
+        "request": [4, [4]],
+        "expected": {"status": "error"}
+    }
+]

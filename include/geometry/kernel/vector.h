@@ -19,20 +19,10 @@ class Vector3D
     void setY(double y);
     void setZ(double z);
 
-
-
     Vector3D cross(const Vector3D&) const;
     double dot(const Vector3D&) const;
-    //double length();
 
-    //Vector3D& operator+=(const Vector3D&);
-    //Vector3D& operator-=(const Vector3D&);
-    //Vector3D& operator*=(const Vector3D&);
-    //Vector3D& operator/=(const Vector3D&);
     Vector3D& operator=(const Vector3D&);
     bool operator==(const Vector3D& other) const;
-    //Vector3D operator+(const Vector3D&) const;
-    //Vector3D operator-(const Vector3D&) const;
-    //Vector3D operator*(const Vector3D&) const;
     ~Vector3D(){};
 };

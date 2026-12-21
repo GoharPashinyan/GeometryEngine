@@ -1,4 +1,5 @@
 #pragma once
+
 #include "geometry/kernel/point.h"
 #include "geometry/kernel/vector.h"
 #include "parser/parser.h"
@@ -11,7 +12,7 @@ class Plane3D
     public:
     Plane3D() = delete;
     Plane3D(const Point&, const Point&, const Point&, const Point&, const double& length = 1.0);
-    
+
     Parser::PlaneData getData() const;
 
     Point getPosition() const;
@@ -20,11 +21,5 @@ class Plane3D
     Point getZDirection() const;
     double getLength() const;
 
-    Vector3D getNormalVector() const;
-
-
     ~Plane3D() = default;
-
-    bool parallel(const Plane3D&) const;
-
 };

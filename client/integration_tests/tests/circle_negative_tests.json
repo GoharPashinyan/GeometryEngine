@@ -1,0 +1,148 @@
+
+[
+    {
+        "name": "Create circle without active plane",
+        "request": [3, 0, [0, 3, 2], 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create valid plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Create circle with center not on plane",
+        "request": [3, 0, [2, 3, 2], 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle without center",
+        "request": [3, 0, 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle without radius",
+        "request": [3, 0, [0, 3, 2], [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle without normal",
+        "request": [3, 0, [0, 3, 2], 3],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with invalid number of center coordinates",
+        "request": [3, 0, [0, 3], 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with invalid number of normal coordinates",
+        "request": [3, 0, [0, 3, 2], 3, [1, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with string center coordinates",
+        "request": [3, 0, ["a", 3, 2], 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with boolean center coordinates",
+        "request": [3, 0, [0, true, 2], 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with string normal coordinates",
+        "request": [3, 0, [0, 3, 2], 3, ["a", 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with string radius",
+        "request": [3, 0, [0, 3, 2], "foo", [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with negative radius",
+        "request": [3, 0, [0, 3, 2], -3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with zero radius",
+        "request": [3, 0, [0, 3, 2], 0, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with zero normal",
+        "request": [3, 0, [0, 3, 2], 3, [0, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with invalid normal direction",
+        "request": [3, 0, [0, 3, 2], 3, [0, 1, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle outside plane boundary",
+        "request": [3, 0, [0, 3, 2], 11, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle with center inside plane but boundary outside",
+        "request": [3, 0, [0, 11, 2], 3, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle on plane",
+        "request": [3, 0, [0, 3, 2], 3, [1, 0, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update circle",
+        "request": [3, 2, [0, 5, 4], 4, [1, 0, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update circle with center not on plane",
+        "request": [3, 2, [2, 5, 4], 4, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Update circle with negative radius",
+        "request": [3, 2, [0, 5, 4], -4, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Update circle with invalid normal",
+        "request": [3, 2, [0, 5, 4], 4, [0, 0, 1]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Update circle outside plane boundary",
+        "request": [3, 2, [0, 11, 2], 4, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create circle touching plane boundary",
+        "request": [3, 0, [0, 3, 2], 10, [1, 0, 0]],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Deactivate plane",
+        "request": [0, 1, -3],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update circle without active plane",
+        "request": [3, 2, [0, 5, 4], 4, [1, 0, 0]],
+        "expected": {"status": "error"}
+    },
+    {
+        "name": "Create another plane",
+        "request": [0, 0, [0, 3, 2], [0, 1, 0], [0, 0, 1], [1, 0, 0], 20],
+        "expected": {"status": "success"}
+    },
+    {
+        "name": "Update circle belonging to another plane",
+        "request": [3, 2, [0, 5, 4], 4, [1, 0, 0]],
+        "expected": {"status": "error"}
+    }
+]
