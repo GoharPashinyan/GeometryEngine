@@ -107,6 +107,7 @@ add_executable(GeometryTests
     unit_test/line_engine_test.cpp
     unit_test/circle_engine_test.cpp
     unit_test/plane_engine_test.cpp
+    unit_test/delete_engine_test.cpp
 )
 
 target_link_libraries(GeometryTests PRIVATE
