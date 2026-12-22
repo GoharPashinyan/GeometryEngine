@@ -97,7 +97,6 @@ function checkResponse(response, expected, request) {
             "Missing error message"
         );
     }
-
     if (actualStatus === "success") {
         checkId(response.id);
 

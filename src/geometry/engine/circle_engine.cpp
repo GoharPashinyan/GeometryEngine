@@ -13,9 +13,9 @@ void CircleEngine::create(SafeObject& m_safeObject, Parser::CircleData& m_data)
     {
         throw GeometryException(ErrorType::NoActivePlane, "No active plane.");
     }
-    else if (m_data.radius <= 0)
+    else if (m_data.radius < 1)
     {
-        throw GeometryException(ErrorType::InvalidCircleParameters, "Radius must be positive.");
+        throw GeometryException(ErrorType::InvalidCircleParameters, "The radius can be 1 or greater.");
     }
 
     int planeId = m_safeObject.getActivePlaneId();
@@ -25,7 +25,7 @@ void CircleEngine::create(SafeObject& m_safeObject, Parser::CircleData& m_data)
         throw GeometryException(ErrorType::CircleNotOnPlane, "The circle is not on the plane.");
     }
 
-    auto circle = std::make_unique<Circle>(m_data.center, m_data.radius, m_data.normal);
+    auto circle = std::make_unique<Circle>(m_data.center, m_data.normal, m_data.radius);
 
     m_data.id = m_safeObject.addCircle(std::move(circle), planeId);
 }
@@ -42,9 +42,9 @@ void CircleEngine::update(SafeObject& m_safeObject, Parser::CircleData& m_data)
     {
         throw GeometryException(ErrorType::InvalidCircleID, "No circle with this ID");
     }
-    else if (m_data.radius <= 0)
+    else if (m_data.radius < 1)
     {
-        throw GeometryException(ErrorType::InvalidCircleParameters, "Radius must be positive.");
+        throw GeometryException(ErrorType::InvalidCircleParameters, "The radius can be 1 or greater.");
     }
     int planeId = m_safeObject.getActivePlaneId();
 
@@ -57,9 +57,8 @@ void CircleEngine::update(SafeObject& m_safeObject, Parser::CircleData& m_data)
         throw GeometryException(ErrorType::CircleNotOnPlane, "The circle is not on the plane.");
     }
 
-    circle->setData(m_data.center, m_data.radius, m_data.normal);
+    circle->setData(m_data.center, m_data.normal, m_data.radius);
 }
-#include <iostream>
 bool CircleEngine::isCircleOnPlane(SafeObject& m_safeObject, int planeId, 
                     const Point& center, double radius, const Point& normal)
 {

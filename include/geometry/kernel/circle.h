@@ -5,17 +5,17 @@
 class Circle
 {
 private:
-    double m_radius;
     Point m_center;
     Point m_normal;
+    double m_radius;
 
 public:
     Circle() = delete;
 
-    Circle(const Point& center, double radius, const Point& normal);
+    Circle(const Point& center, const Point& normal, double radius);
     Circle(const Circle& other) = delete;
     Circle(Circle&& other) = delete;
 
-    void setData(const Point& center, double radius, const Point& normal);
+    void setData(const Point& center, const Point& normal, double radius);
     Parser::CircleData getData() const;
 };

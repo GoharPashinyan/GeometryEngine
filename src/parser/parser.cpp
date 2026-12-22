@@ -125,13 +125,13 @@ Parser::DeleteData Parser::parseDelete(const nlohmann::json& request)
 
     for (const auto& value : request[1])
     {   
-        if (value < std::numeric_limits<int>::min() || value > std::numeric_limits<int>::max())
-        {
-            throw GeometryException(ErrorType::InvalidRequestFormat, "Object ID is out of range.");
-        }
         if (!value.is_number_integer() || value <= 0)
         {
             throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be positive integers.");
+        }
+        if (value < std::numeric_limits<int>::min() || value > std::numeric_limits<int>::max())
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Object ID is out of range.");
         }
 
         int id = value.get<int>();

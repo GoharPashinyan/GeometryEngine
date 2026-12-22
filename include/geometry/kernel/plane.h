@@ -5,8 +5,8 @@
 #include "parser/parser.h"
 class Plane3D
 {
-    Point m_xDirection, m_yDirection, m_zDirection;
     Point m_position;
+    Point m_xDirection, m_yDirection, m_zDirection;
     double m_length;
 
     public:

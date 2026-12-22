@@ -14,6 +14,7 @@ private:
     using Server = websocketpp::server<websocketpp::config::asio>;
     using ConnectionHandle = websocketpp::connection_hdl;
     using MessagePtr = Server::message_ptr;
+    nlohmann::json processRequest(SafeObject& m_safeObject, const nlohmann::json& request);
 
     Server m_server;
 

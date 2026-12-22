@@ -1,6 +1,7 @@
 #include <memory>
 #include <stdexcept>
-#include <csignal> 
+#include <csignal>
+#include <iostream>
 
 #include <nlohmann/json.hpp>
 #include <optional>
@@ -27,23 +28,16 @@ Json pointToJson(const Point& point)
         point.getZ()
     };
 }
-
 WebSocketServer::WebSocketServer()
 {
     m_server.init_asio();
     m_server.set_reuse_addr(true);
 
-    m_server.set_open_handler([this](ConnectionHandle hdl)
-        {onOpen(hdl);}
-    );
+    m_server.set_open_handler([this](ConnectionHandle hdl){onOpen(hdl);});
 
-    m_server.set_close_handler([this](ConnectionHandle hdl)
-        {onClose(hdl);}
-    );
+    m_server.set_close_handler([this](ConnectionHandle hdl){onClose(hdl);});
 
-    m_server.set_message_handler([this](ConnectionHandle hdl, MessagePtr message)
-        {onMessage(hdl, message);}
-    );
+    m_server.set_message_handler([this](ConnectionHandle hdl, MessagePtr message){onMessage(hdl, message);});
 }
 
 void WebSocketServer::onOpen(ConnectionHandle hdl)
@@ -78,7 +72,6 @@ void WebSocketServer::run(uint16_t port)
 
 void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 {
-    std::cout << "Received request: " << message->get_payload() << std::endl;
     Json response;
     try
     {
@@ -86,10 +79,9 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
 
         const std::string payload = message->get_payload();
         Json request = Json::parse(payload);
-
         if (!request.is_array())
         {
-            throw GeometryException(ErrorType::InvalidRequestFormat, "Request must be a JSON array.");
+            throw GeometryException(ErrorType::InvalidRequestFormat,"Request must be a JSON array.");
         }
         if (request.size() < 2)
         {
@@ -99,194 +91,7 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         {
             throw GeometryException(ErrorType::InvalidRequestFormat, "The operation and action codes must be written and be integers.");
         }
-        const int actionType = request[0].get<int>();
-
-        std::unique_ptr<Action> action;
-        std::string successMessage;
-        if (actionType == 0)
-        {
-            int operation;
-            int planeId;
-
-            std::optional<Parser::PlaneData> m_data;
-            // Create
-            if (request.size() == 7)
-            {
-                planeId = request[1].get<int>();
-
-                if (planeId == 0)
-                {
-                    operation = 0;
-                    successMessage = "Plane created";
-                }
-
-                m_data = Parser::parsePlane(request);
-                m_data->id = planeId;
-            }
-            // Activate or Deactivate
-            else if (request.size() == 3)
-            {
-                if (!request[2].is_number_integer() ||(request[2].get<double>() != -2 && request[2].get<double>() != -3))
-                {
-                    throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane operation.");
-                }
-                planeId = request[1].get<int>();
-                operation = request[2].get<int>();
-
-                m_data = Parser::PlaneData(planeId);
-
-                if (operation == -2)
-                    successMessage = "Plane activated";
-                else
-                    successMessage = "Plane deactivated";
-            }
-            else
-            {
-                throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane request format.");
-            }
-
-            action = std::make_unique<PlaneAction>(m_safeObject, *m_data, operation);
-            action->execute();
-            // Create
-            if (operation == 0)
-            {
-                response = {
-                    {"id", m_data->id},
-                    {"plane", {
-                        {"center", pointToJson(m_data->position)},
-                        {"x", pointToJson(m_data->x)},
-                        {"y", pointToJson(m_data->y)},
-                        {"z", pointToJson(m_data->z)},
-                        {"length", m_data->length}
-                    }},
-                    {"status", successMessage}
-                };
-            }
-            // Activate
-            else if (operation == -2)
-            {
-                response = {
-                    {"id", planeId},
-                    {"objects", {
-                        {"line", m_safeObject.getPlaneLineIds(planeId)},
-                        {"circle", m_safeObject.getPlaneCircleIds(planeId)},
-                        {"point", m_safeObject.getPlanePointIds(planeId)}
-                    }},
-                    {"status", successMessage}
-                };
-            }
-            // Deactivate
-            else if (operation == -3)
-            {
-                response = {
-                    {"id", planeId},
-                    {"status", successMessage}
-                };
-            }
-        }
-
-        else if (actionType == 1)
-        {
-            const int operation = request[1].get<int>();
-            auto m_data = Parser::parseLine(request);
-
-            m_data.id = operation;
-
-            if (operation == 0)
-            {
-                successMessage = "Line created";
-            }
-            else
-            {
-                successMessage = "Line updated";
-            }
-            action = std::make_unique<LineAction>(m_safeObject, m_data, operation);
-            action->execute();
-
-            response = {
-                {"status", successMessage},
-                {"id", m_data.id},
-                {"line", {
-                    {"p1", pointToJson(m_data.p1)},
-                    {"p2", pointToJson(m_data.p2)}
-                }}
-            };
-        }
-        else if (actionType == 2)
-        {
-            const int operation = request[1].get<int>();
-            auto m_data = Parser::parsePointData(request);
-
-            m_data.id = operation;
-
-            if (operation == 0)
-            {
-                successMessage = "Point created";
-            }
-            else
-            {
-                successMessage = "Point updated";
-            }
-            action = std::make_unique<PointAction>(m_safeObject, m_data, operation);
-            action->execute();
-
-            response = {
-                {"status", successMessage},
-                {"id", m_data.id},
-                {"point", {
-                    {"point", {
-                        m_data.x,
-                        m_data.y,
-                        m_data.z
-                    }}
-                }}
-            };
-        }
-
-        else if (actionType == 3)
-        {
-            const int operation = request[1].get<int>();
-            auto m_data = Parser::parseCircle(request);
-
-            m_data.id = operation;
-
-            if (operation == 0)
-            {
-                successMessage = "Circle created";
-            }
-            else
-            {
-                successMessage = "Circle updated";
-            }
-
-            action = std::make_unique<CircleAction>(m_safeObject, m_data, operation);
-            action->execute();
-
-            response = {
-                {"status", successMessage},
-                {"id", m_data.id},
-                {"circle", {
-                    {"center", pointToJson(m_data.center)},
-                    {"radius", m_data.radius},
-                    {"normal", pointToJson(m_data.normal)}
-                }}
-            };
-        }
-
-        else if (actionType == 4)
-        {
-            auto m_data = Parser::parseDelete(request);
-            action = std::make_unique<DeleteAction>(m_safeObject, m_data);
-            action->execute();
-            response = {
-                {"status", "Objects deleted"},
-                {"ids", m_data.ids}
-            };
-        }
-        else
-        {
-            throw std::invalid_argument("Unknown action or operation code.");
-        }
+        response = processRequest(m_safeObject, request);
     }
     catch (const nlohmann::json::parse_error& e)
     {
@@ -317,6 +122,168 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
             {"message", e.what()}
         };
     }
+
     std::cout << "Sending response: " << response.dump() << std::endl;
     m_server.send(hdl, response.dump(), websocketpp::frame::opcode::text);
+}
+
+Json WebSocketServer::processRequest(SafeObject& m_safeObject, const Json& request)
+{
+    Json response;
+    const int actionType = request[0].get<int>();
+
+    std::unique_ptr<Action> action;
+    std::string successMessage;
+    if (actionType == 0)
+    {
+        int operation = -1;
+        int planeId = 0;
+        std::optional<Parser::PlaneData> m_data;
+        // Create
+        if (request.size() == 7)
+        {
+            int planeId = request[1].get<int>();
+            if (planeId == 0)
+            {
+                operation = 0;
+                successMessage = "Plane created";
+            }
+            else
+                throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane creation operation.");
+
+            m_data = Parser::parsePlane(request);
+            m_data->id = planeId;
+        }
+        // Activate or Deactivate
+        else if (request.size() == 3)
+        {
+            if (!request[2].is_number_integer() || (request[2].get<double>() != -2 && request[2].get<double>() != -3))
+                throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane operation.");
+            planeId = request[1].get<int>();
+            operation = request[2].get<int>();
+            m_data = Parser::PlaneData(planeId);
+
+            if (operation == -2) successMessage = "Plane activated";
+            else successMessage = "Plane deactivated";
+        }
+        else    
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Invalid plane request format.");
+
+        action = std::make_unique<PlaneAction>(m_safeObject, *m_data, operation);
+        action->execute();
+        // Create
+        if (operation == 0)
+        {
+            response = {
+                {"id", m_data->id},
+                {"plane", {
+                    {"center", pointToJson(m_data->position)},
+                    {"x", pointToJson(m_data->x)},
+                    {"y", pointToJson(m_data->y)},
+                    {"z", pointToJson(m_data->z)},
+                    {"length", m_data->length}
+                }},
+                {"status", successMessage}
+            };
+        }
+        // Activate
+        else if (operation == -2)
+        {
+            response = {
+                {"id", planeId},
+                {"objects", {
+                    {"line", m_safeObject.getPlaneLineIds(planeId)},
+                    {"circle", m_safeObject.getPlaneCircleIds(planeId)},
+                    {"point", m_safeObject.getPlanePointIds(planeId)}
+                }},
+                {"status", successMessage}
+            };
+        }
+        // Deactivate
+        else if (operation == -3)
+        {
+            response = {
+                {"id", planeId},
+                {"status", successMessage}
+            };
+        }
+    }
+    else if (actionType == 1)
+    {
+        const int operation = request[1].get<int>();
+        auto m_data = Parser::parseLine(request);
+
+        m_data.id = operation;
+        if (operation == 0) successMessage = "Line created";
+        else successMessage = "Line updated";
+
+        action = std::make_unique<LineAction>(m_safeObject, m_data, operation);
+        action->execute();
+        response = {
+            {"status", successMessage},
+            {"id", m_data.id},
+            {"line", {
+                {"p1", pointToJson(m_data.p1)},
+                {"p2", pointToJson(m_data.p2)}
+            }}
+        };
+    }
+    else if (actionType == 2)
+    {
+        const int operation = request[1].get<int>();
+        auto m_data = Parser::parsePointData(request);
+
+        m_data.id = operation;
+        if (operation == 0) successMessage = "Point created";
+        else successMessage = "Point updated";
+
+        action = std::make_unique<PointAction>(m_safeObject, m_data, operation);
+        action->execute();
+        response = {
+            {"status", successMessage},
+            {"id", m_data.id},
+            {"point", {
+                {"point", {
+                    m_data.x,
+                    m_data.y,
+                    m_data.z
+                }}
+            }}
+        };
+    }
+    else if (actionType == 3)
+    {
+        const int operation = request[1].get<int>();
+        auto m_data = Parser::parseCircle(request);
+
+        m_data.id = operation;
+        if (operation == 0) successMessage = "Circle created";
+        else successMessage = "Circle updated";
+
+        action = std::make_unique<CircleAction>(m_safeObject, m_data, operation);
+        action->execute();
+        response = {
+            {"status", successMessage},
+            {"id", m_data.id},
+            {"circle", {
+                {"center", pointToJson(m_data.center)},
+                {"radius", m_data.radius},
+                {"normal", pointToJson(m_data.normal)}
+            }}
+        };
+    }
+    else if (actionType == 4)
+    {
+        auto m_data = Parser::parseDelete(request);
+
+        action = std::make_unique<DeleteAction>(m_safeObject, m_data);
+        action->execute();
+
+        response = {
+            {"status", "Objects deleted"},
+            {"ids", m_data.ids}
+        };
+    }
+    else throw std::invalid_argument("Unknown action or operation code.");
+    return response;
 }

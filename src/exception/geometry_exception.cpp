@@ -1,7 +1,7 @@
 #include "exception/geometry_exception.h"
 #include <iostream>
 
-GeometryException::GeometryException(ErrorType type, const std::string& message):m_type(type), std::runtime_error(message){}
+GeometryException::GeometryException(ErrorType type, const std::string& message): std::runtime_error(message), m_type(type){}
 
 ErrorType GeometryException::getErrorType() const
 {

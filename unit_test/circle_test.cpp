@@ -6,7 +6,7 @@
 
 TEST(CircleTest, Constructor)
 {
-    Circle circle(Point(0, 11, 2), 4, Point(1, 0, 0));
+    Circle circle(Point(0, 11, 2), Point(1, 0, 0), 4);
     auto data = circle.getData();
 
     EXPECT_EQ(data.center, Point(0, 11, 2));
@@ -15,13 +15,13 @@ TEST(CircleTest, Constructor)
 }
 TEST(CircleTest, SetData)
 {
-    Circle circle(Point(2, 5, 4), 4, Point(1, 0, 0));
+    Circle circle(Point(2, 5, 4), Point(1, 0, 0), 4);
 
     Point center(0, 0, 0);
     double radius = 6;
     Point normal(0, 0, 1);
 
-    circle.setData(center, radius, normal);
+    circle.setData(center, normal, radius);
 
     auto data = circle.getData();
 

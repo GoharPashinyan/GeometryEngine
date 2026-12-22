@@ -30,7 +30,7 @@ TEST(DeleteEngineTest, DeleteObjects)
 
     int pointId = safeObject.addPoint(std::make_unique<Point>(2, 3, 0),planeId);
     int lineId = safeObject.addLine(std::make_unique<Line>(Point(1, 2, 0), Point(5, 2, 0)), planeId);
-    int circleId = safeObject.addCircle(std::make_unique<Circle>(Point(0, 0, 0), 3, Point(0, 0, 1)),planeId);
+    int circleId = safeObject.addCircle(std::make_unique<Circle>(Point(0, 0, 0), Point(0, 0, 1), 3),planeId);
 
     Parser::DeleteData data{{pointId, lineId, circleId}};
 
@@ -149,7 +149,7 @@ TEST(DeleteEngineTest, DeletePlaneWithObjects)
     int planeId = createPlane(safeObject);
     int pointId = safeObject.addPoint(std::make_unique<Point>(2, 3, 0), planeId);
     int lineId = safeObject.addLine(std::make_unique<Line>(Point(1, 2, 0), Point(5, 2, 0)),planeId);
-    int circleId = safeObject.addCircle(std::make_unique<Circle>(Point(0, 0, 0), 3, Point(0, 0, 1)), planeId);
+    int circleId = safeObject.addCircle(std::make_unique<Circle>(Point(0, 0, 0), Point(0, 0, 1), 3), planeId);
     Parser::DeleteData data{{planeId}};
 
     EXPECT_NO_THROW(DeleteEngine::remove(safeObject, data));

@@ -1,12 +1,12 @@
 #include "geometry/kernel/circle.h"
 
-Circle::Circle(const Point& center, double radius, const Point& normal): m_center(center), m_radius(radius), m_normal(normal){}
+Circle::Circle(const Point& center,const Point& normal, double radius): m_center(center), m_normal(normal), m_radius(radius){}
 
-void Circle::setData(const Point& center, double radius, const Point& normal)
+void Circle::setData(const Point& center, const Point& normal, double radius)
 {
-    m_center = center;
-    m_radius = radius;
+    m_center = center; 
     m_normal = normal;
+    m_radius = radius;
 }
 Parser::CircleData Circle::getData() const
 {

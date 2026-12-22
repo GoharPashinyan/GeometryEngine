@@ -146,8 +146,9 @@ To update a Circle you need to provide parameters:
 
 -Constraints
         - Find the 4 endpoints of the circle in the vertical and horizontal directions, and if these points are on the plane, the circle is in the plane, otherwise the program will throw an error message
-        - if not active plane we cannot create Circle
-        - circle have a normal vector, this shows whether the circle is on a plane or not.
+        - If not active plane we cannot create Circle
+        - Circle have a normal vector, this shows whether the circle is on a plane or not
+        - Circle radius can be minimum 1
 
 -Circle management
         -Create Circle
@@ -297,7 +298,7 @@ To delete an object, you must specify the following parameters: [4, [1, 2]]
 ------------------------------Build and Run----------------------------
 
 The program is built using CMAKE. You need a have 'ws' library.
-Build command: Go to the /home/gohar/GeometryEngine folder
+Build command: Go to the /home/path/to/your/folder/GeometryEngine folder
                Run the following commands in the terminal: cmake -S . -B build -DCMAKE_BUILD_TYPE=None
                                                            cmake --build build --clean-first -j$(nproc)
                 We get build/GeometryServer.exe executable

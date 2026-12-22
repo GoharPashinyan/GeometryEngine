@@ -8,7 +8,7 @@ class Point{
     public:
     Point() = delete;
     Point(double, double, double);
-
+    Point(const Point&) = default;
     double getX() const;
     double getY() const;
     double getZ() const;
