@@ -9,3 +9,4 @@ external/
 # Build directories
 /build/
 /build-*/
+server.log
