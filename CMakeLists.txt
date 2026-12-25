@@ -54,6 +54,7 @@ add_library(GeometryEngine
     src/geometry/kernel/plane.cpp
     src/geometry/kernel/line.cpp
     src/geometry/kernel/circle.cpp
+    src/geometry/kernel/solid_body.cpp
 
     src/geometry/safe_object.cpp
 
@@ -61,6 +62,7 @@ add_library(GeometryEngine
     src/geometry/action/line_action.cpp
     src/geometry/action/point_action.cpp
     src/geometry/action/circle_action.cpp
+    src/geometry/action/extrude_action.cpp
 
     src/geometry/engine/plane_engine.cpp
     src/geometry/engine/line_engine.cpp
@@ -68,6 +70,7 @@ add_library(GeometryEngine
     src/geometry/engine/circle_engine.cpp
     src/geometry/action/delete_action.cpp
     src/geometry/engine/delete_engine.cpp
+    src/geometry/engine/extrude_engine.cpp
     src/exception/geometry_exception.cpp
 )
 

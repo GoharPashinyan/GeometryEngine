@@ -252,6 +252,145 @@ To delete an object, you must specify the following parameters: [4, [1, 2]]
            }
 
 
+                        -------------Extrude--------------
+
+The extrude operation creates a three-dimensional solid body by extending a closed 2D shape along the normal/oposite direction of its plane by a specified distance.
+To create a Extrude you need to provide parameters:
+        Action      - action type, 5 means shape Extruded
+        Id          - polygon or circle object id
+        Direction    - unit vector, shows the direction in which the plane has been stretched
+        Height      - The height of the extrusion(value of type` double)
+
+-Constraints
+        - The shape must be closed
+        - Only one shape can be extruded at a time
+        - All polygon edges must lie on the same plane
+        - The countour's edges must not contain self-intersections
+        - Polygon vertices and circle parameters cannot be provided in the same request // TODO
+        - The extrusion distance must be greater than zero // Minimum length
+        - The extrusion distance must be smaller than the maximum dimension of the plane—that is, a maximum of 2000.
+
+-Example
+        1.Create Extrude for Polygon: Send JSON format array provide parameters:
+          [5, [id, id, id ...], [0, 0, 1], 10.0]
+        Answer: Return coordinates: Solid->Face->Edge->Vertex
+        {
+        "solid": {
+                "id": 12,
+                "direction": [0, 0, 1],
+                "height": 10.0,
+                "face1": {
+                        "type": "planar",
+                        "edges": [
+                                {"vertex": [[0,0,0], [0,3,0]]},
+                                {"vertex": [[0,3,0], [4,3,0]]},
+                                {"vertex": [[4,3,0], [4,0,0]]},
+                                {"vertex": [[4,0,0], [0,0,0]]}
+                        ]
+                },
+                "face2": {
+                        "type": "planar",
+                        "edges": [
+                                {"vertex": [[0,0,10], [4,0,10]]},
+                                {"vertex": [[4,0,10], [4,3,10]]},
+                                {"vertex": [[4,3,10], [0,3,10]]},
+                                {"vertex": [[0,3,10], [0,0,10]]}
+                        ]
+                },
+                "face3": {
+                        "type": "planar",
+                        "edges": [
+                                {"vertex": [[0,0,0], [4,0,0]]},
+                                {"vertex": [[4,0,0], [4,0,10]]},
+                                {"vertex": [[4,0,10], [0,0,10]]},
+                                {"vertex": [[0,0,10], [0,0,0]]}
+                        ]
+                },
+                "face4": {
+                        "type": "planar",
+                        "edges": [
+                                {"vertex": [[4,0,0], [4,3,0]]},
+                                {"vertex": [[4,3,0], [4,3,10]]},
+                                {"vertex": [[4,3,10], [4,0,10]]},
+                                {"vertex": [[4,0,10], [4,0,0]]}
+                        ]
+                },
+                "face5": {
+                        "type": "planar",
+                        "edges": [
+                                {"vertex": [[4,3,0], [0,3,0]]},
+                                {"vertex": [[0,3,0], [0,3,10]]},
+                                {"vertex": [[0,3,10], [4,3,10]]},
+                                {"vertex": [[4,3,10], [4,3,0]]}
+                        ]
+                },
+                "face6": {
+                        "type": "planar",
+                        "edges": [
+                                {"vertex": [[0,3,0], [0,0,0]]},
+                                {"vertex": [[0,0,0], [0,0,10]]},
+                                {"vertex": [[0,0,10], [0,3,10]]},
+                                {"vertex": [[0,3,10], [0,3,0]]}
+                        ]
+                }
+        },
+        "status": "Extrude completed"
+        }
+        2.Create Extrude for Circle: Send JSON format array provide parameters:
+        [5, [id], [0, 0, 1], 10.0]
+        Answer: Return coordinates: Solid->Face->Edge->Vertex
+        {
+        "solid": {
+                "id": 13,
+                "direction": [1, 0, 0],
+                "height": 10.0,
+                "face1": {
+                        "type": "planar",
+                        "edges": [
+                                {
+                                "type": "circle",
+                                "center": [0, 5, 4],
+                                "normal": [-1, 0, 0],
+                                "radius": 4,
+                                "vertex": []
+                                }
+                        ]
+                },
+                "face2": {
+                        "type": "planar",
+                        "edges": [
+                                {
+                                "type": "circle",
+                                "center": [10, 5, 4],
+                                "normal": [1, 0, 0],
+                                "radius": 4,
+                                "vertex": []
+                                }
+                        ]
+                },
+                "face3": {
+                        "type": "cylindrical",
+                        "edges": [
+                                {
+                                "type": "circle",
+                                "center": [0, 5, 4],
+                                "normal": [1, 0, 0],
+                                "radius": 4,
+                                "vertex": []
+                                },
+                                {
+                                "type": "circle",
+                                "center": [10, 5, 4],
+                                "normal": [-1, 0, 0],
+                                "radius": 4,
+                                "vertex": []
+                                }
+                        ]
+                }
+        },
+        "status": "Extrude completed"
+        }
+
 
 --------------------------------Program Structure---------------------------
 -client 

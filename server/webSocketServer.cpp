@@ -17,6 +17,7 @@
 #include "geometry/action/circle_action.h"
 #include "exception/geometry_exception.h"
 #include "geometry/action/delete_action.h"
+#include "geometry/action/extrude_action.h"
 
 using Json = nlohmann::json;
 
@@ -87,7 +88,7 @@ void WebSocketServer::onMessage(ConnectionHandle hdl, MessagePtr message)
         {
             throw GeometryException(ErrorType::InvalidRequestFormat, "Missing action or operation code.");
         }
-        if (!request[0].is_number_integer() || (request[0] != 4 && !request[1].is_number_integer()))
+        if (!request[0].is_number_integer() || (request[0] != 4 && request[0] != 5 && !request[1].is_number_integer()))
         {
             throw GeometryException(ErrorType::InvalidRequestFormat, "The operation and action codes must be written and be integers.");
         }
@@ -281,7 +282,20 @@ Json WebSocketServer::processRequest(SafeObject& m_safeObject, const Json& reque
 
         response = {
             {"status", "Objects deleted"},
-            {"ids", m_data.ids}
+            {"ids", m_data.ids},
+        };
+    }
+   else if (actionType == 5)
+    {
+        successMessage = "Extrude completed";
+        
+        auto m_data = Parser::parseExtrude(request);
+        action = std::make_unique<ExtrudeAction>(m_safeObject, m_data);
+        action->execute();
+
+        response = {
+            {"status", successMessage},
+            {"solid", Parser::solidToJson(m_data)}
         };
     }
     else throw std::invalid_argument("Unknown action or operation code.");

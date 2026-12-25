@@ -8,6 +8,7 @@
 #include "geometry/kernel/line.h"
 #include "geometry/kernel/point.h"
 #include "geometry/kernel/circle.h"
+#include "geometry/kernel/solid_body.h"
 
 class SafeObject
 {
@@ -24,6 +25,9 @@ private:
     std::unordered_map<int, std::unique_ptr<Circle>> m_circles; //map where I store the pointers of the objects in CircleId
     std::unordered_map<int, int> m_circleObjects; //map where I store the Id of the plane in circleId
     
+    std::unordered_map<int, std::unique_ptr<SolidBody>> m_solids; //map where I store the pointers of the objects in solidId
+    std::unordered_map<int, int> m_solidObjects;    //map where I store the Id of the plane in SolidBody
+    
     int m_nextId = 1; // all objects Id
     int m_activePlaneId = 0;
 
@@ -34,7 +38,7 @@ public:
     int addLine(std::unique_ptr<Line>, int);
     int addPoint(std::unique_ptr<Point>, int);
     int addCircle(std::unique_ptr<Circle>, int);
-
+    int addSolid(std::unique_ptr<SolidBody>, int);
     // returns the Id that is in (m_lineObject, m_pointObjects, m_circleObjects)
     int getPlaneIdLines(int id);
     int getPlaneIdPoints(int id);
@@ -45,7 +49,8 @@ public:
     Line* getLine(int id);
     Point* getPoint(int id);
     Circle* getCircle(int id);
-
+    SolidBody* getSolid(int id);
+    
     //functions required for active plane
     void setActivePlane(int planeId);
     void deactivatePlane();

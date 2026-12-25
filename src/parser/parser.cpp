@@ -4,6 +4,14 @@
 #include "parser/parser.h"
 #include "exception/geometry_exception.h"
 
+nlohmann::json Parser::pointToJson(const Point& point)
+{
+    return {
+        point.getX(),
+        point.getY(),
+        point.getZ()
+    };
+}
 Point Parser::parsePoint(const nlohmann::json& request)
 {
     if (!request.is_array() || request.size() != 3)
@@ -143,4 +151,94 @@ Parser::DeleteData Parser::parseDelete(const nlohmann::json& request)
         data.ids.push_back(id);
     }
     return data;
+}
+Parser::ExtrudeData Parser::parseExtrude(const nlohmann::json& request)
+{
+    if (!request.is_array())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Request must be a JSON array.");
+    }
+    if (request.size() != 4)
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Extrude requires exactly 4 arguments.");
+    }
+    if (!request[1].is_array())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be an array.");
+    }
+    if (request[1].empty())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "At least one object ID is required.");
+    }
+    ExtrudeData data;
+
+    for (const auto& value : request[1])
+    {
+        if (!value.is_number_integer() || value <= 0)
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Object IDs must be positive integers.");
+        }
+        if (value > std::numeric_limits<int>::max())
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Object ID is out of range.");
+        }
+
+        int id = value.get<int>();
+        if (std::find(data.ids.begin(), data.ids.end(), id) != data.ids.end())
+        {
+            throw GeometryException(ErrorType::InvalidRequestFormat, "Duplicate IDs are not allowed.");
+        }
+        data.ids.push_back(id);
+    }
+
+    data.direction = parsePoint(request[2]);
+    if (!request[3].is_number())
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Extrude height must be a number.");
+    }
+
+    data.height = request[3].get<double>();
+    if (data.height < 1e-4 || data.height > 2000.0)
+    {
+        throw GeometryException(ErrorType::InvalidRequestFormat, "Extrude height must be between 0.0001 and 2000.");
+    }
+    return data;
+}
+nlohmann::json Parser::solidToJson(const Parser::ExtrudeData& data)
+{
+    nlohmann::json solid;
+    solid["id"] = data.solid.id;
+    solid["direction"] = pointToJson(data.direction);
+
+    for (size_t i = 0; i < data.solid.faces.size(); ++i)
+    {
+        const auto& face = data.solid.faces[i];
+        nlohmann::json faceJson;
+
+        faceJson["type"] = face.type;
+        faceJson["edges"] = nlohmann::json::array();
+
+        for (const auto& edge : face.edges)
+        {
+            nlohmann::json edgeJson;
+            edgeJson["vertex"] = nlohmann::json::array();
+            if (edge.vertices.empty())
+            {
+                edgeJson["type"] = "circle";
+                edgeJson["center"] = pointToJson(edge.center);
+                edgeJson["normal"] = pointToJson(edge.normal);
+                edgeJson["radius"] = edge.radius;
+            }
+            else
+            {
+                for (const auto& vertex : edge.vertices)
+                {
+                    edgeJson["vertex"].push_back(pointToJson(vertex));
+                }
+            }
+            faceJson["edges"].push_back(edgeJson);
+        }
+        solid["face" + std::to_string(i + 1)] = faceJson;
+    }
+    return solid;
 }

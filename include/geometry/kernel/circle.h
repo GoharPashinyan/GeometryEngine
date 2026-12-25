@@ -16,6 +16,10 @@ public:
     Circle(const Circle& other) = delete;
     Circle(Circle&& other) = delete;
 
+    Point getCenter();
+    Point getNormal();
+    double getRadius();
+
     void setData(const Point& center, const Point& normal, double radius);
     Parser::CircleData getData() const;
 };

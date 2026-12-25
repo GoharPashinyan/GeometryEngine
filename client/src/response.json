@@ -1,55 +1,61 @@
 [{
-    "message": "Invalid plane parameters",
-    "status": "error : InvalidPlaneParameters"
-}, {
-    "message": "Invalid plane parameters",
-    "status": "error : InvalidPlaneParameters"
-}, {
-    "message": "Invalid plane request format.",
-    "status": "error : InvalidRequestFormat"
-}, {
-    "message": "Invalid plane request format.",
-    "status": "error : InvalidRequestFormat"
-}, {
     "id": 1,
     "plane": {
         "center": [0, 0, 0],
-        "length": 10,
+        "length": 20,
         "x": [1, 0, 0],
         "y": [0, 1, 0],
         "z": [0, 0, 1]
     },
     "status": "Plane created"
 }, {
-    "message": "Have a active plane, cannot new pleane create.",
-    "status": "error : PlaneAlreadyActive"
-}, {
+    "circle": {
+        "center": [0, 0, 0],
+        "normal": [0, 0, 1],
+        "radius": 4
+    },
     "id": 2,
-    "point": {
-        "point": [3, 4, 0]
-    },
-    "status": "Point created"
+    "status": "Circle created"
 }, {
-    "id": 2,
-    "point": {
-        "point": [4, 5, 0]
+    "solid": {
+        "direction": [0, 0, 1],
+        "face1": {
+            "edges": [{
+                "center": [0, 0, 0],
+                "normal": [0, 0, -1],
+                "radius": 4,
+                "type": "circle",
+                "vertex": []
+            }],
+            "type": "planar"
+        },
+        "face2": {
+            "edges": [{
+                "center": [0, 0, 10],
+                "normal": [0, 0, 1],
+                "radius": 4,
+                "type": "circle",
+                "vertex": []
+            }],
+            "type": "planar"
+        },
+        "face3": {
+            "edges": [{
+                "center": [0, 0, 0],
+                "normal": [0, 0, 1],
+                "radius": 4,
+                "type": "circle",
+                "vertex": []
+            }, {
+                "center": [0, 0, 10],
+                "normal": [0, 0, -1],
+                "radius": 4,
+                "type": "circle",
+                "vertex": []
+            }],
+            "type": "cylindrical"
+        },
+        "id": 3
     },
-    "status": "Point updated"
-}, {
-    "id": 3,
-    "line": {
-        "p1": [1, 2, 0],
-        "p2": [5, 2, 0]
-    },
-    "status": "Line created"
-}, {
-    "message": "Radius must be positive.",
-    "status": "error : UnknownError"
-}, {
-    "id": 3,
-    "line": {
-        "p1": [1, 5, 0],
-        "p2": [5, 2, 0]
-    },
-    "status": "Line updated"
+    "status": "Extrude completed"
 }]

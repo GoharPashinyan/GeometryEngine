@@ -13,9 +13,9 @@ void CircleEngine::create(SafeObject& m_safeObject, Parser::CircleData& m_data)
     {
         throw GeometryException(ErrorType::NoActivePlane, "No active plane.");
     }
-    else if (m_data.radius < 1)
+    else if (m_data.radius < 1e-4)
     {
-        throw GeometryException(ErrorType::InvalidCircleParameters, "The radius can be 1 or greater.");
+        throw GeometryException(ErrorType::InvalidCircleParameters, "The radius can be 0.0001 or greater.");
     }
 
     int planeId = m_safeObject.getActivePlaneId();

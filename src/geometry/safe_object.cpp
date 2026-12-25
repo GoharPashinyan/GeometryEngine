@@ -236,4 +236,24 @@ void SafeObject::deleteCircle(int id)
     ids.erase(std::remove(ids.begin(), ids.end(), id), ids.end());
 }
 
+//extrude 
+int SafeObject::addSolid(std::unique_ptr<SolidBody> solid, int planeId)
+{
+    int id = m_nextId++;
+
+    m_solids[id] = std::move(solid);
+    m_solidObjects[id] = planeId; // add to the solidId that belongs to the planeId
+    m_planeObjects[planeId].push_back(id); // is added to the planeId to which the solidIds belong
+
+    return id;
+}
+SolidBody* SafeObject::getSolid(int id)
+{
+    auto it = m_solids.find(id);
+
+    if (it == m_solids.end())
+        return nullptr;
+
+    return it->second.get();
+}
 SafeObject::~SafeObject() = default;

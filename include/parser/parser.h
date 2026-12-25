@@ -49,6 +49,36 @@ public:
     {
         std::vector<int> ids;
     };
+   struct EdgeData
+    {
+        std::vector<Point> vertices;
+        Point center{0, 0, 0};
+        Point normal{0, 0, 0};
+        double radius = 0.0;
+    };
+    struct FaceData
+    {
+        std::string type;
+        std::vector<EdgeData> edges;
+    };
+    struct SolidData
+    {
+        int id = 0;
+        Point direction{0, 0, 0};
+        double height = 0.0;
+        std::vector<FaceData> faces;
+    };
+    struct ExtrudeData
+    {
+        std::vector<int> ids;
+        Point direction{0, 0, 0};
+        double height = 0.0;
+        SolidData solid;
+    };
+    
+    static nlohmann::json pointToJson(const Point& point);
+    static nlohmann::json solidToJson(const ExtrudeData& data);
+    static ExtrudeData parseExtrude(const nlohmann::json& request);
     static DeleteData parseDelete(const nlohmann::json& request);
     static PlaneData parsePlane(const nlohmann::json& request);
     static LineData parseLine(const nlohmann::json& request);

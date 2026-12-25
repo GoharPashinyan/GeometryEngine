@@ -1,7 +1,6 @@
 #pragma once
 
 #include "geometry/kernel/point.h"
-#include "geometry/kernel/vector.h"
 #include "parser/parser.h"
 class Plane3D
 {
